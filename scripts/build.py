@@ -67,7 +67,7 @@ def head(title, desc, r, path, og=None):
 <link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -144,6 +144,34 @@ def tint_style(c):
     return f'--pos:{c.get("pos", "center")}'
 
 
+def live(c, r, mode="view", eager=False):
+    """A living thumbnail: frames crossfade with a slow drift; hover scrubs."""
+    out = []
+    for k, (src, pos) in enumerate(c["frames"]):
+        cls = "live__frame" + (" is-active" if k == 0 else "")
+        if src.endswith((".mp4", ".webm")):
+            out.append(f'<video class="{cls}" style="object-position:{pos}" src="{r}{src}" muted loop playsinline preload="metadata"></video>')
+        else:
+            load = "eager" if (eager and k == 0) else "lazy"
+            out.append(f'<img class="{cls}" style="object-position:{pos}" src="{r}{src}" alt="" loading="{load}" decoding="async">')
+    bars = "".join("<i><b></b></i>" for _ in c["frames"])
+    return f'<div class="live" data-live="{mode}">{"".join(out)}<div class="live__bars" aria-hidden="true">{bars}</div></div>'
+
+
+def reel(r):
+    frames = []
+    for k, c in enumerate(C.CASES):
+        src, pos = c["frames"][0]
+        cls = "live__frame" + (" is-active" if k == 0 else "")
+        frames.append(f'<img class="{cls}" style="object-position:{pos}" src="{r}{src}" alt="" loading="{"eager" if k < 2 else "lazy"}" decoding="async" data-caption="{E(c.get("name", c["client"]))}" data-sub="{E(c["industry"])}" data-href="{r}work/{c["slug"]}.html">')
+    bars = "".join("<i><b></b></i>" for _ in C.CASES)
+    return f'''<a class="reel live" data-live="reel" href="{r}work/{C.CASES[0]["slug"]}.html" data-cursor="View case">{"".join(frames)}
+      <div class="reel__shade" aria-hidden="true"></div>
+      <div class="reel__caption"><span class="label">Now showing</span><span class="reel__title">{E(C.CASES[0].get("name", C.CASES[0]["client"]))}</span><span class="reel__sub muted">{E(C.CASES[0]["industry"])}</span></div>
+      <div class="live__bars" aria-hidden="true">{bars}</div>
+    </a>'''
+
+
 # ---------------------------------------------------------------------------
 # Home
 # ---------------------------------------------------------------------------
@@ -156,7 +184,7 @@ def build_home():
     cards = "".join(
         f'''<article class="warp__card" data-industry="{E(c["industry"])}">
       <a href="work/{c["slug"]}.html" aria-label="{E(c.get("name", c["client"]))} case study">
-        <div class="warp__media" style="{tint_style(c)}"><img src="{c["cover"]}" alt="" loading="{"eager" if i < 2 else "lazy"}" decoding="async"></div>
+        <div class="warp__media" data-cursor="View case">{live(c, "", "manual", i < 2)}</div>
         <div class="warp__meta"><h3>{E(c.get("name", c["client"]))} &mdash; <span class="muted">{E(c["title"])}</span></h3><span class="label">{E(c["year"])}</span></div>
       </a>
     </article>''' for i, c in enumerate(C.CASES))
@@ -197,17 +225,15 @@ def build_home():
 <section class="hero">
   <canvas class="stars" data-mode="drift" aria-hidden="true"></canvas>
   <div class="wrap hero__inner">
-    <div class="hero__eyebrow reveal"><span class="label">Product design studio</span><span class="label">&mdash;</span><span class="label">Est. 2016 &middot; NYC / Berlin / Athens</span></div>
-    <h1 class="display split">{lines("Product design", "for teams building", "what&rsquo;s <em>next</em><span class='hero__orbit' aria-hidden='true'></span>")}</h1>
-    <div class="hero__foot">
-      <p class="lede reveal" style="--d:.5s">We design and ship first versions of new products, sharpen the ones already live, and build the systems that let teams keep going &mdash; across eight industries and counting.</p>
-      <div class="hero__ctas reveal" style="--d:.6s">
-        <a class="btn" href="#work">See the work {ARROW}</a>
-        <a class="btn btn--ghost" href="#contact">Start a project</a>
-      </div>
-      <div class="hero__scroll reveal label" style="--d:.7s"><i></i>Scroll</div>
+    <p class="hero__eyebrow label reveal">Product design studio &middot; New York / Berlin / Athens</p>
+    <h1 class="display split">{lines("Product design for teams", "building what&rsquo;s <em>next.</em>")}</h1>
+    <p class="hero__lede reveal" style="--d:.45s">We design and ship first versions of new products, sharpen the ones already live, and build the systems that let teams keep going &mdash; across eight industries.</p>
+    <div class="hero__ctas reveal" style="--d:.55s">
+      <a class="btn" href="#contact">Start a project {ARROW}</a>
+      <a class="btn btn--ghost" href="#work">See the work</a>
     </div>
   </div>
+  <div class="hero__reel reveal" style="--d:.7s">{reel(r)}</div>
 </section>
 
 <section class="warp" id="work" aria-label="Selected case studies">
@@ -324,7 +350,7 @@ def build_work_index():
     items = "".join(
         f'''<article class="work-item reveal" data-tags="{E("|".join(c["tags"]))}">
       <a href="{c["slug"]}.html">
-        <div class="work-item__media img-reveal" style="{tint_style(c)}"><img src="{r}{c["cover"]}" alt="{E(c.get("name", c["client"]))}" loading="lazy" decoding="async"></div>
+        <div class="work-item__media img-reveal" data-cursor="View case">{live(c, r, "view")}</div>
         <div class="work-item__meta"><div><h3>{E(c.get("name", c["client"]))}</h3><p>{E(c["title"])}</p></div><span class="label">{E(c["industry"])}</span></div>
       </a>
     </article>''' for c in C.CASES)
@@ -375,7 +401,7 @@ def build_case(i, c):
                 for f in b["figs"]) + "</div>"
         blocks.append(f'''<div class="case-block"><p class="label reveal">{E(b["label"])}</p><div class="case-block__body"><h2 class="h3 reveal">{E(b["title"])}</h2><div class="reveal" style="--d:.1s">{paras}</div>{pts}</div></div>{figs}''')
 
-    live = f'<a class="link-u" href="{c["url"]}" target="_blank" rel="noopener">{E(c["url"].replace("https://", "").replace("www.", ""))} &nearr;</a>' if c.get("url") else "&mdash;"
+    live_link = f'<a class="link-u" href="{c["url"]}" target="_blank" rel="noopener">{E(c["url"].replace("https://", "").replace("www.", ""))} &nearr;</a>' if c.get("url") else "&mdash;"
     page = head(f"{name} — {c['title']} · Overspace", c["summary"], r, f"work/{c['slug']}.html")
     page += "<body>\n" + nav(r, "work")
     page += f"""<main id="main">
@@ -390,12 +416,12 @@ def build_case(i, c):
       <div><dt class="label">Industry</dt><dd>{E(c["industry"])}</dd></div>
       <div><dt class="label">Services</dt><dd>{E(c["services"])}</dd></div>
       <div><dt class="label">Platform</dt><dd>{E(c["platform"])}</dd></div>
-      <div><dt class="label">Year &middot; Live</dt><dd>{E(c["year"])} &middot; {live}</dd></div>
+      <div><dt class="label">Year &middot; Live</dt><dd>{E(c["year"])} &middot; {live_link}</dd></div>
     </dl>
   </div>
 </section>
 <div class="wrap case-cover">
-  <div class="frame img-reveal" style="{tint_style(c)}"><img src="{r}{c["cover"]}" alt="{E(name)} — cover" fetchpriority="high" decoding="async"></div>
+  <div class="frame img-reveal">{live(c, r, "view", True)}</div>
   <div class="case-stats">{stats}</div>
   {"".join(blocks)}
   <a class="next-case" href="{nxt["slug"]}.html">

@@ -221,6 +221,89 @@ window.OVERSPACE = {
     else (function loop(t) { fields.forEach(function (f) { f.frame(t); }); requestAnimationFrame(loop); })(0);
   }
 
+
+  /* ------------------------------------------------------------------
+     Living thumbnails — frames crossfade with a slow drift.
+     data-live="view"   plays while in the middle of the viewport
+     data-live="manual" played by someone else (the warp)
+     data-live="reel"   always plays while on screen; updates a caption
+     Hover (desktop) scrubs through frames with the pointer.
+     ------------------------------------------------------------------ */
+  var lives = [];
+  (function living() {
+    var drifts = [[-1.2, 1], [1.2, -0.8], [0.8, 1.2], [-0.8, -1]];
+    $$(".live").forEach(function (root, n) {
+      var frames = $$(".live__frame", root);
+      var bars = $$(".live__bars i", root);
+      var mode = root.getAttribute("data-live") || "view";
+      var interval = mode === "reel" ? 3600 : 2600;
+      root.style.setProperty("--interval", interval + "ms");
+      root.style.setProperty("--drift", (interval * 2.4) + "ms");
+      var i = 0, timer = null, playing = false, inView = false, hovering = false;
+      var reelLink = mode === "reel" ? root : null;
+      var title = $(".reel__title", root), sub = $(".reel__sub", root);
+
+      function setBars() {
+        bars.forEach(function (b, k) {
+          b.classList.toggle("is-on", false);
+          b.classList.toggle("is-done", k < i);
+        });
+        if (bars[i]) { void bars[i].offsetWidth; bars[i].classList.add("is-on"); }
+      }
+      function show(k) {
+        var prev = frames[i];
+        i = (k + frames.length) % frames.length;
+        var f = frames[i];
+        var d = drifts[(i + n) % drifts.length];
+        f.style.setProperty("--dx", d[0] + "%"); f.style.setProperty("--dy", d[1] + "%");
+        if (prev && prev !== f) { prev.classList.toggle("is-active", false); if (prev.tagName === "VIDEO") prev.pause(); }
+        f.classList.toggle("is-active", false); void f.offsetWidth; f.classList.add("is-active");
+        if (f.tagName === "VIDEO") { try { f.currentTime = 0; f.play(); } catch (e) {} }
+        setBars();
+        if (reelLink) {
+          reelLink.classList.add("is-swapping");
+          setTimeout(function () {
+            if (title) title.textContent = f.getAttribute("data-caption") || "";
+            if (sub) sub.textContent = f.getAttribute("data-sub") || "";
+            if (f.getAttribute("data-href")) reelLink.setAttribute("href", f.getAttribute("data-href"));
+            reelLink.classList.toggle("is-swapping", false);
+          }, 300);
+        }
+      }
+      function tick() { show(i + 1); }
+      function play() {
+        if (playing || reduce || frames.length < 2) return;
+        playing = true; root.classList.add("is-playing");
+        setBars();
+        timer = setInterval(tick, interval);
+      }
+      function stop() {
+        playing = false; clearInterval(timer); root.classList.toggle("is-playing", false);
+      }
+      function sync() { if ((inView || mode === "manual-on") && !hovering) play(); else stop(); }
+
+      if ((mode === "view" || mode === "reel") && "IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) { inView = en[0].isIntersecting; sync(); },
+          mode === "reel" ? { threshold: 0.25 } : { rootMargin: "-28% 0px -28% 0px", threshold: 0 }).observe(root);
+      }
+
+      if (finePointer && frames.length > 1) {
+        root.addEventListener("mouseenter", function () { hovering = true; stop(); root.classList.add("is-scrubbing"); });
+        root.addEventListener("mousemove", function (e) {
+          var r = root.getBoundingClientRect();
+          var k = clamp(Math.floor(((e.clientX - r.left) / r.width) * frames.length), 0, frames.length - 1);
+          if (k !== i) show(k);
+        });
+        root.addEventListener("mouseleave", function () { hovering = false; root.classList.toggle("is-scrubbing", false); sync(); });
+      }
+
+      var api = { el: root, setActive: function (on) { mode = on ? "manual-on" : "manual"; sync(); } };
+      root._live = api;
+      lives.push(api);
+      if (frames[0]) { frames[0].style.setProperty("--dx", "-1%"); }
+    });
+  })();
+
   /* ------------------------------------------------------------------
      The Warp — scroll drives a camera through a field of case cards
      ------------------------------------------------------------------ */
@@ -313,7 +396,9 @@ window.OVERSPACE = {
       }
       var a = clamp(Math.round(cam / GAP), 0, n - 1);
       if (a !== active) {
+        if (active >= 0) { var pl = $(".live", cards[active]); if (pl && pl._live) pl._live.setActive(false); }
         active = a;
+        var nl = $(".live", cards[active]); if (nl && nl._live) nl._live.setActive(true);
         if (counter) counter.textContent = String(active + 1).padStart(2, "0");
         if (industry) {
           industry.style.opacity = 0; industry.style.transform = "translateY(8px)";
@@ -432,9 +517,14 @@ window.OVERSPACE = {
     var x = -100, y = -100, tx = x, ty = y;
     window.addEventListener("mousemove", function (e) { tx = e.clientX; ty = e.clientY; c.classList.add("is-on"); }, { passive: true });
     document.addEventListener("mouseleave", function () { c.classList.remove("is-on"); });
+    var label = document.createElement("span");
+    c.appendChild(label);
     document.addEventListener("mouseover", function (e) {
-      var big = e.target.closest && e.target.closest("a, button, summary, [data-cursor]");
-      c.classList.toggle("is-big", !!big);
+      var t = e.target.closest && e.target.closest("[data-cursor], a, button, summary");
+      var txt = t && t.getAttribute("data-cursor");
+      c.classList.toggle("has-label", !!txt);
+      c.classList.toggle("is-big", !!t && !txt);
+      if (txt) label.textContent = txt;
     });
     (function loop() {
       x = lerp(x, tx, 0.22); y = lerp(y, ty, 0.22);

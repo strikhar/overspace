@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -55,17 +55,19 @@
 <section class="hero">
   <canvas class="stars" data-mode="drift" aria-hidden="true"></canvas>
   <div class="wrap hero__inner">
-    <div class="hero__eyebrow reveal"><span class="label">Product design studio</span><span class="label">&mdash;</span><span class="label">Est. 2016 &middot; NYC / Berlin / Athens</span></div>
-    <h1 class="display split"><span class="line"><span style="--i:0">Product design</span></span><span class="line"><span style="--i:1">for teams building</span></span><span class="line"><span style="--i:2">what&rsquo;s <em>next</em><span class='hero__orbit' aria-hidden='true'></span></span></span></h1>
-    <div class="hero__foot">
-      <p class="lede reveal" style="--d:.5s">We design and ship first versions of new products, sharpen the ones already live, and build the systems that let teams keep going &mdash; across eight industries and counting.</p>
-      <div class="hero__ctas reveal" style="--d:.6s">
-        <a class="btn" href="#work">See the work <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
-        <a class="btn btn--ghost" href="#contact">Start a project</a>
-      </div>
-      <div class="hero__scroll reveal label" style="--d:.7s"><i></i>Scroll</div>
+    <p class="hero__eyebrow label reveal">Product design studio &middot; New York / Berlin / Athens</p>
+    <h1 class="display split"><span class="line"><span style="--i:0">Product design for teams</span></span><span class="line"><span style="--i:1">building what&rsquo;s <em>next.</em></span></span></h1>
+    <p class="hero__lede reveal" style="--d:.45s">We design and ship first versions of new products, sharpen the ones already live, and build the systems that let teams keep going &mdash; across eight industries.</p>
+    <div class="hero__ctas reveal" style="--d:.55s">
+      <a class="btn" href="#contact">Start a project <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a class="btn btn--ghost" href="#work">See the work</a>
     </div>
   </div>
+  <div class="hero__reel reveal" style="--d:.7s"><a class="reel live" data-live="reel" href="work/giftly.html" data-cursor="View case"><img class="live__frame is-active" style="object-position:center 40%" src="assets/work/giftly/hero-laptop.webp" alt="" loading="eager" decoding="async" data-caption="Giftly" data-sub="Commerce &amp; gifting" data-href="work/giftly.html"><img class="live__frame" style="object-position:center" src="assets/work/atriumhq/hero-devices.webp" alt="" loading="eager" decoding="async" data-caption="Atrium" data-sub="Sales &amp; B2B SaaS" data-href="work/atriumhq.html"><img class="live__frame" style="object-position:center" src="assets/work/seated/interstitial-dark.webp" alt="" loading="lazy" decoding="async" data-caption="Seated" data-sub="Music &amp; entertainment" data-href="work/seated.html"><img class="live__frame" style="object-position:center 35%" src="assets/work/covid-apps/slowcovidnc-hero-hand.webp" alt="" loading="lazy" decoding="async" data-caption="SlowCOVIDNC &amp; COVIDWISE" data-sub="Health &amp; public sector" data-href="work/covid-apps.html"><img class="live__frame" style="object-position:left top" src="assets/work/nifty/workloads.webp" alt="" loading="lazy" decoding="async" data-caption="Nifty" data-sub="Productivity SaaS" data-href="work/nifty.html"><img class="live__frame" style="object-position:center" src="assets/work/soax/hero-laptop.webp" alt="" loading="lazy" decoding="async" data-caption="SOAX" data-sub="Data &amp; developer tools" data-href="work/soax.html"><img class="live__frame" style="object-position:center" src="assets/work/agenteur/hero-laptop.webp" alt="" loading="lazy" decoding="async" data-caption="Agenteur" data-sub="HR tech &amp; AI" data-href="work/agenteur.html"><img class="live__frame" style="object-position:left top" src="assets/work/hirement/loops.webp" alt="" loading="lazy" decoding="async" data-caption="Hirement" data-sub="HR tech" data-href="work/hirement.html">
+      <div class="reel__shade" aria-hidden="true"></div>
+      <div class="reel__caption"><span class="label">Now showing</span><span class="reel__title">Giftly</span><span class="reel__sub muted">Commerce &amp; gifting</span></div>
+      <div class="live__bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </a></div>
 </section>
 
 <section class="warp" id="work" aria-label="Selected case studies">
@@ -85,42 +87,42 @@
     <div class="warp__world">
     <article class="warp__card" data-industry="Commerce &amp; gifting">
       <a href="work/giftly.html" aria-label="Giftly case study">
-        <div class="warp__media" style="--pos:center 40%"><img src="assets/work/giftly/hero-laptop.webp" alt="" loading="eager" decoding="async"></div>
+        <div class="warp__media" data-cursor="View case"><div class="live" data-live="manual"><img class="live__frame is-active" style="object-position:center 40%" src="assets/work/giftly/hero-laptop.webp" alt="" loading="eager" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/giftly/home-marketplace.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/giftly/pdf-calendar.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/giftly/pdf-gift-card-contacts.webp" alt="" loading="lazy" decoding="async"><div class="live__bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div></div>
         <div class="warp__meta"><h3>Giftly &mdash; <span class="muted">One gift, all the best places</span></h3><span class="label">2024 — now</span></div>
       </a>
     </article><article class="warp__card" data-industry="Sales &amp; B2B SaaS">
       <a href="work/atriumhq.html" aria-label="Atrium case study">
-        <div class="warp__media" style="--pos:center"><img src="assets/work/atriumhq/hero-devices.webp" alt="" loading="eager" decoding="async"></div>
+        <div class="warp__media" data-cursor="View case"><div class="live" data-live="manual"><img class="live__frame is-active" style="object-position:center" src="assets/work/atriumhq/hero-devices.webp" alt="" loading="eager" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/atriumhq/sales-coach.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/atriumhq/goals.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/atriumhq/landing-pages.webp" alt="" loading="lazy" decoding="async"><div class="live__bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div></div>
         <div class="warp__meta"><h3>Atrium &mdash; <span class="muted">Sales management that explains itself</span></h3><span class="label">2022 — 2024</span></div>
       </a>
     </article><article class="warp__card" data-industry="Music &amp; entertainment">
       <a href="work/seated.html" aria-label="Seated case study">
-        <div class="warp__media" style="--pos:center"><img src="assets/work/seated/interstitial-dark.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="warp__media" data-cursor="View case"><div class="live" data-live="manual"><img class="live__frame is-active" style="object-position:center" src="assets/work/seated/interstitial-dark.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/seated/buy-1.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/seated/home-light.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/seated/reminder-dark.webp" alt="" loading="lazy" decoding="async"><div class="live__bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div></div>
         <div class="warp__meta"><h3>Seated &mdash; <span class="muted">Frictionless concert ticketing</span></h3><span class="label">2020</span></div>
       </a>
     </article><article class="warp__card" data-industry="Health &amp; public sector">
       <a href="work/covid-apps.html" aria-label="SlowCOVIDNC &amp; COVIDWISE case study">
-        <div class="warp__media" style="--pos:center 35%"><img src="assets/work/covid-apps/slowcovidnc-hero-hand.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="warp__media" data-cursor="View case"><div class="live" data-live="manual"><img class="live__frame is-active" style="object-position:center 35%" src="assets/work/covid-apps/slowcovidnc-hero-hand.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/covid-apps/slowcovidnc-onboarding.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/covid-apps/covidwise-exposures.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:center" src="assets/work/covid-apps/covidwise-hero-dark.webp" alt="" loading="lazy" decoding="async"><div class="live__bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div></div>
         <div class="warp__meta"><h3>SlowCOVIDNC &amp; COVIDWISE &mdash; <span class="muted">Two states, one job: tell people they were exposed</span></h3><span class="label">2020</span></div>
       </a>
     </article><article class="warp__card" data-industry="Productivity SaaS">
       <a href="work/nifty.html" aria-label="Nifty case study">
-        <div class="warp__media" style="--pos:left top"><img src="assets/work/nifty/workloads.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="warp__media" data-cursor="View case"><div class="live" data-live="manual"><img class="live__frame is-active" style="object-position:left top" src="assets/work/nifty/workloads.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:left top" src="assets/work/nifty/tasks-kanban.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:left top" src="assets/work/nifty/discussions.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:left top" src="assets/work/nifty/projects-overview.webp" alt="" loading="lazy" decoding="async"><div class="live__bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div></div>
         <div class="warp__meta"><h3>Nifty &mdash; <span class="muted">Chat, tasks and docs in one tool</span></h3><span class="label">2016 — 2022</span></div>
       </a>
     </article><article class="warp__card" data-industry="Data &amp; developer tools">
       <a href="work/soax.html" aria-label="SOAX case study">
-        <div class="warp__media" style="--pos:center"><img src="assets/work/soax/hero-laptop.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="warp__media" data-cursor="View case"><div class="live" data-live="manual"><img class="live__frame is-active" style="object-position:center" src="assets/work/soax/hero-laptop.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/soax/pricing.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/soax/podcast.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:center" src="assets/work/soax/mobile-pages.webp" alt="" loading="lazy" decoding="async"><div class="live__bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div></div>
         <div class="warp__meta"><h3>SOAX &mdash; <span class="muted">Thirty pages, one calm system</span></h3><span class="label">2023 — 2024</span></div>
       </a>
     </article><article class="warp__card" data-industry="HR tech &amp; AI">
       <a href="work/agenteur.html" aria-label="Agenteur case study">
-        <div class="warp__media" style="--pos:center"><img src="assets/work/agenteur/hero-laptop.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="warp__media" data-cursor="View case"><div class="live" data-live="manual"><img class="live__frame is-active" style="object-position:center" src="assets/work/agenteur/hero-laptop.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/agenteur/candidate-score.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/agenteur/pdf-signup-matching.webp" alt="" loading="lazy" decoding="async"><div class="live__bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div></div></div>
         <div class="warp__meta"><h3>Agenteur &mdash; <span class="muted">Hire top engineers, instantly</span></h3><span class="label">2023</span></div>
       </a>
     </article><article class="warp__card" data-industry="HR tech">
       <a href="work/hirement.html" aria-label="Hirement case study">
-        <div class="warp__media" style="--pos:left top"><img src="assets/work/hirement/loops.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="warp__media" data-cursor="View case"><div class="live" data-live="manual"><img class="live__frame is-active" style="object-position:left top" src="assets/work/hirement/loops.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/hirement/edit-loop.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/hirement/candidate-interview.webp" alt="" loading="lazy" decoding="async"><img class="live__frame" style="object-position:top" src="assets/work/hirement/login.webp" alt="" loading="lazy" decoding="async"><div class="live__bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div></div>
         <div class="warp__meta"><h3>Hirement &mdash; <span class="muted">Interviews with a structure</span></h3><span class="label">2021</span></div>
       </a>
     </article>

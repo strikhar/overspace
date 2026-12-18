@@ -92,6 +92,8 @@ PRINCIPLES = [
 CASES = [
     {
         "slug": "giftly",
+        # Living thumbnail: (image or .mp4/.webm, object-position). First frame = poster.
+        "frames": [("assets/work/giftly/hero-laptop.webp", "center 40%"), ("assets/work/giftly/home-marketplace.webp", "top"), ("assets/work/giftly/pdf-calendar.webp", "top"), ("assets/work/giftly/pdf-gift-card-contacts.webp", "top")],
         "client": "Giftly",
         "title": "One gift, all the best places",
         "industry": "Commerce & gifting",
@@ -128,6 +130,8 @@ CASES = [
     },
     {
         "slug": "atriumhq",
+        # Living thumbnail: (image or .mp4/.webm, object-position). First frame = poster.
+        "frames": [("assets/work/atriumhq/hero-devices.webp", "center"), ("assets/work/atriumhq/sales-coach.webp", "top"), ("assets/work/atriumhq/goals.webp", "top"), ("assets/work/atriumhq/landing-pages.webp", "top")],
         "client": "Atrium",
         "title": "Sales management that explains itself",
         "industry": "Sales & B2B SaaS",
@@ -162,6 +166,8 @@ CASES = [
     },
     {
         "slug": "seated",
+        # Living thumbnail: (image or .mp4/.webm, object-position). First frame = poster.
+        "frames": [("assets/work/seated/interstitial-dark.webp", "center"), ("assets/work/seated/buy-1.webp", "top"), ("assets/work/seated/home-light.webp", "top"), ("assets/work/seated/reminder-dark.webp", "top")],
         "client": "Seated",
         "title": "Frictionless concert ticketing",
         "industry": "Music & entertainment",
@@ -196,6 +202,8 @@ CASES = [
     },
     {
         "slug": "covid-apps",
+        # Living thumbnail: (image or .mp4/.webm, object-position). First frame = poster.
+        "frames": [("assets/work/covid-apps/slowcovidnc-hero-hand.webp", "center 35%"), ("assets/work/covid-apps/slowcovidnc-onboarding.webp", "top"), ("assets/work/covid-apps/covidwise-exposures.webp", "top"), ("assets/work/covid-apps/covidwise-hero-dark.webp", "center")],
         "client": "SpringML",
         "name": "SlowCOVIDNC & COVIDWISE",
         "title": "Two states, one job: tell people they were exposed",
@@ -230,6 +238,8 @@ CASES = [
     },
     {
         "slug": "nifty",
+        # Living thumbnail: (image or .mp4/.webm, object-position). First frame = poster.
+        "frames": [("assets/work/nifty/workloads.webp", "left top"), ("assets/work/nifty/tasks-kanban.webp", "left top"), ("assets/work/nifty/discussions.webp", "left top"), ("assets/work/nifty/projects-overview.webp", "left top")],
         "client": "Nifty",
         "title": "Chat, tasks and docs in one tool",
         "industry": "Productivity SaaS",
@@ -263,6 +273,8 @@ CASES = [
     },
     {
         "slug": "soax",
+        # Living thumbnail: (image or .mp4/.webm, object-position). First frame = poster.
+        "frames": [("assets/work/soax/hero-laptop.webp", "center"), ("assets/work/soax/pricing.webp", "top"), ("assets/work/soax/podcast.webp", "top"), ("assets/work/soax/mobile-pages.webp", "center")],
         "client": "SOAX",
         "title": "Thirty pages, one calm system",
         "industry": "Data & developer tools",
@@ -290,6 +302,8 @@ CASES = [
     },
     {
         "slug": "agenteur",
+        # Living thumbnail: (image or .mp4/.webm, object-position). First frame = poster.
+        "frames": [("assets/work/agenteur/hero-laptop.webp", "center"), ("assets/work/agenteur/candidate-score.webp", "top"), ("assets/work/agenteur/pdf-signup-matching.webp", "top")],
         "client": "Agenteur",
         "title": "Hire top engineers, instantly",
         "industry": "HR tech & AI",
@@ -321,6 +335,8 @@ CASES = [
     },
     {
         "slug": "hirement",
+        # Living thumbnail: (image or .mp4/.webm, object-position). First frame = poster.
+        "frames": [("assets/work/hirement/loops.webp", "left top"), ("assets/work/hirement/edit-loop.webp", "top"), ("assets/work/hirement/candidate-interview.webp", "top"), ("assets/work/hirement/login.webp", "top")],
         "client": "Hirement",
         "title": "Interviews with a structure",
         "industry": "HR tech",
