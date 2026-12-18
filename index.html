@@ -2,962 +2,228 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Overspace — Product Design Studio</title>
-<meta name="description" content="Overspace is a product design studio for startups and teams — MVPs, product improvements, feature design, and launches.">
+<meta name="description" content="Overspace is a product design studio for startups and teams building what’s next — MVPs, product redesigns, design systems, and the features that take products from good to shipped.">
 <link rel="canonical" href="https://overspace.co/">
-<link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
-<link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Overspace — Product Design Studio">
-<meta property="og:description" content="We design and ship first versions of new products, sharpen the ones already live, and design the features that take them from good to shipped.">
+<meta property="og:description" content="Overspace is a product design studio for startups and teams building what’s next — MVPs, product redesigns, design systems, and the features that take products from good to shipped.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://overspace.co">
+<meta property="og:url" content="https://overspace.co/">
 <meta property="og:image" content="https://overspace.co/og-image-nifty.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Overspace — Product Design Studio">
-<meta name="twitter:description" content="Product design studio for startups and teams — MVPs, product improvements, feature design, and launches.">
+<meta name="twitter:description" content="Overspace is a product design studio for startups and teams building what’s next — MVPs, product redesigns, design systems, and the features that take products from good to shipped.">
 <meta name="twitter:image" content="https://overspace.co/og-image-nifty.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@700&family=Kalam:wght@700&family=Patrick+Hand&family=Shadows+Into+Light&family=Gochi+Hand&display=swap" rel="stylesheet">
-<style>
-  html{
-    scroll-behavior:smooth;
-  }
-  @media (prefers-reduced-motion: reduce){
-    html{
-      scroll-behavior:auto;
-    }
-  }
-  body{
-    font-family:Arial, Helvetica, sans-serif;
-    max-width:640px;
-    margin:40px auto;
-    padding:0 16px 60px;
-    background:#ffffff;
-    color:#111111;
-    font-size:15px;
-    line-height:21px;
-  }
-  a{
-    color:#111111;
-    text-decoration:underline;
-    text-decoration-color:#111111;
-    background-color:#fbbaac;
-  }
-  a:hover{
-    color:rgb(0,138,252);
-  }
-  h1{
-    margin:0.2em 0 0.4em;
-    line-height:0;
-  }
-  .sr-only{
-    position:absolute;
-    width:1px;
-    height:1px;
-    padding:0;
-    margin:-1px;
-    overflow:hidden;
-    clip:rect(0,0,0,0);
-    white-space:nowrap;
-    border:0;
-  }
-  #logo-canvas{
-    display:block;
-    width:100%;
-    max-width:420px;
-    height:96px;
-  }
-  h2{
-    margin:1.8em 0 0.35em;
-    text-transform:uppercase;
-    font-size:16px;
-    font-weight:600;
-    scroll-margin-top:20px;
-  }
-  .meta-links{
-    font-size:0.9em;
-  }
-  .quote{
-    font-style:italic;
-  }
-  .site-nav{
-    margin:2em 0 2.75em;
-  }
-  .site-nav a{
-    color:rgb(0,0,0) !important;
-    text-decoration:none !important;
-    background-color:transparent !important;
-    margin-right:40px;
-    font-size:14px;
-    font-weight:400;
-    font-style:normal;
-    line-height:normal;
-  }
-  .site-nav a:last-child{
-    margin-right:0;
-  }
-  .site-nav a:hover{
-    color:rgb(0,138,252) !important;
-  }
-  .nav-target{
-    padding:6px 8px;
-    margin:0 -8px;
-    border-radius:2px;
-    scroll-margin-top:20px;
-  }
-  .nav-target.flash{
-    animation:flash-highlight 1.6s ease-out;
-  }
-  @keyframes flash-highlight{
-    0%{background-color:#fbbaac;}
-    55%{background-color:#fbbaac;}
-    100%{background-color:transparent;}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .nav-target.flash{
-      animation:none;
-    }
-  }
-  @media (max-width:480px){
-    .site-nav a{
-      margin-right:18px;
-    }
-  }
-
-  #assistant-widget{
-    position:fixed;
-    right:20px;
-    bottom:20px;
-    z-index:1000;
-    font-family:Arial, Helvetica, sans-serif;
-    font-size:15px;
-  }
-  #assistant-toggle{
-    width:60px;
-    height:60px;
-    border-radius:50%;
-    background:#ffffff;
-    border:2px solid #111111;
-    box-shadow:0 4px 14px rgba(0,0,0,0.18);
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:0;
-    position:relative;
-    transform:rotate(-6deg);
-    transition:transform 0.15s ease;
-  }
-  #assistant-toggle:hover{
-    transform:rotate(-6deg) scale(1.06);
-  }
-  #assistant-toggle:active{
-    transform:rotate(-6deg) scale(0.96);
-  }
-  #assistant-mascot{
-    position:relative;
-    display:inline-block;
-    font-size:30px;
-    line-height:1;
-    animation:mascot-bob 3.2s ease-in-out infinite;
-    transform-origin:50% 70%;
-  }
-  @keyframes mascot-bob{
-    0%,100%{ transform:translateY(0) rotate(0deg); }
-    50%{ transform:translateY(-3px) rotate(-4deg); }
-  }
-  @keyframes mascot-shrug{
-    0%,100%{ transform:rotate(0deg) translateY(0); }
-    25%{ transform:rotate(-9deg) translateY(-1px); }
-    50%{ transform:rotate(0deg) translateY(0); }
-    75%{ transform:rotate(9deg) translateY(-1px); }
-  }
-  #assistant-mascot.shrugging{
-    animation:mascot-shrug 0.6s ease-in-out;
-  }
-  @keyframes mascot-spin{
-    0%{ transform:rotate(0deg); }
-    100%{ transform:rotate(360deg); }
-  }
-  #assistant-mascot.spinning{
-    animation:mascot-spin 0.6s ease-in-out;
-  }
-  .mascot-eyes{
-    position:absolute;
-    top:6px;
-    left:50%;
-    transform:translate(-50%, 0);
-    transition:transform 0.25s ease;
-    display:flex;
-    gap:5px;
-  }
-  #assistant-mascot.look-left .mascot-eyes{
-    transform:translate(calc(-50% - 3px), 0);
-  }
-  #assistant-mascot.look-right .mascot-eyes{
-    transform:translate(calc(-50% + 3px), 0);
-  }
-  #assistant-mascot.look-up .mascot-eyes{
-    transform:translate(-50%, -2px);
-  }
-  .mascot-eyes span{
-    width:4px;
-    height:4px;
-    border-radius:50%;
-    background:#111111;
-    display:block;
-  }
-  @keyframes mascot-blink{
-    0%,100%{ transform:scaleY(1); }
-    50%{ transform:scaleY(0.15); }
-  }
-  #assistant-mascot.blinking .mascot-eyes span{
-    animation:mascot-blink 0.3s ease;
-  }
-  #assistant-mascot.winking .mascot-eyes span:first-child{
-    animation:mascot-blink 0.4s ease;
-  }
-  .mascot-hand{
-    position:absolute;
-    top:-4px;
-    right:-11px;
-    font-size:16px;
-    opacity:0;
-    transform:rotate(0deg) scale(0.5);
-    transform-origin:bottom center;
-    pointer-events:none;
-  }
-  @keyframes mascot-wave{
-    0%{ opacity:0; transform:rotate(0deg) scale(0.5); }
-    15%{ opacity:1; transform:rotate(18deg) scale(1); }
-    32%{ transform:rotate(-14deg) scale(1); }
-    49%{ transform:rotate(18deg) scale(1); }
-    66%{ transform:rotate(-10deg) scale(1); }
-    85%{ opacity:1; transform:rotate(4deg) scale(1); }
-    100%{ opacity:0; transform:rotate(0deg) scale(0.6); }
-  }
-  #assistant-mascot.waving .mascot-hand{
-    animation:mascot-wave 1.15s ease;
-  }
-  .mascot-zzz{
-    position:absolute;
-    top:-16px;
-    right:-8px;
-    font-size:13px;
-    opacity:0;
-  }
-  @keyframes mascot-zzz{
-    0%{ opacity:0; transform:translateY(4px) scale(0.6); }
-    20%{ opacity:1; transform:translateY(-2px) scale(1); }
-    80%{ opacity:1; transform:translateY(-10px) scale(1); }
-    100%{ opacity:0; transform:translateY(-16px) scale(0.8); }
-  }
-  #assistant-mascot.sleepy .mascot-zzz{
-    animation:mascot-zzz 2.2s ease;
-  }
-  @media (prefers-reduced-motion: reduce){
-    #assistant-mascot.shrugging,
-    #assistant-mascot.spinning,
-    #assistant-mascot.blinking .mascot-eyes span,
-    #assistant-mascot.winking .mascot-eyes span:first-child,
-    #assistant-mascot.waving .mascot-hand,
-    #assistant-mascot.sleepy .mascot-zzz{
-      animation:none;
-    }
-    .mascot-eyes{
-      transition:none;
-    }
-  }
-  .assistant-badge{
-    position:absolute;
-    top:-2px;
-    right:-2px;
-    width:12px;
-    height:12px;
-    border-radius:50%;
-    background:#e0433c;
-    border:2px solid #ffffff;
-  }
-  #assistant-widget.opened .assistant-badge{
-    display:none;
-  }
-  #assistant-panel{
-    position:absolute;
-    right:0;
-    bottom:76px;
-    width:320px;
-    max-width:calc(100vw - 40px);
-    max-height:70vh;
-    background:#ffffff;
-    border:2px solid #111111;
-    border-radius:12px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.2);
-    display:flex;
-    flex-direction:column;
-    overflow:hidden;
-  }
-  #assistant-panel[hidden]{
-    display:none;
-  }
-  #assistant-panel-header{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:12px 14px;
-    background:#fbbaac;
-    border-bottom:2px solid #111111;
-    font-weight:600;
-    font-size:14px;
-  }
-  #assistant-close{
-    background:none;
-    border:none;
-    font-size:20px;
-    line-height:1;
-    cursor:pointer;
-    color:#111111;
-    padding:0 4px;
-  }
-  #assistant-messages{
-    flex:1;
-    overflow-y:auto;
-    padding:14px;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    font-size:14px;
-    line-height:1.4;
-  }
-  .assistant-msg{
-    max-width:85%;
-    padding:8px 11px;
-    border-radius:10px;
-    border:1.5px solid #111111;
-  }
-  .assistant-msg.bot{
-    align-self:flex-start;
-    background:#f7f7f7;
-    border-bottom-left-radius:2px;
-  }
-  .assistant-msg.user{
-    align-self:flex-end;
-    background:#fbbaac;
-    border-bottom-right-radius:2px;
-  }
-  .assistant-typing{
-    align-self:flex-start;
-    display:flex;
-    gap:4px;
-    padding:10px 12px;
-    border:1.5px solid #111111;
-    border-radius:10px;
-    border-bottom-left-radius:2px;
-    background:#f7f7f7;
-  }
-  .assistant-typing span{
-    width:6px;
-    height:6px;
-    border-radius:50%;
-    background:#111111;
-    opacity:0.5;
-    animation:typing-bounce 1s infinite ease-in-out;
-  }
-  .assistant-typing span:nth-child(2){ animation-delay:0.15s; }
-  .assistant-typing span:nth-child(3){ animation-delay:0.3s; }
-  @keyframes typing-bounce{
-    0%,60%,100%{ transform:translateY(0); opacity:0.5; }
-    30%{ transform:translateY(-4px); opacity:1; }
-  }
-  .assistant-chips{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-  }
-  .assistant-chip{
-    border:1.5px solid #111111;
-    background:#ffffff;
-    border-radius:999px;
-    padding:6px 12px;
-    font-size:13px;
-    cursor:pointer;
-    font-family:inherit;
-  }
-  .assistant-chip:hover{
-    background:#fbbaac;
-  }
-  #assistant-form{
-    display:flex;
-    gap:8px;
-    padding:10px;
-    border-top:2px solid #111111;
-  }
-  #assistant-input{
-    flex:1;
-    min-width:0;
-    border:1.5px solid #111111;
-    border-radius:8px;
-    padding:8px 10px;
-    font-size:14px;
-    font-family:inherit;
-  }
-  #assistant-input:focus{
-    outline:2px solid rgb(0,138,252);
-    outline-offset:1px;
-  }
-  #assistant-form button{
-    width:38px;
-    flex:none;
-    border:1.5px solid #111111;
-    border-radius:8px;
-    background:#111111;
-    color:#ffffff;
-    font-size:16px;
-    cursor:pointer;
-  }
-  @media (max-width:480px){
-    #assistant-panel{
-      width:calc(100vw - 32px);
-      right:-4px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce){
-    #assistant-mascot{
-      animation:none;
-    }
-    .assistant-typing span{
-      animation:none;
-    }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-
-<h1><canvas id="logo-canvas" aria-hidden="true"></canvas><span class="sr-only">Overspace</span></h1>
-
-<nav class="site-nav">
-  <a href="#clients">Clients</a>
-  <a href="#what-we-do">Services</a>
-  <a href="#how-we-work">Process</a>
-  <a href="#team">Team</a>
-  <a href="#contact">Contact</a>
-</nav>
-
-<p>We&rsquo;re a product design studio for startups and teams building what&rsquo;s next. We design and ship first versions of new products, sharpen the ones already live, and design the features that take them from good to shipped. We think in interfaces, but we start with the problem.</p>
-
-<p>Alongside client work, we build and ship our own AI experiments. More on that soon.</p>
-
-<p><a href="mailto:hi@illia.co">Email us if you want to build something</a></p>
-
-<section id="clients" class="nav-target">
-
-<h2>Who we&rsquo;ve worked with</h2>
-
-<p>Our work has shipped inside companies building in fintech, proptech, healthcare, and productivity &mdash; including the first official COVID-19 detection apps in the US and apps featured as Apple&rsquo;s App of the Day multiple times. A few of our products are used by hundreds of millions of people worldwide, including Harry Styles, Olivia Rodrigo, Ariana Grande, Elton John, and others. No big deal.</p>
-
-<p>Our clients over the years include Giftly, Variant 3D, Seated, Nifty, HousingAnywhere, Atrium, Showcase, Flex, Impulse, Method, Ring4, SpringML, Corner Table, Dat.ai, Synchro, and dozens more.</p>
-
-</section>
-
-<section id="what-we-do" class="nav-target">
-
-<h2>What we do</h2>
-
-<p><strong>Product strategy.</strong> Getting to the right problem before we design a single screen.</p>
-
-<p><strong>Rapid prototyping.</strong> Clickable prototypes in days, so ideas get tested before they get built.</p>
-
-<p><strong>User research.</strong> Interviews and usability testing with real users, not just stakeholders.</p>
-
-<p><strong>UI/UX design.</strong> Zero-to-one MVPs, feature design, and sharpening what&rsquo;s already live.</p>
-
-<p><strong>Design systems.</strong> Components and patterns your team can keep building on after we&rsquo;re gone.</p>
-
-<p>We&rsquo;re not hired guns &mdash; we&rsquo;re partners in your business. We&rsquo;ve built dozens of products, including our own, so we fully immerse in every project we take on.</p>
-
-</section>
-
-<section id="how-we-work" class="nav-target">
-
-<h2>How we work</h2>
-
-<p>Research first &mdash; we understand the problem before designing anything. Then concept, then wireframes, then interface. Where it helps, AI does the heavy lifting: imagery in Recraft, prototypes in Claude Code, a design system scaffolded in Claude and Storybook. Sometimes (but not always) we now skip Figma entirely.</p>
-
-<p>What AI doesn&rsquo;t do is decide what&rsquo;s right.</p>
-
-<p>The problems we&rsquo;re solving are human ones, so the judgment stays human &mdash; built from years of actually shipping products and from talking to the people who use them. That&rsquo;s the mix: fast tools, operated by people who&rsquo;ve done this before.</p>
-
-</section>
-
-<h2>What people say</h2>
-
-<p class="quote">&ldquo;Overspace is one of the best design teams we&rsquo;ve worked with. Their work has the power to change your business.&rdquo; &mdash; Djordy Seelmann, CEO at HousingAnywhere</p>
-
-<p class="quote">&ldquo;Extremely fortunate to have worked with Overspace &mdash; the first thing any user comments on is our clean, playful UI and straightforward UX. They designed all of our assets from scratch &mdash; all I sent them was a Dropbox Paper file. We&rsquo;re in a crowded market and without Overspace, we couldn&rsquo;t have possibly stood out.&rdquo; &mdash; Amay Sheth, Co-Founder &amp; CEO at Showcase</p>
-
-<p class="quote">&ldquo;I had the chance to collaborate with Overspace to build an innovative landing page builder. Landing page building is a complex topic, and they nailed it. Smart, committed to success, and a pleasure to work with. I cannot recommend Overspace higher.&rdquo; &mdash; Vincent Chevalier, Founder at Impulse Analytics</p>
-
-<section id="team" class="nav-target">
-
-<h2>Who&rsquo;s behind it</h2>
-
-<p>Overspace was co-founded by Illia Strikhar, Dmytro Strykhar, and Niia Bieliavtseva. We&rsquo;re a fully remote team and operate between New York, Berlin, and Athens.</p>
-
-</section>
-
-<section id="contact" class="nav-target">
-
-<h2>Get in touch</h2>
-
-<p>Email: <a href="mailto:hi@illia.co">hi@illia.co</a></p>
-
-<p class="meta-links"><a href="/llms.txt">llms.txt</a> &middot; <a href="https://chatgpt.com/?q=Tell%20me%20about%20Overspace%2C%20a%20product%20design%20studio%20at%20overspace.co">Ask ChatGPT</a> &middot; <a href="https://claude.ai/new?q=Tell%20me%20about%20Overspace%2C%20a%20product%20design%20studio%20at%20overspace.co">Ask Claude</a> &middot; <a href="https://grok.com/?q=Tell%20me%20about%20Overspace%2C%20a%20product%20design%20studio%20at%20overspace.co">Ask Grok</a></p>
-
-</section>
-
-<div id="assistant-widget">
-  <button id="assistant-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="assistant-panel" aria-label="Chat with our assistant">
-    <span id="assistant-mascot" aria-hidden="true">
-      <span class="mascot-clip">&#128206;</span>
-      <span class="mascot-eyes"><span></span><span></span></span>
-      <span class="mascot-hand">&#128075;</span>
-      <span class="mascot-zzz">&#128164;</span>
-    </span>
-    <span class="assistant-badge" aria-hidden="true"></span>
-  </button>
-
-  <div id="assistant-panel" role="dialog" aria-label="Chat with Overspace" hidden>
-    <div id="assistant-panel-header">
-      <span>Hi, I&rsquo;m Clip</span>
-      <button id="assistant-close" type="button" aria-label="Close chat">&times;</button>
-    </div>
-    <div id="assistant-messages"></div>
-    <form id="assistant-form">
-      <input id="assistant-input" type="text" placeholder="Ask me anything&hellip;" autocomplete="off" aria-label="Type a message">
-      <button type="submit" aria-label="Send">&rarr;</button>
-    </form>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="Overspace — home"><span class="brand__mark" aria-hidden="true"></span>Overspace</a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="work/index.html">Work</a>
+    <a href="studio.html">Studio</a>
+    <a href="index.html#capacity">Availability</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+  <div class="nav__right">
+    <a class="status" href="index.html#capacity"><span class="status__dot" aria-hidden="true"></span><span class="status__full" data-cap="status-full">At capacity</span><span class="status__short" data-cap="status-short">At capacity</span></a>
+    <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
   </div>
+</header>
+<div class="menu" id="menu">
+  <nav aria-label="Mobile">
+    <a class="menu__link" href="index.html">Home</a>
+    <a class="menu__link" href="work/index.html">Work</a>
+    <a class="menu__link" href="studio.html">Studio</a>
+    <a class="menu__link" href="index.html#contact">Contact</a>
+  </nav>
+  <a class="label" href="mailto:hi@illia.co">hi@illia.co</a>
 </div>
+<main id="main">
 
-<script>
-(function(){
-  var canvas = document.getElementById('logo-canvas');
-  var ctx = canvas.getContext('2d');
-  var fonts = ['Permanent Marker','Caveat','Kalam','Patrick Hand','Shadows Into Light','Gochi Hand'];
-  var crayons = ['#e0433c','#1d6fe0','#2a9d47','#f2a30f','#8e44ad','#e0559f','#16a085','#c0392b','#2980b9'];
-  var text = 'Overspace';
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+<section class="hero">
+  <canvas class="stars" data-mode="drift" aria-hidden="true"></canvas>
+  <div class="wrap hero__inner">
+    <div class="hero__eyebrow reveal"><span class="label">Product design studio</span><span class="label">&mdash;</span><span class="label">Est. 2016 &middot; NYC / Berlin / Athens</span></div>
+    <h1 class="display split"><span class="line"><span style="--i:0">Product design</span></span><span class="line"><span style="--i:1">for teams building</span></span><span class="line"><span style="--i:2">what&rsquo;s <em>next</em><span class='hero__orbit' aria-hidden='true'></span></span></span></h1>
+    <div class="hero__foot">
+      <p class="lede reveal" style="--d:.5s">We design and ship first versions of new products, sharpen the ones already live, and build the systems that let teams keep going &mdash; across eight industries and counting.</p>
+      <div class="hero__ctas reveal" style="--d:.6s">
+        <a class="btn" href="#work">See the work <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <a class="btn btn--ghost" href="#contact">Start a project</a>
+      </div>
+      <div class="hero__scroll reveal label" style="--d:.7s"><i></i>Scroll</div>
+    </div>
+  </div>
+</section>
 
-  function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+<section class="warp" id="work" aria-label="Selected case studies">
+  <div class="warp__stage">
+    <canvas class="stars" data-mode="warp" data-density="0.00035" aria-hidden="true"></canvas>
+    <div class="warp__hud">
+      <div class="warp__hud-top">
+        <h2 class="warp__title">Selected <em>work</em></h2>
+        <div class="warp__counter"><b>01</b><span class="muted">/08</span><small>Case studies</small></div>
+      </div>
+      <div class="warp__hud-bot">
+        <div><p class="label" style="margin-bottom:6px">Industry</p><p class="warp__industry"><span>Commerce &amp; gifting</span></p></div>
+        <div class="warp__progress" aria-hidden="true"><i></i></div>
+        <a class="btn btn--ghost warp__cta" href="work/index.html">All work <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      </div>
+    </div>
+    <div class="warp__world">
+    <article class="warp__card" data-industry="Commerce &amp; gifting">
+      <a href="work/giftly.html" aria-label="Giftly case study">
+        <div class="warp__media" style="--pos:center 40%"><img src="assets/work/giftly/hero-laptop.webp" alt="" loading="eager" decoding="async"></div>
+        <div class="warp__meta"><h3>Giftly &mdash; <span class="muted">One gift, all the best places</span></h3><span class="label">2024 — now</span></div>
+      </a>
+    </article><article class="warp__card" data-industry="Sales &amp; B2B SaaS">
+      <a href="work/atriumhq.html" aria-label="Atrium case study">
+        <div class="warp__media" style="--pos:center"><img src="assets/work/atriumhq/hero-devices.webp" alt="" loading="eager" decoding="async"></div>
+        <div class="warp__meta"><h3>Atrium &mdash; <span class="muted">Sales management that explains itself</span></h3><span class="label">2022 — 2024</span></div>
+      </a>
+    </article><article class="warp__card" data-industry="Music &amp; entertainment">
+      <a href="work/seated.html" aria-label="Seated case study">
+        <div class="warp__media" style="--pos:center"><img src="assets/work/seated/interstitial-dark.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="warp__meta"><h3>Seated &mdash; <span class="muted">Frictionless concert ticketing</span></h3><span class="label">2020</span></div>
+      </a>
+    </article><article class="warp__card" data-industry="Health &amp; public sector">
+      <a href="work/covid-apps.html" aria-label="SlowCOVIDNC &amp; COVIDWISE case study">
+        <div class="warp__media" style="--pos:center 35%"><img src="assets/work/covid-apps/slowcovidnc-hero-hand.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="warp__meta"><h3>SlowCOVIDNC &amp; COVIDWISE &mdash; <span class="muted">Two states, one job: tell people they were exposed</span></h3><span class="label">2020</span></div>
+      </a>
+    </article><article class="warp__card" data-industry="Productivity SaaS">
+      <a href="work/nifty.html" aria-label="Nifty case study">
+        <div class="warp__media" style="--pos:left top"><img src="assets/work/nifty/workloads.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="warp__meta"><h3>Nifty &mdash; <span class="muted">Chat, tasks and docs in one tool</span></h3><span class="label">2016 — 2022</span></div>
+      </a>
+    </article><article class="warp__card" data-industry="Data &amp; developer tools">
+      <a href="work/soax.html" aria-label="SOAX case study">
+        <div class="warp__media" style="--pos:center"><img src="assets/work/soax/hero-laptop.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="warp__meta"><h3>SOAX &mdash; <span class="muted">Thirty pages, one calm system</span></h3><span class="label">2023 — 2024</span></div>
+      </a>
+    </article><article class="warp__card" data-industry="HR tech &amp; AI">
+      <a href="work/agenteur.html" aria-label="Agenteur case study">
+        <div class="warp__media" style="--pos:center"><img src="assets/work/agenteur/hero-laptop.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="warp__meta"><h3>Agenteur &mdash; <span class="muted">Hire top engineers, instantly</span></h3><span class="label">2023</span></div>
+      </a>
+    </article><article class="warp__card" data-industry="HR tech">
+      <a href="work/hirement.html" aria-label="Hirement case study">
+        <div class="warp__media" style="--pos:left top"><img src="assets/work/hirement/loops.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="warp__meta"><h3>Hirement &mdash; <span class="muted">Interviews with a structure</span></h3><span class="label">2021</span></div>
+      </a>
+    </article>
+    </div>
+  </div>
+</section>
 
-  function resizeCanvas(){
-    var cssWidth = canvas.clientWidth;
-    var cssHeight = canvas.clientHeight;
-    var dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.max(1, Math.round(cssWidth * dpr));
-    canvas.height = Math.max(1, Math.round(cssHeight * dpr));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return { w: cssWidth, h: cssHeight };
-  }
+<div class="marquee" aria-label="Clients"><div class="marquee__track"><span>Giftly</span><span>Seated</span><span>Atrium</span><span>Nifty</span><span>HousingAnywhere</span><span>SOAX</span><span>Showcase</span><span>SpringML</span><span>Matter</span><span>Variant 3D</span><span>Flex</span><span>Impulse</span><span>Method</span><span>Ring4</span><span>Corner Table</span><span>Dat.ai</span><span>Synchro</span><span>Agenteur</span><span>Hirement</span><span>Giftly</span><span>Seated</span><span>Atrium</span><span>Nifty</span><span>HousingAnywhere</span><span>SOAX</span><span>Showcase</span><span>SpringML</span><span>Matter</span><span>Variant 3D</span><span>Flex</span><span>Impulse</span><span>Method</span><span>Ring4</span><span>Corner Table</span><span>Dat.ai</span><span>Synchro</span><span>Agenteur</span><span>Hirement</span></div></div>
 
-  function fitFontSize(font, w, h){
-    var size = Math.floor(h * 0.62);
-    ctx.textBaseline = 'alphabetic';
-    while (size > 14) {
-      ctx.font = size + 'px "' + font + '"';
-      if (ctx.measureText(text).width <= w - 16) break;
-      size -= 2;
-    }
-    return size;
-  }
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label reveal">By the numbers</p>
+      <h2 class="h2 split"><span class="line"><span style="--i:0">A decade of shipping.</span></span><span class="line"><span style="--i:1"><em>Hundreds of millions</em> of users.</span></span></h2>
+    </div>
+    <div class="stats"><div class="stat reveal" style="--d:0.00s"><span class="stat__num"><span data-count="10">10</span><sup>+</sup></span><p>Years designing and shipping digital products.</p></div><div class="stat reveal" style="--d:0.08s"><span class="stat__num"><span data-count="8">8</span><sup></sup></span><p>Industries, from public health to live music.</p></div><div class="stat reveal" style="--d:0.16s"><span class="stat__num"><span data-count="100">100</span><sup>M+</sup></span><p>People using products we’ve designed.</p></div><div class="stat reveal" style="--d:0.24s"><span class="stat__num">$<span data-count="650">650</span><sup>M+</sup></span><p>In ticket and merch sales on a platform we designed.</p></div></div>
+  </div>
+</section>
 
-  function drawCrayonLogo(){
-    var font = pick(fonts);
-    var colorA = pick(crayons);
-    var colorB = pick(crayons);
-    if (colorB === colorA) colorB = pick(crayons);
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label reveal">Industries</p>
+      <h2 class="h2 split"><span class="line"><span style="--i:0">Eight industries.</span></span><span class="line"><span style="--i:1">One standard.</span></span></h2>
+      <p class="lede reveal">Public health apps for two US states. Ticketing for the world&rsquo;s biggest artists. AI for sales teams. The problems change; the rigour doesn&rsquo;t.</p>
+    </div>
+    <div class="industries"><a class="industry reveal" href="work/giftly.html" data-img="assets/work/giftly/home-marketplace.webp"><span class="label">01</span><span class="industry__name">Commerce &amp; gifting</span><span class="industry__clients">Giftly, Variant 3D, Flex, Method</span><span class="industry__arrow"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 17L17 5M8 5h9v9" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="industry reveal" href="work/seated.html" data-img="assets/work/seated/interstitial-dark.webp"><span class="label">02</span><span class="industry__name">Music &amp; entertainment</span><span class="industry__clients">Seated, Showcase</span><span class="industry__arrow"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 17L17 5M8 5h9v9" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="industry reveal" href="work/covid-apps.html" data-img="assets/work/covid-apps/slowcovidnc-collage.webp"><span class="label">03</span><span class="industry__name">Health &amp; wellbeing</span><span class="industry__clients">SlowCOVIDNC, COVIDWISE, Matter</span><span class="industry__arrow"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 17L17 5M8 5h9v9" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="industry reveal" href="work/atriumhq.html" data-img="assets/work/atriumhq/sales-coach.webp"><span class="label">04</span><span class="industry__name">Sales &amp; B2B SaaS</span><span class="industry__clients">Atrium, Impulse</span><span class="industry__arrow"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 17L17 5M8 5h9v9" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="industry reveal" href="work/agenteur.html" data-img="assets/work/agenteur/candidate-score.webp"><span class="label">05</span><span class="industry__name">HR tech &amp; AI</span><span class="industry__clients">Agenteur, Hirement</span><span class="industry__arrow"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 17L17 5M8 5h9v9" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="industry reveal" href="work/soax.html" data-img="assets/work/soax/pricing.webp"><span class="label">06</span><span class="industry__name">Data &amp; developer tools</span><span class="industry__clients">SOAX, SpringML, Dat.ai</span><span class="industry__arrow"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 17L17 5M8 5h9v9" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="industry reveal" href="work/nifty.html" data-img="assets/work/nifty/tasks-kanban.webp"><span class="label">07</span><span class="industry__name">Productivity &amp; comms</span><span class="industry__clients">Nifty, Synchro, Ring4</span><span class="industry__arrow"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 17L17 5M8 5h9v9" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="industry reveal" href="work/index.html" data-img="assets/work/hirement/loops.webp"><span class="label">08</span><span class="industry__name">Proptech &amp; hospitality</span><span class="industry__clients">HousingAnywhere, Corner Table</span><span class="industry__arrow"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 17L17 5M8 5h9v9" stroke="currentColor" stroke-width="1.6"/></svg></span></a></div>
+  </div>
+  <div class="industry__peek" aria-hidden="true"><img alt=""></div>
+</section>
 
-    var dims = resizeCanvas();
-    ctx.clearRect(0, 0, dims.w, dims.h);
+<section id="capacity" class="capacity" data-inview>
+  <canvas class="stars" data-mode="drift" data-density="0.00012" aria-hidden="true"></canvas>
+  <div class="capacity__inner">
+    <div class="capacity__top">
+      <div style="grid-column:1/span 8">
+        <p class="label" style="margin-bottom:28px">Availability &middot; <span data-cap="booked">4</span>/<span data-cap="per-month">4</span> booked</p>
+        <h2 class="h1">Four projects a month. <em data-cap="headline">Fully booked.</em></h2>
+      </div>
+      <p>We cap the studio at four engagements a month, so every project gets a senior team from first call to launch &mdash; never a rotation of juniors. It&rsquo;s why our clients stay for years.</p>
+    </div>
+    <div class="slots"><div class="slot" style="--i:0"><span class="label">Slot 01</span><span class="slot__stamp">Booked</span><div><span class="slot__num">01</span><div class="slot__state" style="margin-top:12px"><i></i><span class="slot__label">Booked</span></div></div></div><div class="slot" style="--i:1"><span class="label">Slot 02</span><span class="slot__stamp">Booked</span><div><span class="slot__num">02</span><div class="slot__state" style="margin-top:12px"><i></i><span class="slot__label">Booked</span></div></div></div><div class="slot" style="--i:2"><span class="label">Slot 03</span><span class="slot__stamp">Booked</span><div><span class="slot__num">03</span><div class="slot__state" style="margin-top:12px"><i></i><span class="slot__label">Booked</span></div></div></div><div class="slot" style="--i:3"><span class="label">Slot 04</span><span class="slot__stamp">Booked</span><div><span class="slot__num">04</span><div class="slot__state" style="margin-top:12px"><i></i><span class="slot__label">Booked</span></div></div></div></div>
+    <div class="capacity__foot">
+      <p class="capacity__next"><span data-cap-full>Next opening: <em data-cap="next">February 2027</em></span><span data-cap-open hidden><em data-cap="open">1</em> slot open this month</span></p>
+      <a class="btn" href="mailto:hi@illia.co?subject=Waitlist%20%E2%80%94%20Overspace"><span data-cap-full>Join the waitlist</span><span data-cap-open hidden>Book a call</span> <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+</section>
 
-    document.fonts.load('62px "' + font + '"').catch(function(){}).then(function(){
-      var size = fitFontSize(font, dims.w, dims.h);
-      ctx.font = size + 'px "' + font + '"';
-      ctx.textBaseline = 'alphabetic';
-      ctx.clearRect(0, 0, dims.w, dims.h);
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label reveal">What we do</p>
+      <h2 class="h2 split"><span class="line"><span style="--i:0">From the first sketch</span></span><span class="line"><span style="--i:1">to the system <em>behind it.</em></span></span></h2>
+    </div>
+    <div class="services"><details class="service reveal" open><summary><span class="label">01</span><h3 class="h3">Product strategy</h3><span class="service__plus" aria-hidden="true"></span></summary><div class="service__body"><p>Getting to the right problem before we design a single screen. We map the business, the users and the constraints, then agree on what to build first.</p><ul><li class="chip">Discovery workshops</li><li class="chip">Opportunity mapping</li><li class="chip">Roadmaps</li><li class="chip">Success metrics</li></ul></div></details><details class="service reveal"><summary><span class="label">02</span><h3 class="h3">User research</h3><span class="service__plus" aria-hidden="true"></span></summary><div class="service__body"><p>Interviews and usability testing with real users, not just stakeholders. Every project starts with conversations, and keeps going with them.</p><ul><li class="chip">Interviews</li><li class="chip">Usability testing</li><li class="chip">In-product surveys</li><li class="chip">Analytics &amp; A/B tests</li></ul></div></details><details class="service reveal"><summary><span class="label">03</span><h3 class="h3">Rapid prototyping</h3><span class="service__plus" aria-hidden="true"></span></summary><div class="service__body"><p>Clickable prototypes in days, so ideas get tested before they get built. Often coded, with AI doing the heavy lifting.</p><ul><li class="chip">Clickable prototypes</li><li class="chip">Coded prototypes</li><li class="chip">Concept sprints</li></ul></div></details><details class="service reveal"><summary><span class="label">04</span><h3 class="h3">UI/UX design</h3><span class="service__plus" aria-hidden="true"></span></summary><div class="service__body"><p>Zero-to-one MVPs, new features, and sharpening what’s already live. Web, iOS, Android, Mac, and email.</p><ul><li class="chip">0→1 MVPs</li><li class="chip">Product redesigns</li><li class="chip">Feature design</li><li class="chip">Mobile apps</li><li class="chip">Dashboards</li></ul></div></details><details class="service reveal"><summary><span class="label">05</span><h3 class="h3">Design systems</h3><span class="service__plus" aria-hidden="true"></span></summary><div class="service__body"><p>Tokens, components and patterns your team can keep building on after we’ve gone. Handed off so engineers can map them one to one.</p><ul><li class="chip">Tokens</li><li class="chip">Component libraries</li><li class="chip">Storybook</li><li class="chip">Documentation</li></ul></div></details><details class="service reveal"><summary><span class="label">06</span><h3 class="h3">Brand &amp; marketing sites</h3><span class="service__plus" aria-hidden="true"></span></summary><div class="service__body"><p>Identities and sites that look like the same company as the product. From a logo to thirty-page marketing systems.</p><ul><li class="chip">Logos &amp; identity</li><li class="chip">Marketing sites</li><li class="chip">Launch pages</li></ul></div></details></div>
+  </div>
+</section>
 
-      var x = 2;
-      var baseY = dims.h * 0.68;
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label reveal">How we work</p>
+      <h2 class="h2 split"><span class="line"><span style="--i:0">Fast tools.</span></span><span class="line"><span style="--i:1"><em>Human</em> judgment.</span></span></h2>
+      <p class="lede reveal">Research first, always. AI does the heavy lifting in production &mdash; imagery in Recraft, prototypes in Claude Code, systems scaffolded in Storybook. What it doesn&rsquo;t do is decide what&rsquo;s right.</p>
+    </div>
+    <div class="process" data-inview><div class="step" style="--i:0"><span class="step__bar"></span><span class="step__n">01 / 05</span><h3 class="h3">Research</h3><p>We understand the problem, the people and the numbers before designing anything.</p></div><div class="step" style="--i:1"><span class="step__bar"></span><span class="step__n">02 / 05</span><h3 class="h3">Concept</h3><p>A few directions, argued for and tested quickly. We pick one together.</p></div><div class="step" style="--i:2"><span class="step__bar"></span><span class="step__n">03 / 05</span><h3 class="h3">Wireframes</h3><p>Structure and flows first, often as coded prototypes built in days.</p></div><div class="step" style="--i:3"><span class="step__bar"></span><span class="step__n">04 / 05</span><h3 class="h3">Interface</h3><p>The real thing, on a system your engineers can build from.</p></div><div class="step" style="--i:4"><span class="step__bar"></span><span class="step__n">05 / 05</span><h3 class="h3">Ship &amp; iterate</h3><p>We stay through launch, measure, and keep sharpening.</p></div></div>
+  </div>
+</section>
 
-      for (var i = 0; i < text.length; i++) {
-        var ch = text[i];
-        var w = ctx.measureText(ch).width;
-        var letterJitterY = (Math.random() - 0.5) * (size * 0.14);
-        var letterRot = (Math.random() - 0.5) * 0.1;
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <p class="label reveal" style="margin-bottom:40px">What clients say</p>
+    <div class="quotes"><figure class="quote is-active"><blockquote>Overspace is one of the best design teams we’ve worked with. Their work has the power to change your business.</blockquote><figcaption><strong>Djordy Seelmann</strong><span class="muted">CEO, HousingAnywhere</span></figcaption></figure><figure class="quote"><blockquote>The first thing any user comments on is our clean, playful UI and straightforward UX. All I sent them was a Dropbox Paper file. In a crowded market, we couldn’t have stood out without them.</blockquote><figcaption><strong>Amay Sheth</strong><span class="muted">Co-founder &amp; CEO, Showcase</span></figcaption></figure><figure class="quote"><blockquote>Landing page building is a complex topic, and they nailed it. Smart, committed to success, and a pleasure to work with. I cannot recommend Overspace higher.</blockquote><figcaption><strong>Vincent Chevalier</strong><span class="muted">Founder, Impulse Analytics</span></figcaption></figure><div class="quotes__nav"></div></div>
+  </div>
+</section>
 
-        for (var p = 0; p < 3; p++) {
-          ctx.save();
-          var jx = (Math.random() - 0.5) * 2;
-          var jy = (Math.random() - 0.5) * 2;
-          ctx.translate(x + w / 2 + jx, baseY + letterJitterY + jy);
-          ctx.rotate(letterRot + (Math.random() - 0.5) * 0.06);
-          ctx.translate(-w / 2, 0);
-          ctx.globalAlpha = 0.5 + Math.random() * 0.3;
-          ctx.fillStyle = p % 2 === 0 ? colorA : colorB;
-          ctx.fillText(ch, 0, 0);
-          ctx.restore();
-        }
-        x += w + (Math.random() - 0.5) * 1.5;
-      }
-    });
-  }
+<section class="cta" id="contact">
+  <canvas class="stars" data-mode="drift" data-density="0.00008" aria-hidden="true"></canvas>
+  <div class="wrap" style="position:relative">
+    <p class="label reveal">Start a project</p>
+    <h2 class="cta__big split" style="margin-top:28px"><span class="line"><span style="--i:0">Let&rsquo;s build</span></span><span class="line"><span style="--i:1">what&rsquo;s <em>next.</em></span></span></h2>
+    <div class="reveal" style="--d:.2s">
+      <a class="cta__mail" href="mailto:hi@illia.co?subject=New%20project%20%E2%80%94%20Overspace"><span class="circle"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 17L17 5M8 5h9v9" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="link-u">hi@illia.co</span></a>
+      <p class="muted" style="margin-top:20px;max-width:34em">We take on <span data-cap="per-month">4</span> projects a month. <span data-cap-full>We&rsquo;re fully booked right now &mdash; write anyway and we&rsquo;ll hold you a spot for <span data-cap="next">February</span>.</span><span data-cap-open hidden>We have <span data-cap="open">1</span> open this month.</span></p>
+    </div>
+  </div>
+</section>
 
-  drawCrayonLogo();
-  window.addEventListener('resize', drawCrayonLogo);
-  if (!reduceMotion) {
-    setInterval(function(){
-      if (document.hidden) return;
-      drawCrayonLogo();
-    }, 4000);
-  }
-
-  var nav = document.querySelectorAll('.site-nav a');
-  function flash(target){
-    if(!target) return;
-    target.classList.remove('flash');
-    void target.offsetWidth;
-    target.classList.add('flash');
-  }
-
-  function scrollMarginTop(el){
-    var val = parseFloat(getComputedStyle(el).scrollMarginTop);
-    return isNaN(val) ? 0 : val;
-  }
-
-  function smoothScrollTo(targetY, duration){
-    var startY = window.pageYOffset;
-    var diff = targetY - startY;
-    var startTime = null;
-    function step(timestamp){
-      if(startTime === null) startTime = timestamp;
-      var elapsed = timestamp - startTime;
-      var progress = Math.min(elapsed / duration, 1);
-      var ease = progress < 0.5
-        ? 2 * progress * progress
-        : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-      window.scrollTo(0, startY + diff * ease);
-      if(progress < 1){
-        requestAnimationFrame(step);
-      }
-    }
-    requestAnimationFrame(step);
-  }
-
-  // Drive scrolling from JS instead of relying on the browser's native
-  // hash-jump: Safari (particularly iOS) often ignores CSS
-  // scroll-behavior:smooth for that native navigation even though it
-  // honors smooth scrolling triggered from script.
-  nav.forEach(function(link){
-    link.addEventListener('click', function(e){
-      var id = this.getAttribute('href').slice(1);
-      var target = document.getElementById(id);
-      if(!target) return;
-      e.preventDefault();
-      flash(target);
-      var targetY = target.getBoundingClientRect().top + window.pageYOffset - scrollMarginTop(target);
-      if(reduceMotion){
-        window.scrollTo(0, targetY);
-      } else {
-        smoothScrollTo(targetY, 500);
-      }
-      if(history.pushState){
-        history.pushState(null, '', '#' + id);
-      }
-    });
-  });
-  if(location.hash){
-    var initial = document.querySelector(location.hash);
-    if(initial){
-      window.addEventListener('load', function(){ flash(initial); });
-    }
-  }
-})();
-</script>
-
-<script>
-(function(){
-  var widget = document.getElementById('assistant-widget');
-  var toggle = document.getElementById('assistant-toggle');
-  var panel = document.getElementById('assistant-panel');
-  var closeBtn = document.getElementById('assistant-close');
-  var messages = document.getElementById('assistant-messages');
-  var form = document.getElementById('assistant-form');
-  var input = document.getElementById('assistant-input');
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var mascot = document.getElementById('assistant-mascot');
-  var opened = false;
-  var greeted = false;
-  var hasInteracted = false;
-
-  // A few of the classic Clippy idle moves (blink, look around, wave,
-  // shrug, the odd little spin "trick") reimplemented as CSS class
-  // toggles on the mascot. Runs on a random timer whenever the widget
-  // is closed and the tab is visible; skipped entirely when the visitor
-  // has requested reduced motion.
-  var TRICK_DURATIONS = {
-    blinking: 320,
-    winking: 420,
-    'look-left': 900,
-    'look-right': 900,
-    'look-up': 900,
-    waving: 1150,
-    shrugging: 650,
-    spinning: 650,
-    sleepy: 2200
-  };
-  var TRICK_POOL = [
-    'blinking', 'blinking', 'blinking',
-    'look-left', 'look-right', 'look-up', 'look-left',
-    'winking',
-    'waving',
-    'shrugging',
-    'spinning'
-  ];
-  var activeTrick = null;
-
-  function playTrick(trick){
-    if(reduceMotion || !mascot) return;
-    if(activeTrick) mascot.classList.remove(activeTrick);
-    activeTrick = trick;
-    mascot.classList.add(trick);
-    setTimeout(function(){
-      mascot.classList.remove(trick);
-      if(activeTrick === trick) activeTrick = null;
-    }, TRICK_DURATIONS[trick] || 600);
-  }
-
-  function scheduleIdleTrick(){
-    var delay = 1500 + Math.random() * 2000;
-    setTimeout(function(){
-      if(!document.hidden && !reduceMotion){
-        if(opened){
-          if(Math.random() < 0.4) playTrick('blinking');
-        } else {
-          playTrick(TRICK_POOL[Math.floor(Math.random() * TRICK_POOL.length)]);
-        }
-      }
-      scheduleIdleTrick();
-    }, delay);
-  }
-  scheduleIdleTrick();
-
-  // If nobody's touched the widget for a while, give it one sleepy
-  // yawn — then leave it alone so it doesn't nag.
-  if(!reduceMotion){
-    setTimeout(function(){
-      if(!hasInteracted && !document.hidden && mascot){
-        playTrick('sleepy');
-      }
-    }, 45000);
-  }
-
-  // Swappable answer engine. Today this matches simple keyword rules
-  // against the site's own content; swap the "answer" strings (or this
-  // whole lookup) for a real backend call later without touching any
-  // of the UI/chat code below. Each intent doubles as a suggestion
-  // chip — whichever haven't come up yet get offered after every reply.
-  var INTENTS = [
-    {
-      key: 'caseStudies',
-      label: 'Showcase studies',
-      prompt: 'Show me case studies',
-      test: /case stud|showcase|portfolio|example/,
-      answer: "We don't have public case studies posted yet, but our work has shipped inside fintech, proptech, healthcare, and productivity companies — including the first official COVID-19 detection apps in the US, apps featured as Apple's App of the Day, and products used by hundreds of millions of people. Clients include Giftly, HousingAnywhere, Atrium, Showcase, Flex, Impulse, and dozens more. Want the fuller client list, or would you rather just email us for specifics?"
-    },
-    {
-      key: 'recentProject',
-      label: 'Show a recent project',
-      prompt: 'Show me a recent project',
-      test: /recent project|latest work|working on|currently building/,
-      answer: "Most of our client work is under NDA, so I can't share specifics here — but alongside client projects we're building and shipping our own AI experiments (more on that soon). For the freshest details, email hi@illia.co and we'll tell you what we can."
-    },
-    {
-      key: 'fitCheck',
-      label: 'Is Overspace for me?',
-      prompt: 'Is Overspace for me?',
-      test: /is overspace for me|right fit|good fit|who.*for|who do you work with/,
-      answer: "Overspace is built for startups and teams building what's next — whether that's a zero-to-one MVP, sharpening a live product, or shipping the next feature. We're not hired guns; we partner in your business, and we've built dozens of products including our own, so we fully immerse in every project. If that sounds like you, email hi@illia.co."
-    },
-    {
-      key: 'services',
-      label: 'What do you offer?',
-      prompt: 'What do you offer?',
-      test: /service|what do you do|offer/,
-      answer: "We do product strategy, rapid prototyping, user research, UI/UX design, and design systems — basically everything from the first sketch to a system your team can keep building on."
-    },
-    {
-      key: 'process',
-      label: 'How do you work?',
-      prompt: 'How do you work?',
-      test: /process|how.*work|figma/,
-      answer: "Research first, then concept, wireframes, then interface. AI does the heavy lifting where it helps — imagery in Recraft, prototypes in Claude Code, design systems in Claude and Storybook — but the judgment stays human."
-    },
-    {
-      key: 'team',
-      label: "Who's behind it?",
-      prompt: "Who's behind Overspace?",
-      test: /team|who.*behind|founder/,
-      answer: "Overspace was co-founded by Illia Strikhar, Dmytro Strykhar, and Niia Bieliavtseva. We're a fully remote team operating between New York, Berlin, and Athens."
-    },
-    {
-      key: 'pricing',
-      label: "What's the pricing?",
-      prompt: "What's your pricing?",
-      test: /pric|\bcost|\bbudget|\brate\b/,
-      answer: "Pricing depends on scope — easiest is to email hi@illia.co with what you're building and we'll figure out what makes sense."
-    },
-    {
-      key: 'contact',
-      label: 'How do I get in touch?',
-      prompt: 'How do I get in touch?',
-      test: /contact|email|reach|talk|hire|touch/,
-      answer: "You can reach us any time at hi@illia.co — a real human (not shaped like a paperclip) will get back to you."
-    }
-  ];
-  var FALLBACK_ANSWER = "I'm just a scripted assistant for now, so I might not have a good answer for that one. For anything specific, email hi@illia.co and we'll get back to you.";
-  var usedIntentKeys = {};
-
-  function remainingIntents(){
-    return INTENTS.filter(function(intent){ return !usedIntentKeys[intent.key]; });
-  }
-
-  function findIntent(text){
-    var q = text.toLowerCase();
-    for(var i = 0; i < INTENTS.length; i++){
-      if(INTENTS[i].test.test(q)) return INTENTS[i];
-    }
-    return null;
-  }
-
-  function scrollToBottom(){
-    messages.scrollTop = messages.scrollHeight;
-  }
-
-  function addMessage(text, from){
-    var el = document.createElement('div');
-    el.className = 'assistant-msg ' + from;
-    el.textContent = text;
-    messages.appendChild(el);
-    scrollToBottom();
-    return el;
-  }
-
-  var currentChipsEl = null;
-
-  function clearChips(){
-    if(currentChipsEl){
-      currentChipsEl.remove();
-      currentChipsEl = null;
-    }
-  }
-
-  // Only one suggestion row should ever be on screen. Whatever
-  // triggered the last reply — a chip click or free text — the old
-  // row gets cleared here before (optionally) rendering a new one.
-  function addChips(intents){
-    clearChips();
-    if(!intents.length) return;
-    var wrap = document.createElement('div');
-    wrap.className = 'assistant-chips';
-    intents.forEach(function(intent){
-      var chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'assistant-chip';
-      chip.textContent = intent.label;
-      chip.addEventListener('click', function(){
-        clearChips();
-        respond(intent.prompt, intent.answer, intent.key);
-      });
-      wrap.appendChild(chip);
-    });
-    messages.appendChild(wrap);
-    currentChipsEl = wrap;
-    scrollToBottom();
-  }
-
-  function showTyping(){
-    var el = document.createElement('div');
-    el.className = 'assistant-typing';
-    el.innerHTML = '<span></span><span></span><span></span>';
-    messages.appendChild(el);
-    scrollToBottom();
-    return el;
-  }
-
-  function respond(displayText, answerText, matchedKey){
-    addMessage(displayText, 'user');
-    var typingEl = showTyping();
-    var delay = reduceMotion ? 150 : 500 + Math.random() * 400;
-    setTimeout(function(){
-      typingEl.remove();
-      addMessage(answerText, 'bot');
-      if(matchedKey) usedIntentKeys[matchedKey] = true;
-      addChips(remainingIntents());
-    }, delay);
-  }
-
-  function handleFreeText(text){
-    var intent = findIntent(text);
-    respond(text, intent ? intent.answer : FALLBACK_ANSWER, intent && intent.key);
-  }
-
-  function greet(){
-    if(greeted) return;
-    greeted = true;
-    addMessage("Hi, I'm Clip — Overspace's (very scripted) assistant. What do you want to know?", 'bot');
-    addChips(remainingIntents());
-  }
-
-  function openPanel(){
-    opened = true;
-    widget.classList.add('opened');
-    panel.hidden = false;
-    toggle.setAttribute('aria-expanded', 'true');
-    playTrick('waving');
-    greet();
-    input.focus();
-  }
-
-  function closePanel(){
-    opened = false;
-    panel.hidden = true;
-    toggle.setAttribute('aria-expanded', 'false');
-    playTrick('waving');
-    toggle.focus();
-  }
-
-  toggle.addEventListener('click', function(){
-    hasInteracted = true;
-    if(opened){ closePanel(); } else { openPanel(); }
-  });
-  closeBtn.addEventListener('click', closePanel);
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && opened){ closePanel(); }
-  });
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var text = input.value.trim();
-    if(!text) return;
-    input.value = '';
-    handleFreeText(text);
-  });
-})();
-</script>
-
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Overspace", "url": "https://overspace.co", "email": "hi@illia.co", "description": "Overspace is a product design studio for startups and teams building what's next \u2014 MVPs, product redesigns, design systems, and the features that take products from good to shipped.", "founder": [{"@type": "Person", "name": "Illia Strikhar"}, {"@type": "Person", "name": "Dmytro Strykhar"}, {"@type": "Person", "name": "Niia Bieliavtseva"}], "address": [{"@type": "PostalAddress", "addressLocality": "New York"}, {"@type": "PostalAddress", "addressLocality": "Berlin"}, {"@type": "PostalAddress", "addressLocality": "Athens"}]}</script>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__col"><h4 class="label">Studio</h4><ul><li><a href="work/index.html">Work</a></li><li><a href="studio.html">About &amp; team</a></li><li><a href="index.html#capacity">Availability</a></li><li><a href="llms.txt">llms.txt</a></li></ul></div>
+      <div class="footer__col"><h4 class="label">Selected work</h4><ul><li><a href="work/giftly.html">Giftly</a></li><li><a href="work/atriumhq.html">Atrium</a></li><li><a href="work/seated.html">Seated</a></li><li><a href="work/covid-apps.html">SlowCOVIDNC &amp; COVIDWISE</a></li><li><a href="work/nifty.html">Nifty</a></li><li><a href="work/soax.html">SOAX</a></li></ul></div>
+      <div class="footer__col"><h4 class="label">Local time</h4><ul><li class="clock"><span>New York</span><b data-tz="America/New_York">--:--</b></li><li class="clock"><span>Berlin</span><b data-tz="Europe/Berlin">--:--</b></li><li class="clock"><span>Athens</span><b data-tz="Europe/Athens">--:--</b></li></ul></div>
+      <div class="footer__col"><h4 class="label">Contact</h4><ul><li><a href="mailto:hi@illia.co">hi@illia.co</a></li><li><a href="https://chatgpt.com/?q=What+is+Overspace+%28overspace.co%29%3F" target="_blank" rel="noopener">Ask ChatGPT</a></li><li><a href="https://claude.ai/new?q=What+is+Overspace+%28overspace.co%29%3F" target="_blank" rel="noopener">Ask Claude</a></li></ul></div>
+    </div>
+    <div class="footer__base label"><span>&copy; 2026 Overspace. Product design studio.</span><span>New York &middot; Berlin &middot; Athens</span></div>
+  </div>
+</footer>
+<div class="veil" aria-hidden="true"></div>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>
