@@ -7,16 +7,16 @@ Every page (home, work, case studies, studio) is generated from here.
 SITE = {
     "name": "Overspace",
     "url": "https://overspace.co",
-    "email": "hi@illia.co",
+    "email": "hi@overspace.co",
     "tagline": "Product design studio",
     "description": "Overspace is a product design studio for startups and teams building what's next — MVPs, product redesigns, design systems, and the features that take products from good to shipped.",
-    "og_image": "og-image-nifty.jpg",
+    "og_image": "og-image.png",
+    "social": [("LinkedIn", "https://www.linkedin.com/company/overspace/"), ("Dribbble", "https://dribbble.com/overspace")],
 }
 
 CITIES = [
     {"name": "New York", "tz": "America/New_York"},
-    {"name": "Berlin", "tz": "Europe/Berlin"},
-    {"name": "Athens", "tz": "Europe/Athens"},
+    {"name": "Barcelona", "tz": "Europe/Madrid"},
 ]
 
 CLIENTS = [
@@ -41,7 +41,7 @@ INDUSTRIES = [
     {"name": "HR tech & AI", "clients": "Agenteur, Hirement", "img": "assets/work/agenteur/candidate-score.webp", "href": "work/agenteur.html"},
     {"name": "Data & developer tools", "clients": "SOAX, SpringML, Dat.ai", "img": "assets/work/soax/pricing.webp", "href": "work/soax.html"},
     {"name": "Productivity & comms", "clients": "Nifty, Synchro, Ring4", "img": "assets/work/nifty/tasks-kanban.webp", "href": "work/nifty.html"},
-    {"name": "Proptech & hospitality", "clients": "HousingAnywhere, Corner Table", "img": "assets/work/hirement/loops.webp", "href": "work/index.html"},
+    {"name": "Proptech & hospitality", "clients": "HousingAnywhere, Corner Table", "img": "assets/work/housinganywhere/hero-devices.webp", "href": "work/housinganywhere.html"},
 ]
 
 SERVICES = [
@@ -62,21 +62,35 @@ PROCESS = [
 ]
 
 TESTIMONIALS = [
-    {"quote": "Overspace is one of the best design teams we've worked with. Their work has the power to change your business.", "name": "Djordy Seelmann", "role": "CEO, HousingAnywhere"},
-    {"quote": "The first thing any user comments on is our clean, playful UI and straightforward UX. All I sent them was a Dropbox Paper file. In a crowded market, we couldn't have stood out without them.", "name": "Amay Sheth", "role": "Co-founder & CEO, Showcase"},
-    {"quote": "Landing page building is a complex topic, and they nailed it. Smart, committed to success, and a pleasure to work with. I cannot recommend Overspace higher.", "name": "Vincent Chevalier", "role": "Founder, Impulse Analytics"},
+    {"quote": "Overspace is one of the best design teams we've worked with. Their work has the power to change your business.", "name": "Djordy Seelmann", "role": "Former CEO, HousingAnywhere", "photo": "assets/clients/djordy-seelmann.webp", "case": "housinganywhere"},
+    {"quote": "The first thing any user comments on is our clean, playful UI and straightforward UX. All I sent them was a Dropbox Paper file. In a crowded market, we couldn't have stood out without them.", "name": "Amay Sheth", "role": "Co-founder & CEO, Showcase", "photo": "assets/clients/amay-sheth.webp"},
+    {"quote": "Landing page building is a complex topic, and they nailed it. Smart, committed to success, and a pleasure to work with. I cannot recommend Overspace higher.", "name": "Vincent Chevalier", "role": "Founder, Impulse Analytics", "photo": "assets/clients/vincent-chevalier.webp"},
 ]
 
-# Team — swap photo paths in as you get them (900×1125 or square, any format).
+# Team. Each person has a card on the studio page and opens as a dialog.
+# work = (label, case-study slug or ""). Facts come from public profiles; keep them checked.
 TEAM = [
     {"name": "Illia Strikhar", "role": "Co-founder · Design Director", "city": "New York", "photo": "assets/team/illia.webp",
-     "bio": "Ten years of zero-to-one products, from Nifty's first MVP to the first official COVID-19 apps in the US."},
-    {"name": "Dmytro Strykhar", "role": "Co-founder · Product Designer", "city": "Berlin", "photo": "",
-     "bio": "Short bio goes here: focus, favourite kind of problem, a project you're proud of."},
-    {"name": "Niia Bieliavtseva", "role": "Co-founder · Product Designer", "city": "Athens", "photo": "",
-     "bio": "Short bio goes here: focus, favourite kind of problem, a project you're proud of."},
-    {"name": "Designer Name", "role": "Senior Product Designer", "city": "Remote", "photo": "",
-     "bio": "Short bio goes here: focus, favourite kind of problem, a project you're proud of."},
+     "bio": "Ten years of zero-to-one products, from Nifty's first MVP to the first official COVID-19 apps in the US.",
+     "about": ["Illia leads design and is usually the first person you talk to.",
+               "Past work includes Nifty, from its first MVP to four platforms, and the first official COVID-19 exposure apps in the US."],
+     "skills": ["Product strategy", "Zero-to-one MVPs", "Design systems", "Brand identity"],
+     "work": [("Nifty", "nifty"), ("SlowCOVIDNC & COVIDWISE", "covid-apps"), ("Seated", "seated")],
+     "links": [("LinkedIn", "https://www.linkedin.com/in/strikhar/")]},
+    {"name": "Dmytro Strykhar", "role": "Co-founder · Senior Product Designer", "city": "Barcelona", "photo": "assets/team/dmytro.webp",
+     "bio": "Eight years designing SaaS, AI and e-commerce products. Studied philosophy, prototypes in code.",
+     "about": ["Dmytro runs projects end to end, from research and workshops to A/B tests and design QA. The first days go on making sure it's the right problem.",
+               "A master's in philosophy, and working prototypes built in React."],
+     "skills": ["B2B SaaS", "AI products", "Growth & retention", "Design systems & Storybook", "Prototyping in code"],
+     "work": [("Atrium", "atriumhq"), ("SOAX", "soax"), ("Corner Table", ""), ("Dat.ai", "")],
+     "links": [("dmy2ro.com", "https://dmy2ro.com"), ("LinkedIn", "https://www.linkedin.com/in/dmytro-strykhar-a65650194/")]},
+    {"name": "Niia Bieliavtseva", "role": "Co-founder · Senior Product Designer", "city": "New York", "photo": "assets/team/niia.webp",
+     "bio": "Founder turned designer. Built and sold a snack company, now designs AI products and writes the code too.",
+     "about": ["Before design, Niia built Leap, a healthy snack company in Ukraine. It reached more than 1,000 shops and cafés, and was later sold.",
+               "These days it's AI-first products, dashboards and complex workflows. The rule: build the thing, not the deck."],
+     "skills": ["AI product design", "Design engineering", "Dashboards & data", "Design systems"],
+     "work": [("Hirement", "hirement"), ("Leap", "")],
+     "links": [("niia.design", "https://niia.design"), ("LinkedIn", "https://www.linkedin.com/in/niia-bieliavtseva/")]},
 ]
 
 PRINCIPLES = [
@@ -93,7 +107,7 @@ CASES = [
     {
         "slug": "giftly",
         # Living thumbnail: (image or .mp4/.webm, object-position). First frame = poster.
-        "frames": [("assets/work/giftly/hero-laptop.webp", "center 40%"), ("assets/work/giftly/home-marketplace.webp", "top"), ("assets/work/giftly/pdf-calendar.webp", "top"), ("assets/work/giftly/pdf-gift-card-contacts.webp", "top")],
+        "frames": [("assets/work/giftly/hero-laptop.webp", "center 40%"), ("assets/work/giftly/home-marketplace.webp", "top"), ("assets/work/giftly/calendar.webp", "top"), ("assets/work/giftly/contacts.webp", "top")],
         "client": "Giftly",
         "title": "One gift, all the best places",
         "industry": "Commerce & gifting",
@@ -102,13 +116,8 @@ CASES = [
         "platform": "Responsive web, email",
         "services": "Identity, design system, UX/UI",
         "url": "https://www.giftly.com",
-        "summary": "We redesigned Giftly's marketplace end to end — a refreshed identity, one design system across every surface, and the consumer flows that make gifting a habit. Conversion doubled.",
+        "summary": "We redesigned Giftly's marketplace end to end — a refreshed identity, one design system across every surface, and the consumer flows that make gifting a habit.",
         "cover": "assets/work/giftly/hero-laptop.webp", "pos": "center 40%",
-        "stats": [
-            {"num": "2×", "text": "Conversion rate after the marketplace and checkout redesign."},
-            {"num": "1", "text": "Design system across web, mobile web, emails and marketing."},
-            {"num": "4", "text": "Core flows owned end to end: Home, Calendar, Events, social gifting."},
-        ],
         "blocks": [
             {"label": "The brief", "title": "A solid product that looked like four companies",
              "paras": ["Giftly lets you send a gift that works at any place — a restaurant, a spa, a whole city's worth of top spots — without locking the recipient into one store. The product was solid; the experience around it had grown in layers.",
@@ -119,13 +128,14 @@ CASES = [
             {"label": "Approach", "title": "Audit, then a system",
              "paras": ["We inventoried every screen and email, grouped them by component, and rebuilt the UI as a token-based design system the engineers could map one to one. The refreshed identity kept Giftly's warmth — the yellow, the rounded shapes — and tightened everything else.",
                        "Search, the gift card builder and checkout became one continuous flow. The MultiPlace gift got a proper home on the marketplace, so the hero product no longer needed explaining."],
-             "figs": [{"src": "assets/work/giftly/home-marketplace.webp", "cap": "The redesigned marketplace home — the MultiPlace gift front and centre, curator collections underneath."}]},
+             "figs": [{"src": "assets/work/giftly/home-marketplace.webp", "cap": "The redesigned marketplace home — the MultiPlace gift front and centre, curator collections underneath.", "half": True},
+                      {"src": "assets/work/giftly/gift-card.webp", "cap": "The gift card page: amount, design and details in one view.", "half": True}]},
             {"label": "The big idea", "title": "Give the product a memory",
              "paras": ["People don't buy gifts; they remember birthdays, holidays, and the friend who just moved. My Calendar and My Contacts turn one-off purchases into an ongoing relationship — occasions you care about, reminders, and a contact list where each person has gift ideas that fill in over time."],
-             "figs": [{"src": "assets/work/giftly/pdf-calendar.webp", "cap": "My Calendar — occasions, reminders, upcoming events.", "half": True},
-                      {"src": "assets/work/giftly/pdf-gift-card-contacts.webp", "cap": "Gift card builder and My Contacts with per-person gift ideas.", "half": True}]},
-            {"label": "Outcome", "title": "Twice the conversion, and a system that scales",
-             "paras": ["One visual language across the marketplace, account and emails; a faster gift builder; and a calendar and contacts layer that makes Giftly a place people return to. Conversion doubled, and we keep shipping small weekly improvements with the team."]},
+             "figs": [{"src": "assets/work/giftly/calendar.webp", "cap": "My Calendar — occasions, reminders, upcoming events.", "half": True},
+                      {"src": "assets/work/giftly/contacts.webp", "cap": "My Contacts — gift ideas and reminders for each person.", "half": True}]},
+            {"label": "Outcome", "title": "One product, and a system that scales",
+             "paras": ["One visual language across the marketplace, account and emails; a faster gift builder; and a calendar and contacts layer that makes Giftly a place people return to. We keep shipping small weekly improvements with the team."]},
         ],
     },
     {
@@ -154,7 +164,7 @@ CASES = [
              "paras": ["Atrium already knew that \u201cKevin has 55% lower bookings than his peers\u201d. The hard part was the next line: why, and so what. The Sales Coach answers in order — a plain-language headline, the metrics that explain it, a trend, and a Take Action block with the root cause, a goal and coaching prompts.",
                        "Every number links back to the underlying metric, so a sceptical manager can check the work. The AI never hides behind a summary."],
              "figs": [{"src": "assets/work/atriumhq/sales-coach.webp", "cap": "Sales Coach — insight, evidence, trend, and the action block.", "half": True},
-                      {"src": "assets/work/atriumhq/goals.webp", "cap": "Goals — status by rep, with history and recommendations.", "half": True}]},
+                      {"src": "assets/work/atriumhq/goals.webp", "cap": "Goals — weekly, monthly and quarterly targets, set in one view.", "half": True}]},
             {"label": "Website", "title": "The site and the app, finally the same company",
              "paras": ["We redesigned atriumhq.com for web and mobile. Product screens on the site are the real screens, built from the same components; animations show the product moving instead of describing it."],
              "figs": [{"src": "assets/work/atriumhq/landing-pages.webp", "cap": "The homepage on desktop, with a product section on mobile."}]},
@@ -196,14 +206,14 @@ CASES = [
              "figs": [{"src": "assets/work/seated/home-light.webp", "cap": "Light.", "half": True},
                       {"src": "assets/work/seated/reminder-dark.webp", "cap": "Dark.", "half": True}]},
             {"label": "Outcome", "title": "One system, both themes, handed off clean",
-             "paras": ["A design system handed off in Zeplin let engineering build both themes from one source. Seated was later acquired by Sofar, and the platform went on to help artists generate more than $650M in ticket and merch sales."],
+             "paras": ["A design system handed off in Zeplin let engineering build both themes from one source. Seated was later acquired by Sofar. By July 2023 the platform had reportedly helped artists generate more than $650M in ticket and merch sales."],
              "figs": [{"src": "assets/work/seated/zeplin-design-system.webp", "cap": "The design system — components in both themes, ready for handoff."}]},
         ],
     },
     {
         "slug": "covid-apps",
         # Living thumbnail: (image or .mp4/.webm, object-position). First frame = poster.
-        "frames": [("assets/work/covid-apps/slowcovidnc-hero-hand.webp", "center 35%"), ("assets/work/covid-apps/slowcovidnc-onboarding.webp", "top"), ("assets/work/covid-apps/covidwise-exposures.webp", "top"), ("assets/work/covid-apps/covidwise-hero-dark.webp", "center")],
+        "frames": [("assets/work/covid-apps/covidwise-hero-dark.webp", "center 40%"), ("assets/work/covid-apps/slowcovidnc-onboarding.webp", "top"), ("assets/work/covid-apps/covidwise-exposures.webp", "center"), ("assets/work/covid-apps/slowcovidnc-hero-hand.webp", "center 35%")],
         "client": "SpringML",
         "name": "SlowCOVIDNC & COVIDWISE",
         "title": "Two states, one job: tell people they were exposed",
@@ -214,7 +224,7 @@ CASES = [
         "services": "App design, flows, illustration",
         "url": "",
         "summary": "The first official COVID-19 exposure notification app in the US, for North Carolina, and its sibling for Virginia — designed so millions of people would trust a screen in the first thirty seconds.",
-        "cover": "assets/work/covid-apps/slowcovidnc-hero-hand.webp", "pos": "center 35%",
+        "cover": "assets/work/covid-apps/covidwise-hero-dark.webp", "pos": "center 40%",
         "stats": [
             {"num": "1st", "text": "Official exposure notification app in the US."},
             {"num": "300k+", "text": "COVIDWISE downloads in the first week."},
@@ -272,6 +282,40 @@ CASES = [
         ],
     },
     {
+        "slug": "housinganywhere",
+        "frames": [("assets/work/housinganywhere/hero-devices.webp", "center"), ("assets/work/housinganywhere/home.webp", "top"), ("assets/work/housinganywhere/calendar.webp", "top"), ("assets/work/housinganywhere/mobile.webp", "center")],
+        "client": "HousingAnywhere",
+        "title": "Rent a home before you land",
+        "industry": "Proptech & hospitality",
+        "tags": ["Marketplace", "Responsive web"],
+        "year": "2019",
+        "platform": "Desktop, tablet, mobile web",
+        "services": "Marketing site, search and booking flow",
+        "url": "https://housinganywhere.com",
+        "summary": "A platform for mid- and long-term rentals. We helped refresh the marketing site and the way people search and book, working alongside their designers and developers on every screen size.",
+        "cover": "assets/work/housinganywhere/hero-devices.webp", "pos": "center",
+        "stats": [
+            {"num": "8M+", "text": "People use HousingAnywhere to find a place or rent one out."},
+            {"num": "60+", "text": "Countries on the platform."},
+            {"num": "3", "text": "Screen sizes designed for every flow: desktop, tablet, mobile."},
+        ],
+        "blocks": [
+            {"label": "The brief", "title": "One site, two sides of a lease",
+             "paras": ["Tenants arrive wanting a room in a city they may never have seen. Landlords arrive wanting to know what it costs and whether they'll be paid. The site had to answer both without making either read the other's page."],
+             "figs": [{"src": "assets/work/housinganywhere/home.webp", "cap": "Homepage — one question first: where are you going?"}]},
+            {"label": "Search & booking", "title": "Search the way people think about a city",
+             "paras": ["A student knows the university, not the neighbourhood. So one field takes either, and groups what it finds: cities, neighbourhoods, universities, transport. Recent searches wait for people coming back.",
+                       "Dates come next, on a calendar made for stays of months. The button says how many homes match before you press it."],
+             "figs": [{"src": "assets/work/housinganywhere/search.webp", "cap": "Search — results grouped by city, neighbourhood, university and transport.", "half": True},
+                      {"src": "assets/work/housinganywhere/calendar.webp", "cap": "Dates — a range across two months, with the result count on the button.", "half": True},
+                      {"src": "assets/work/housinganywhere/mobile.webp", "cap": "The same flow on a phone, from home to dates."}]},
+            {"label": "Marketing site", "title": "Say the price out loud",
+             "paras": ["Pricing got its own page with a switch between tenants and landlords, so each side sees its own fee and what it pays for. A separate page makes the case to landlords, step by step."],
+             "figs": [{"src": "assets/work/housinganywhere/pricing.webp", "cap": "Pricing for tenants — the fee in one sentence, then what it covers.", "half": True},
+                      {"src": "assets/work/housinganywhere/landlords.webp", "cap": "For landlords — why list here, one reason at a time.", "half": True}]},
+        ],
+    },
+    {
         "slug": "soax",
         # Living thumbnail: (image or .mp4/.webm, object-position). First frame = poster.
         "frames": [("assets/work/soax/hero-laptop.webp", "center"), ("assets/work/soax/pricing.webp", "top"), ("assets/work/soax/podcast.webp", "top"), ("assets/work/soax/mobile-pages.webp", "center")],
@@ -303,7 +347,7 @@ CASES = [
     {
         "slug": "agenteur",
         # Living thumbnail: (image or .mp4/.webm, object-position). First frame = poster.
-        "frames": [("assets/work/agenteur/hero-laptop.webp", "center"), ("assets/work/agenteur/candidate-score.webp", "top"), ("assets/work/agenteur/pdf-signup-matching.webp", "top")],
+        "frames": [("assets/work/agenteur/hero-laptop.webp", "center"), ("assets/work/agenteur/candidate-score.webp", "top"), ("assets/work/agenteur/matching.webp", "top")],
         "client": "Agenteur",
         "title": "Hire top engineers, instantly",
         "industry": "HR tech & AI",
@@ -327,8 +371,9 @@ CASES = [
                         "Soft skills decide the hire, but no tool showed them believably."]},
             {"label": "Product", "title": "A score that explains itself",
              "paras": ["Sign-up shows the real product, not an illustration. The candidate list shows plain-language match quality; hovering the score opens a breakdown of which skills are verified and which are stated. Progressive disclosure did most of the work."],
-             "figs": [{"src": "assets/work/agenteur/pdf-signup-matching.webp", "cap": "Sign up with the product in view; the role pipeline with match chips.", "half": True},
-                      {"src": "assets/work/agenteur/candidate-score.webp", "cap": "Candidate profile — Agenteur Score, fit and verified skills.", "half": True}]},
+             "figs": [{"src": "assets/work/agenteur/signup.webp", "cap": "Sign up with the product in view.", "half": True},
+                      {"src": "assets/work/agenteur/matching.webp", "cap": "The role pipeline, with match chips and a score breakdown.", "half": True},
+                      {"src": "assets/work/agenteur/candidate-score.webp", "cap": "Candidate profile — Agenteur Score, fit and verified skills."}]},
             {"label": "Outcome", "title": "A product to demo instead of a deck",
              "paras": ["The MVP shipped with landing pages, the web app and emails on one small system. The score card became the thing people pointed at in demos — proof that a model's output can be shown without a \u201ctrust us\u201d."]},
         ],

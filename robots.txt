@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /logo-handwrite.html
+
+Sitemap: https://overspace.co/sitemap.xml

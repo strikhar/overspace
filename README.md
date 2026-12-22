@@ -39,3 +39,30 @@ If `booked` drops below `perMonth`, the site switches to "N slots open" automati
 ```sh
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
+
+## Comparing design versions (tweaks panel)
+
+`assets/css/versions.css` holds the design versions. **Bold** (after Büro) is the default, set by `data-v="bold"` in `head()` in `scripts/build.py`. The others are **Calm** (after COLLINS), **Warm** (after OFF+BRAND), **Orbit**, and `base`, the original.
+
+A panel in the bottom-right corner switches version, page edges, motion, hero alignment, starfield and light/dark. It shows on localhost, or on any host with `?tweaks` (remembered until you press "Hide panel"). Visitors without the flag see Bold.
+
+Links can set a version directly: `?v=calm`, `?v=bold&edge=wide`, `?v=warm&theme=dark`.
+
+### Logo and cursor
+The logo is the original O with a bar over it, on its own: `--mark` in `assets/css/logo.css`.
+With a mouse, a thin ring follows the pointer, snaps around links and buttons, and opens into a label over
+anything with `data-cursor="…"`. It is off for touch and reduced motion (`cursor()` in `assets/js/site.js`).
+
+### Black edge and background
+`assets/css/edge.css` sets the size (`--edge`) and corners (`--edge-r`); `assets/js/edge.js` draws the moving light.
+The same picture shows in the edge and behind the footer. Reduced motion gets a still frame. `?frame=off` hides it.
+
+### Team cards
+Each person in `TEAM` (`scripts/content.py`) gets a card and a dialog on `studio.html`. Photos go in `assets/team/`.
+
+### Orbit version and the console header
+`?v=orbit` opens it; `?head=console` puts its header on any other version. Styles are in `assets/css/orbit.css`,
+behaviour in `assets/js/console.js`, markup in `console()` and `orbit()` in `scripts/build.py`.
+Visitors pick a world (`?world=moon|mars|earth|saturn|neptune|jupiter`). Its surface gravity sets how long the
+orbit coasts and how reveals move; its colour becomes the accent. To change one, edit `WORLDS` in `console.js`
+and `build.py`, and the `data-world` rules in `orbit.css`. Sound is generated in the browser and only starts on a click.

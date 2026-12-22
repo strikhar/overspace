@@ -4,9 +4,10 @@ Builds the Overspace site from scripts/content.py.
 
     python3 scripts/build.py
 
-Writes: index.html, studio.html, work/index.html, work/<slug>.html
+Writes: index.html, studio.html, work/index.html, work/<slug>.html, 404.html, sitemap.xml, robots.txt
 No dependencies beyond the Python standard library.
 """
+import hashlib
 import html
 import json
 import os
@@ -40,24 +41,46 @@ def mailto(subject):
 # ---------------------------------------------------------------------------
 # Shared chrome
 # ---------------------------------------------------------------------------
+def asset(path):
+    """Add a content hash so browsers never show an old stylesheet or script."""
+    with open(os.path.join(ROOT, path), "rb") as f:
+        return f"{path}?{hashlib.md5(f.read()).hexdigest()[:8]}"
+
+
+def webp_size(path):
+    """Width and height of a .webp, read from its header."""
+    with open(os.path.join(ROOT, path), "rb") as f:
+        b = f.read(30)
+    kind = b[12:16]
+    if kind == b"VP8X":
+        return 1 + int.from_bytes(b[24:27], "little"), 1 + int.from_bytes(b[27:30], "little")
+    if kind == b"VP8L":
+        n = int.from_bytes(b[21:25], "little")
+        return 1 + (n & 0x3FFF), 1 + (n >> 14 & 0x3FFF)
+    return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
+
+
 def head(title, desc, r, path, og=None):
     og_img = f"{C.SITE['url']}/{og or C.SITE['og_image']}"
     url = f"{C.SITE['url']}/{path}".replace("/index.html", "/")
     return f"""<!doctype html>
-<html lang="en">
+<html lang="en" data-v="bold">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{og_img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Overspace, product design studio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{E(title)}">
 <meta name="twitter:description" content="{E(desc)}">
@@ -68,10 +91,90 @@ def head(title, desc, r, path, og=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/css/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="{r}{asset("assets/css/site.css")}">
+<link rel="stylesheet" href="{r}{asset("assets/css/orbit.css")}">
+<link rel="stylesheet" href="{r}{asset("assets/css/versions.css")}">
+<link rel="stylesheet" href="{r}{asset("assets/css/logo.css")}">
+<link rel="stylesheet" href="{r}{asset("assets/css/edge.css")}">
+<script>document.documentElement.classList.add('js');
+(function(){{var d=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),k="os-tweaks-2",K=["v","edge","motion","hero","stars","theme","head","world","frame","cursor"],s={{}};
+function dark(){{var t=d.getAttribute("data-theme");d.classList.toggle("is-dark",t==="dark"||(t!=="light"&&m.matches))}}
+try{{s=JSON.parse(localStorage.getItem(k))||{{}};var q=new URLSearchParams(location.search);
+if(q.has("tweaks"))s.show=q.get("tweaks")!=="0";K.forEach(function(n){{if(q.has(n)){{s[n]=q.get(n);s.show=true}}}});localStorage.setItem(k,JSON.stringify(s));
+if(s.show||(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&s.show!==false))K.forEach(function(n){{if(s[n])d.setAttribute("data-"+n,s[n])}});
+if(d.getAttribute("data-v")==="base")d.removeAttribute("data-v")}}catch(e){{}}
+dark();m.addEventListener("change",dark)}})();</script>
 </head>
 """
+
+
+# Icons for the console header. Worlds are drawn to read at 18px.
+def _svg(body, size=16):
+    return f'<svg width="{size}" height="{size}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">{body}</svg>'
+
+
+WORLDS = [  # key, name, surface gravity in m/s2 (same values as console.js), icon
+    ("moon", "Moon", "1.62", '<circle cx="10" cy="10" r="7.5"/><circle cx="7.5" cy="8" r="1.8"/><circle cx="12.5" cy="12.5" r="1.3"/>'),
+    ("mars", "Mars", "3.71", '<circle cx="10" cy="10" r="7.5" fill="currentColor"/>'),
+    ("earth", "Earth", "9.81", '<circle cx="10" cy="10" r="7.5"/><path d="M4 6c3-1 5 0 5 2s-3 2-2 5l1 4M12 3c-1 2 1 3 3 3M17 11c-3-1-5 0-4 3l1 2"/>'),
+    ("saturn", "Saturn", "10.44", '<circle cx="10" cy="10" r="4.6" fill="currentColor"/><ellipse cx="10" cy="10" rx="9" ry="2.8" transform="rotate(-18 10 10)"/>'),
+    ("neptune", "Neptune", "11.15", '<circle cx="10" cy="10" r="7.5"/><path d="M6 11.5h6"/>'),
+    ("jupiter", "Jupiter", "24.79", '<circle cx="10" cy="10" r="7.5"/><path d="M3.5 7h13M2.8 10.5h14.4M4 14h12"/>'),
+]
+
+
+def console(r, current):
+    """Header for the Orbit version: logo + menu, a tray, and four controls (console.js)."""
+    def link(href, label, key):
+        cur = ' aria-current="page"' if key == current else ""
+        return f'<a class="console__cell" href="{r}{href}"{cur}>{label}</a>'
+    def tab(key, label, icon, cls=""):
+        return f'<button class="console__cell console__cell--icon{cls}" type="button" data-tab-btn="{key}" aria-pressed="false" aria-label="{label}" title="{label}">{_svg(icon)}</button>'
+    cities = "".join(f'<span>{E(c["name"])} <b data-tz="{c["tz"]}">--:--</b></span>' for c in C.CITIES)
+    item = f'<span><i class="console__dot"></i><span data-cap="status-full">At capacity</span></span>{cities}'
+    worlds = "".join(
+        f'<button class="console__cell console__cell--icon" type="button" data-world-btn="{k}" aria-pressed="false" aria-label="{n}, {g} metres per second squared" title="{n}, {g} m/s²">{_svg(b, 18)}</button>'
+        for k, n, g, b in WORLDS)
+    play = _svg('<path class="i-play" d="M6 3.5v13l10-6.5z" fill="currentColor" stroke="none"/><path class="i-pause" d="M7 4v12M13 4v12" stroke-width="2.6"/>')
+    bars = "<i></i>" * 12
+    tabs = (tab("status", "Studio status", '<circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/>')
+            + tab("world", "Pick a gravity", WORLDS[3][3])
+            + tab("sound", "Sound", '<path d="M8 15V4l8-1.6V13"/><circle cx="5.8" cy="15" r="2.2" fill="currentColor"/><circle cx="13.8" cy="13" r="2.2" fill="currentColor"/>', " console__sound"))
+    night = _svg('<circle cx="10" cy="10" r="7.5"/><path d="M10 2.5a7.5 7.5 0 010 15z" fill="currentColor"/>')
+    return f"""<header class="console" data-tab="status">
+  <nav class="console__box console__menu" aria-label="Primary">
+    <a class="console__cell console__logo" href="{r}index.html" aria-label="Overspace — home"><i class="brand__mark" aria-hidden="true"></i></a>
+    {link("work/index.html", "Work", "work")}
+    {link("studio.html", "About", "studio")}
+    {link("index.html#contact", "Contact", "_")}
+  </nav>
+  <div class="console__side">
+    <div class="console__box console__tray">
+      <a class="console__pane console__ticker" data-pane="status" href="{r}index.html#capacity" aria-label="Studio availability and local times"><span class="console__track">{item}</span><span class="console__track" aria-hidden="true">{item}</span></a>
+      <div class="console__pane" data-pane="world" role="group" aria-label="Pick a gravity" hidden><p class="console__read"><b data-world-name>Mars</b> <span data-world-g>3.71 m/s²</span></p>{worlds}</div>
+      <div class="console__pane" data-pane="sound" role="group" aria-label="Sound" hidden><p class="console__read"><b>Sounds of <span data-world-name>Mars</span></b></p><span class="console__meter" aria-hidden="true">{bars}</span><button class="console__cell console__cell--icon console__play" type="button" data-play aria-label="Play sound">{play}</button></div>
+    </div>
+    <div class="console__box console__tabs" role="group" aria-label="Site controls">
+      {tabs}
+      <button class="console__cell console__cell--icon" type="button" data-theme-btn aria-label="Switch day and night" title="Day / night">{night}</button>
+    </div>
+  </div>
+</header>
+"""
+
+
+def orbit(r):
+    """Orbit version hero: case studies circle a dotted planet (drawn by console.js)."""
+    cards = "".join(
+        f'<a class="orbit__card" href="{r}work/{c["slug"]}.html" data-name="{E(c.get("name", c["client"]))}" data-title="{E(c["title"])}" aria-label="{E(c.get("name", c["client"]))} case study" draggable="false"><img src="{r}{c["frames"][0][0]}" style="object-position:{c["frames"][0][1]}" alt="" loading="lazy" decoding="async" draggable="false"></a>'
+        for c in C.CASES)
+    first = C.CASES[0]
+    return f"""<div class="orbit" role="group" aria-label="Case studies in orbit">
+    <canvas aria-hidden="true"></canvas>
+    {cards}
+    <p class="orbit__caption" aria-hidden="true"><b class="orbit__title">{E(first.get("name", first["client"]))}</b><span class="orbit__sub">{E(first["title"])}</span></p>
+    <p class="orbit__world" aria-hidden="true"><b data-world-name>Mars</b><span data-world-g>3.71 m/s²</span></p>
+  </div>"""
 
 
 def nav(r, current):
@@ -79,8 +182,8 @@ def nav(r, current):
         cur = ' aria-current="page"' if key == current else ""
         return f'<a href="{r}{href}"{cur}>{label}</a>'
     return f"""<a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <a class="brand" href="{r}index.html" aria-label="Overspace — home"><span class="brand__mark" aria-hidden="true"></span>Overspace</a>
+{console(r, current)}<header class="nav">
+  <a class="brand" href="{r}index.html" aria-label="Overspace — home"><span class="brand__mark" aria-hidden="true"></span></a>
   <nav class="nav__links" aria-label="Primary">
     {link("work/index.html", "Work", "work")}
     {link("studio.html", "Studio", "studio")}
@@ -122,19 +225,24 @@ def cta(r):
 def footer(r):
     clocks = "".join(f'<li class="clock"><span>{E(c["name"])}</span><b data-tz="{c["tz"]}">--:--</b></li>' for c in C.CITIES)
     work = "".join(f'<li><a href="{r}work/{c["slug"]}.html">{E(c.get("name", c["client"]))}</a></li>' for c in C.CASES[:6])
+    social = "".join(f'<li><a href="{url}" target="_blank" rel="noopener">{E(n)}</a></li>' for n, url in C.SITE["social"])
     return f"""<footer class="footer">
   <div class="wrap">
     <div class="footer__grid">
       <div class="footer__col"><h4 class="label">Studio</h4><ul><li><a href="{r}work/index.html">Work</a></li><li><a href="{r}studio.html">About &amp; team</a></li><li><a href="{r}index.html#capacity">Availability</a></li><li><a href="{r}llms.txt">llms.txt</a></li></ul></div>
       <div class="footer__col"><h4 class="label">Selected work</h4><ul>{work}</ul></div>
       <div class="footer__col"><h4 class="label">Local time</h4><ul>{clocks}</ul></div>
-      <div class="footer__col"><h4 class="label">Contact</h4><ul><li><a href="mailto:{C.SITE['email']}">{C.SITE['email']}</a></li><li><a href="https://chatgpt.com/?q=What+is+Overspace+%28overspace.co%29%3F" target="_blank" rel="noopener">Ask ChatGPT</a></li><li><a href="https://claude.ai/new?q=What+is+Overspace+%28overspace.co%29%3F" target="_blank" rel="noopener">Ask Claude</a></li></ul></div>
+      <div class="footer__col"><h4 class="label">Contact</h4><ul><li><a href="mailto:{C.SITE['email']}">{C.SITE['email']}</a></li>{social}<li><a href="https://chatgpt.com/?q=What+is+Overspace+%28overspace.co%29%3F" target="_blank" rel="noopener">Ask ChatGPT</a></li><li><a href="https://claude.ai/new?q=What+is+Overspace+%28overspace.co%29%3F" target="_blank" rel="noopener">Ask Claude</a></li></ul></div>
     </div>
-    <div class="footer__base label"><span>&copy; 2026 Overspace. Product design studio.</span><span>New York &middot; Berlin &middot; Athens</span></div>
+    <div class="footer__base label"><span>&copy; 2026 Overspace. Product design studio.</span><span>{" &middot; ".join(E(c["name"]) for c in C.CITIES)}</span></div>
   </div>
 </footer>
 <div class="veil" aria-hidden="true"></div>
-<script src="{r}assets/js/site.js" defer></script>
+<canvas class="sky" aria-hidden="true"></canvas><canvas class="edge" aria-hidden="true"></canvas>
+<script src="{r}{asset("assets/js/edge.js")}"></script>
+<script src="{r}{asset("assets/js/site.js")}" defer></script>
+<script src="{r}{asset("assets/js/console.js")}" defer></script>
+<script src="{r}{asset("assets/js/tweaks.js")}" defer></script>
 </body>
 </html>
 """
@@ -175,6 +283,11 @@ def reel(r):
 # ---------------------------------------------------------------------------
 # Home
 # ---------------------------------------------------------------------------
+def quote_link(q):
+    """Link from a testimonial to that client's case study, if there is one."""
+    return f'<a class="quote__case link-u" href="work/{q["case"]}.html">See the case study</a>' if q.get("case") else ""
+
+
 def build_home():
     r = ""
     stats = "".join(
@@ -206,14 +319,14 @@ def build_home():
         for i, p in enumerate(C.PROCESS))
 
     quotes = "".join(
-        f'''<figure class="quote{" is-active" if i == 0 else ""}"><blockquote>{E(q["quote"])}</blockquote><figcaption><strong>{E(q["name"])}</strong><span class="muted">{E(q["role"])}</span></figcaption></figure>'''
+        f'''<figure class="quote{" is-active" if i == 0 else ""}"><blockquote>{E(q["quote"])}</blockquote><figcaption><img src="{q["photo"]}" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="quote__who"><strong>{E(q["name"])}</strong><span class="muted">{E(q["role"])}</span></span>{quote_link(q)}</figcaption></figure>'''
         for i, q in enumerate(C.TESTIMONIALS))
 
     marquee = "".join(f"<span>{E(c)}</span>" for c in C.CLIENTS)
 
     ld = {
         "@context": "https://schema.org", "@type": "Organization", "name": "Overspace",
-        "url": C.SITE["url"], "email": C.SITE["email"], "description": C.SITE["description"],
+        "url": C.SITE["url"], "email": C.SITE["email"], "sameAs": [u for _, u in C.SITE["social"]], "description": C.SITE["description"],
         "founder": [{"@type": "Person", "name": t["name"]} for t in C.TEAM[:3]],
         "address": [{"@type": "PostalAddress", "addressLocality": c["name"]} for c in C.CITIES],
     }
@@ -223,9 +336,10 @@ def build_home():
     page += f"""<main id="main">
 
 <section class="hero">
+  {orbit(r)}
   <canvas class="stars" data-mode="drift" aria-hidden="true"></canvas>
   <div class="wrap hero__inner">
-    <p class="hero__eyebrow label reveal">Product design studio &middot; New York / Berlin / Athens</p>
+    <p class="hero__eyebrow label reveal">Product design studio &middot; {" / ".join(E(c["name"]) for c in C.CITIES)}</p>
     <h1 class="display split">{lines("Product design for teams", "building what&rsquo;s <em>next.</em>")}</h1>
     <p class="hero__lede reveal" style="--d:.45s">We design and ship first versions of new products, sharpen the ones already live, and build the systems that let teams keep going &mdash; across eight industries.</p>
     <div class="hero__ctas reveal" style="--d:.55s">
@@ -387,7 +501,8 @@ def build_case(i, c):
     name = c.get("name", c["client"])
     stats = "".join(
         f'<div class="stat reveal" style="--d:{k*0.08:.2f}s"><span class="stat__num">{E(s["num"])}</span><p>{E(s["text"])}</p></div>'
-        for k, s in enumerate(c["stats"]))
+        for k, s in enumerate(c.get("stats", [])))
+    stats = f'<div class="case-stats">{stats}</div>' if stats else ""
     blocks = []
     for b in c["blocks"]:
         paras = "".join(f"<p>{E(p)}</p>" for p in b["paras"])
@@ -396,8 +511,12 @@ def build_case(i, c):
             pts = '<ul class="points">' + "".join(f"<li><b>{k+1:02d}</b><span>{E(p)}</span></li>" for k, p in enumerate(b["points"])) + "</ul>"
         figs = ""
         if b.get("figs"):
+            # Full-width figures keep their own shape. A pair shares the wider one's, cropped from the bottom.
+            size = {f["src"]: webp_size(f["src"]) for f in b["figs"]}
+            pair = max([size[f["src"]][0] / size[f["src"]][1] for f in b["figs"] if f.get("half")] or [1])
+            shape = {f["src"]: pair if f.get("half") else size[f["src"]][0] / size[f["src"]][1] for f in b["figs"]}
             figs = '<div class="case-figs">' + "".join(
-                f'<figure class="case-fig{" case-fig--half" if f.get("half") else ""} reveal"><div class="frame img-reveal"><img src="{r}{f["src"]}" alt="{E(f["cap"])}" loading="lazy" decoding="async"></div><figcaption>{E(f["cap"])}</figcaption></figure>'
+                f'<figure class="case-fig{" case-fig--half" if f.get("half") else ""} reveal"><div class="frame img-reveal" style="aspect-ratio:{shape[f["src"]]:.4f}"><img src="{r}{f["src"]}" alt="{E(f["cap"])}" loading="lazy" decoding="async"></div><figcaption>{E(f["cap"])}</figcaption></figure>'
                 for f in b["figs"]) + "</div>"
         blocks.append(f'''<div class="case-block"><p class="label reveal">{E(b["label"])}</p><div class="case-block__body"><h2 class="h3 reveal">{E(b["title"])}</h2><div class="reveal" style="--d:.1s">{paras}</div>{pts}</div></div>{figs}''')
 
@@ -422,7 +541,7 @@ def build_case(i, c):
 </section>
 <div class="wrap case-cover">
   <div class="frame img-reveal">{live(c, r, "view", True)}</div>
-  <div class="case-stats">{stats}</div>
+  {stats}
   {"".join(blocks)}
   <a class="next-case" href="{nxt["slug"]}.html">
     <span class="label">Next case &middot; {E(nxt["industry"])}</span><br>
@@ -442,14 +561,36 @@ def build_case(i, c):
 # ---------------------------------------------------------------------------
 def build_studio():
     r = ""
-    def initials(n):
-        p = n.split()
-        return (p[0][0] + (p[-1][0] if len(p) > 1 else "")).upper()
     team = "".join(
         f'''<article class="member reveal" style="--d:{k*0.08:.2f}s">
-      <div class="member__photo">{f'<img src="{t["photo"]}" alt="{E(t["name"])}" loading="lazy">' if t["photo"] else f'<div class="member__initials" aria-hidden="true"><span>{initials(t["name"])[0]}<em>{initials(t["name"])[1:]}</em></span></div>'}<span class="member__city">{E(t["city"])}</span></div>
-      <h3>{E(t["name"])}</h3><p class="role">{E(t["role"])}</p><p class="bio">{E(t["bio"])}</p>
+      <div class="member__photo"><img src="{t["photo"]}" alt="" loading="lazy" decoding="async"><span class="member__city">{E(t["city"])}</span><span class="member__plus" aria-hidden="true"></span></div>
+      <h3><button class="member__open" type="button" data-member="{k}" aria-haspopup="dialog">{E(t["name"])}</button></h3><p class="role">{E(t["role"])}</p><p class="bio">{E(t["bio"])}</p>
     </article>''' for k, t in enumerate(C.TEAM))
+    tz = {c["name"]: c["tz"] for c in C.CITIES}
+    left = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 8H2M7 3L2 8l5 5"/></svg>'
+    right = left.replace("M15 8H2M7 3L2 8l5 5", "M1 8h13M9 3l5 5-5 5")
+    cross = left.replace("M15 8H2M7 3L2 8l5 5", "M3 3l10 10M13 3L3 13")
+    def person(k, t):
+        about = "".join(f"<p>{E(p)}</p>" for p in t["about"])
+        skills = "".join(f'<li class="chip">{E(s)}</li>' for s in t["skills"])
+        work = ", ".join(f'<a class="link-u" href="work/{slug}.html">{E(n)}</a>' if slug else E(n) for n, slug in t["work"])
+        links = "".join(f'<a class="link-u" href="{u}" target="_blank" rel="noopener">{E(n)} &nearr;</a>' for n, u in t["links"])
+        return f'''<dialog class="person" id="person-{k}" aria-labelledby="person-{k}-name">
+  <div class="person__in">
+    <div class="person__photo"><img src="{t["photo"]}" alt="Portrait of {E(t["name"])}" loading="lazy" decoding="async"></div>
+    <div class="person__body">
+      <p class="label">{E(t["city"])} &middot; <span data-tz="{tz[t["city"]]}">--:--</span></p>
+      <h2 class="h2" id="person-{k}-name" tabindex="-1">{E(t["name"])}</h2>
+      <p class="person__role">{E(t["role"])}</p>
+      <div class="person__about">{about}</div>
+      <h3 class="label">Good at</h3><ul class="person__chips">{skills}</ul>
+      <h3 class="label">Worked on</h3><p>{work}</p>
+      <p class="person__links">{links}</p>
+    </div>
+  </div>
+  <div class="person__bar"><button type="button" data-step="-1" aria-label="Previous person">{left}</button><button type="button" data-step="1" aria-label="Next person">{right}</button><button type="button" data-close aria-label="Close">{cross}</button></div>
+</dialog>'''
+    people = "".join(person(k, t) for k, t in enumerate(C.TEAM))
     principles = "".join(
         f'<div class="principle reveal" style="--d:{k*0.1:.1f}s"><span class="label">{k+1:02d}</span><h3 class="h3">{E(p["name"])}</h3><p>{E(p["text"])}</p></div>'
         for k, p in enumerate(C.PRINCIPLES))
@@ -458,7 +599,7 @@ def build_studio():
         for c in C.CITIES)
     marquee = "".join(f"<span>{E(c)}</span>" for c in C.CLIENTS)
 
-    page = head("Studio — Overspace", "Overspace is a senior product design team working between New York, Berlin and Athens. Meet the people behind the work.", r, "studio.html")
+    page = head("Studio — Overspace", "Overspace is a senior product design team working between New York and Barcelona. Meet the people behind the work.", r, "studio.html")
     page += "<body>\n" + nav(r, "studio")
     page += f"""<main id="main">
 <section class="page-head" style="position:relative;overflow:hidden">
@@ -466,7 +607,7 @@ def build_studio():
   <div class="wrap" style="position:relative">
     <p class="label reveal">The studio</p>
     <h1 class="display split" style="margin-top:24px">{lines("Senior designers.", "<em>Zero</em> hand-offs.")}</h1>
-    <p class="lede reveal" style="--d:.3s">Overspace is a product design studio of four senior designers across three time zones. We&rsquo;ve spent the last decade designing products used by hundreds of millions of people &mdash; and we keep the team small on purpose, so the people you meet are the people who do the work.</p>
+    <p class="lede reveal" style="--d:.3s">Overspace is a product design studio of senior designers in New York and Barcelona. We&rsquo;ve spent the last decade designing products used by hundreds of millions of people &mdash; and we keep the team small on purpose, so the people you meet are the people who do the work.</p>
   </div>
 </section>
 
@@ -479,6 +620,7 @@ def build_studio():
     <div class="team">{team}</div>
   </div>
 </section>
+{people}
 
 <section class="section">
   <div class="wrap">
@@ -496,8 +638,8 @@ def build_studio():
   <div class="wrap">
     <div class="section-head">
       <p class="label reveal">Where we are</p>
-      <h2 class="h2 split">{lines("Three cities.", "One <em>long</em> workday.")}</h2>
-      <p class="lede reveal">Between New York, Berlin and Athens, someone on the team is always awake &mdash; so your product moves while you sleep.</p>
+      <h2 class="h2 split">{lines("Two cities.", "One <em>long</em> workday.")}</h2>
+      <p class="lede reveal">The day starts in Barcelona and ends in New York, so work on your product keeps moving after either side logs off.</p>
     </div>
     <div class="cities">{cities}</div>
   </div>
@@ -518,9 +660,40 @@ def write(rel, s):
     print("wrote", rel)
 
 
+def build_404():
+    """GitHub Pages shows this for any missing address, at any depth, so links start at the root."""
+    r = "/"
+    page = head("Page not found — Overspace", "This page doesn't exist.", r, "404.html")
+    page = page.replace(f'<link rel="canonical" href="{C.SITE["url"]}/404.html">', '<meta name="robots" content="noindex">')
+    page += "<body>\n" + nav(r, "")
+    page += f"""<main id="main">
+<section class="page-head lost">
+  <canvas class="stars" data-mode="drift" aria-hidden="true"></canvas>
+  <div class="wrap" style="position:relative">
+    <p class="label reveal">404</p>
+    <h1 class="display split" style="margin-top:24px">{lines("Nothing here", "but <em>space.</em>")}</h1>
+    <p class="lede reveal" style="--d:.3s">This page moved or never existed. The work is still where you&rsquo;d expect it.</p>
+    <p class="reveal lost__links" style="--d:.4s"><a class="btn" href="/work/index.html">See the work {ARROW}</a><a class="btn btn--ghost" href="/index.html">Home</a></p>
+  </div>
+</section>
+</main>
+"""
+    page += footer(r)
+    write("404.html", page)
+
+
+def build_sitemap():
+    paths = ["", "studio.html", "work/"] + [f'work/{c["slug"]}.html' for c in C.CASES]
+    urls = "".join(f"  <url><loc>{C.SITE['url']}/{p}</loc></url>\n" for p in paths)
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /logo-handwrite.html\n\nSitemap: {C.SITE['url']}/sitemap.xml\n")
+
+
 if __name__ == "__main__":
     build_home()
     build_work_index()
     for i, c in enumerate(C.CASES):
         build_case(i, c)
     build_studio()
+    build_404()
+    build_sitemap()

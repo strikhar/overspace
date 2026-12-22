@@ -9,7 +9,7 @@ window.OVERSPACE = {
   perMonth: 4,               // projects we take on per month
   booked: 4,                 // how many of those are taken right now
   nextOpening: "February 2027", // shown when booked >= perMonth
-  email: "hi@illia.co",
+  email: "hi@overspace.co",
 };
 
 (function () {
@@ -506,31 +506,104 @@ window.OVERSPACE = {
   })();
 
   /* ------------------------------------------------------------------
-     Cursor dot (desktop)
+     Cursor (mouse only) — a thin ring beside the normal pointer. It snaps
+     around links and buttons, and opens into a label over [data-cursor].
      ------------------------------------------------------------------ */
   (function cursor() {
     if (!finePointer || reduce) return;
     var c = document.createElement("div");
     c.className = "cursor";
     c.setAttribute("aria-hidden", "true");
+    c.innerHTML = "<span></span>";
+    var label = c.firstChild;
     document.body.appendChild(c);
-    var x = -100, y = -100, tx = x, ty = y;
-    window.addEventListener("mousemove", function (e) { tx = e.clientX; ty = e.clientY; c.classList.add("is-on"); }, { passive: true });
-    document.addEventListener("mouseleave", function () { c.classList.remove("is-on"); });
-    var label = document.createElement("span");
-    c.appendChild(label);
+    var REST = 30, px = 0, py = 0, seen = false, raf = 0, on = null, mode = "rest", labelW = 0;
+    var now = { x: 0, y: 0, w: REST, h: REST, r: REST / 2 }, to = { x: 0, y: 0, w: REST, h: REST, r: REST / 2 };
+
+    function aim() {
+      if (mode === "label") { to.w = labelW; to.h = 38; to.x = px + 14 + labelW / 2; to.y = py + 34; to.r = 19; return; }
+      if (mode === "snap" && on && on.isConnected) {
+        var b = on.getBoundingClientRect(), gap = on.classList.contains("btn") ? 5 : 7;
+        var r = parseFloat(getComputedStyle(on).borderTopLeftRadius) || 5;
+        to.w = b.width + gap * 2; to.h = b.height + gap * 2;
+        to.r = Math.min(r + gap, to.h / 2);
+        // Lean a little towards the pointer
+        to.x = b.left + b.width / 2 + (px - b.left - b.width / 2) * 0.06;
+        to.y = b.top + b.height / 2 + (py - b.top - b.height / 2) * 0.12;
+        return;
+      }
+      var size = mode === "big" ? 52 : REST;
+      to.w = to.h = size; to.r = size / 2; to.x = px; to.y = py;
+    }
+    function loop() {
+      aim();
+      var k = mode === "rest" || mode === "big" ? 0.28 : 0.24, move = 0;
+      Object.keys(to).forEach(function (n) { var d = to[n] - now[n]; now[n] += d * k; move += Math.abs(d); });
+      c.style.width = now.w.toFixed(1) + "px"; c.style.height = now.h.toFixed(1) + "px";
+      c.style.borderRadius = now.r.toFixed(1) + "px";
+      c.style.transform = "translate3d(" + (now.x - now.w / 2).toFixed(1) + "px," + (now.y - now.h / 2).toFixed(1) + "px,0)";
+      raf = move > 0.3 ? requestAnimationFrame(loop) : 0;
+    }
+    function wake() { if (seen && !raf) raf = requestAnimationFrame(loop); }
+
+    window.addEventListener("mousemove", function (e) {
+      px = e.clientX; py = e.clientY;
+      if (!seen) { now.x = px; now.y = py; seen = true; }
+      c.classList.add("is-on"); wake();
+    }, { passive: true });
+    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("mousedown", function () { c.classList.add("is-down"); });
+    window.addEventListener("mouseup", function () { c.classList.remove("is-down"); });
+    doc.addEventListener("mouseleave", function () { c.classList.remove("is-on"); });
     document.addEventListener("mouseover", function (e) {
-      var t = e.target.closest && e.target.closest("[data-cursor], a, button, summary");
-      var txt = t && t.getAttribute("data-cursor");
-      c.classList.toggle("has-label", !!txt);
-      c.classList.toggle("is-big", !!t && !txt);
-      if (txt) label.textContent = txt;
+      if (!e.target.closest) return;
+      var t = e.target.closest("[data-cursor]:not(html), a, button, summary"), txt = t && t.getAttribute("data-cursor");
+      on = t;
+      if (txt) { mode = "label"; label.textContent = txt; labelW = label.offsetWidth + 32; }
+      else if (t) { var b = t.getBoundingClientRect(); mode = b.width < 460 && b.height < 90 && !t.hasAttribute("data-member") ? "snap" : "big"; }
+      else mode = "rest";
+      c.classList.toggle("has-label", mode === "label");
+      c.classList.toggle("is-snap", mode === "snap");
+      // Dialogs sit in the browser's top layer, above this element.
+      c.classList.toggle("is-hidden", !!e.target.closest("dialog, .tweaks, input, textarea"));
+      // Match the text colour of wherever we are, so the ring shows on light and dark.
+      var area = e.target.closest(".footer, .capacity, section, header, main");
+      c.style.color = area ? getComputedStyle(area).color : "";
+      wake();
     });
-    (function loop() {
-      x = lerp(x, tx, 0.22); y = lerp(y, ty, 0.22);
-      c.style.transform = "translate3d(" + x + "px," + y + "px,0)";
-      requestAnimationFrame(loop);
-    })();
+  })();
+
+  /* ------------------------------------------------------------------
+     Team cards — a name (or photo) opens that person's dialog
+     ------------------------------------------------------------------ */
+  (function team() {
+    var dialogs = $$("dialog.person");
+    if (!dialogs.length || !dialogs[0].showModal) return;
+    var openers = $$("[data-member]");
+    var at = -1;
+    function show(i, step) {
+      var next = dialogs[(i + dialogs.length) % dialogs.length];
+      if (step) dialogs[at].close();
+      next.classList.toggle("is-step", !!step);
+      at = dialogs.indexOf(next);
+      next.showModal();
+      next.scrollTop = 0;
+      if (step) { var b = $('[data-step="' + step + '"]', next); b.focus({ preventScroll: true }); }
+      else $("h2", next).focus({ preventScroll: true });
+    }
+    openers.forEach(function (b, i) { b.addEventListener("click", function () { show(i); }); });
+    dialogs.forEach(function (d) {
+      d.addEventListener("click", function (e) {
+        var step = e.target.closest("[data-step]");
+        if (step) return show(at + Number(step.getAttribute("data-step")), step.getAttribute("data-step"));
+        if (e.target === d || e.target.closest("[data-close]")) d.close();
+      });
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1, "1"); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1, "-1"); }
+      });
+      d.addEventListener("close", function () { if (!$("dialog[open]") && openers[at]) openers[at].focus({ preventScroll: true }); });
+    });
   })();
 
   /* ------------------------------------------------------------------
