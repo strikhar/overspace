@@ -29,8 +29,10 @@ CLIENTS = [
 STATS = [
     {"num": "10", "sup": "+", "text": "Years designing and shipping digital products."},
     {"num": "8", "sup": "", "text": "Industries, from public health to live music."},
-    {"num": "100", "sup": "M+", "text": "People using products we've designed."},
-    {"num": "650", "sup": "M+", "prefix": "$", "text": "In ticket and merch sales on a platform we designed."},
+    # Virginia Department of Health, 14 January 2022: vdh.virginia.gov/?p=4905
+    {"num": "2.5", "sup": "M+", "text": "Virginians on COVIDWISE, a state health app we designed."},
+    # "Nearly $650m", Sofar Sounds via Music Business Worldwide
+    {"num": "650", "sup": "M", "prefix": "~$", "text": "In artist ticket and merch sales on a platform we designed."},
 ]
 
 INDUSTRIES = [
@@ -73,25 +75,22 @@ TESTIMONIALS = [
 # work = (label, case-study slug or ""). Facts come from public profiles; keep them checked.
 TEAM = [
     {"name": "Illia Strikhar", "role": "Co-founder · Design Director", "city": "New York", "photo": "assets/team/illia.webp",
-     "bio": "Ten years of zero-to-one products, from Nifty's first MVP to the first official COVID-19 apps in the US.",
+     "bio": "Ten years of zero-to-one products, from Nifty's first MVP to the first state COVID-19 exposure app in the US.",
      "about": ["Illia leads design and is usually the first person you talk to.",
-               "Past work includes Nifty, from its first MVP to four platforms, and the first official COVID-19 exposure apps in the US."],
+               "Past work includes Nifty, from its first MVP to four platforms, and two state COVID-19 exposure apps, one of them the first in the US."],
      "skills": ["Product strategy", "Zero-to-one MVPs", "Design systems", "Brand identity"],
-     "work": [("Nifty", "nifty"), ("SlowCOVIDNC & COVIDWISE", "covid-apps"), ("Seated", "seated")],
      "links": [("LinkedIn", "https://www.linkedin.com/in/strikhar/")]},
     {"name": "Dmytro Strykhar", "role": "Co-founder · Senior Product Designer", "city": "Barcelona", "photo": "assets/team/dmytro.webp",
      "bio": "Eight years designing SaaS, AI and e-commerce products. Studied philosophy, prototypes in code.",
      "about": ["Dmytro runs projects end to end, from research and workshops to A/B tests and design QA. The first days go on making sure it's the right problem.",
                "A master's in philosophy, and working prototypes built in React."],
      "skills": ["B2B SaaS", "AI products", "Growth & retention", "Design systems & Storybook", "Prototyping in code"],
-     "work": [("Atrium", "atriumhq"), ("SOAX", "soax"), ("Corner Table", ""), ("Dat.ai", "")],
      "links": [("dmy2ro.com", "https://dmy2ro.com"), ("LinkedIn", "https://www.linkedin.com/in/dmytro-strykhar-a65650194/")]},
     {"name": "Niia Bieliavtseva", "role": "Co-founder · Senior Product Designer", "city": "New York", "photo": "assets/team/niia.webp",
      "bio": "Founder turned designer. Built and sold a snack company, now designs AI products and writes the code too.",
      "about": ["Before design, Niia built Leap, a healthy snack company in Ukraine. It reached more than 1,000 shops and cafés, and was later sold.",
                "These days it's AI-first products, dashboards and complex workflows. The rule: build the thing, not the deck."],
-     "skills": ["AI product design", "Design engineering", "Dashboards & data", "Design systems"],
-     "work": [("Hirement", "hirement"), ("Leap", "")],
+     "skills": ["AI product design", "Design engineering", "Dashboards & data", "Mobile & iOS", "Design systems"],
      "links": [("niia.design", "https://niia.design"), ("LinkedIn", "https://www.linkedin.com/in/niia-bieliavtseva/")]},
 ]
 
@@ -109,7 +108,7 @@ CASES = [
     {
         "slug": "giftly",
         # Living thumbnail: (image or .mp4/.webm, object-position). First frame = poster.
-        "frames": [("assets/work/giftly/hero-laptop.webp", "center 40%"), ("assets/work/giftly/home-marketplace.webp", "top"), ("assets/work/giftly/calendar.webp", "top"), ("assets/work/giftly/contacts.webp", "top")],
+        "frames": [("assets/work/giftly/home-marketplace.webp", "top"), ("assets/work/giftly/calendar.webp", "top"), ("assets/work/giftly/contacts.webp", "top")],
         "client": "Giftly",
         "title": "One gift, all the best places",
         "industry": "Commerce & gifting",
@@ -188,10 +187,10 @@ CASES = [
         "platform": "Responsive web, email",
         "services": "UX/UI, design system",
         "url": "https://www.seated.com",
-        "summary": "A ticketing platform used by thousands of artists — Harry Styles, Billie Eilish, John Legend — and tens of millions of fans. We took a new brand identity across every flow, in light and dark.",
+        "summary": "A ticketing platform used by thousands of artists — Harry Styles, Billie Eilish, John Legend — and their fans. We took a new brand identity across every flow, in light and dark.",
         "cover": "assets/work/seated/interstitial-dark.webp", "pos": "center",
         "stats": [
-            {"num": "$650M+", "text": "Ticket and merch sales generated for artists on the platform."},
+            {"num": "~$650M", "text": "Reported ticket and merch sales for artists on the platform."},
             {"num": "2", "text": "Themes, light and dark, with rules for any artist artwork."},
             {"num": "6", "text": "Weeks from brand book to a complete product system."},
         ],
@@ -208,7 +207,7 @@ CASES = [
              "figs": [{"src": "assets/work/seated/home-light.webp", "cap": "Light.", "half": True},
                       {"src": "assets/work/seated/reminder-dark.webp", "cap": "Dark.", "half": True}]},
             {"label": "Outcome", "title": "One system, both themes, handed off clean",
-             "paras": ["A design system handed off in Zeplin let engineering build both themes from one source. Seated was later acquired by Sofar. By July 2023 the platform had reportedly helped artists generate more than $650M in ticket and merch sales."],
+             "paras": ["A design system handed off in Zeplin let engineering build both themes from one source. Seated was later acquired by Sofar. By July 2023 the platform had reportedly helped artists generate nearly $650M in ticket and merch sales."],
              "figs": [{"src": "assets/work/seated/zeplin-design-system.webp", "cap": "The design system — components in both themes, ready for handoff."}]},
         ],
     },
@@ -225,12 +224,12 @@ CASES = [
         "platform": "iOS, Android",
         "services": "App design, flows, illustration",
         "url": "",
-        "summary": "Virginia's COVIDWISE, the first official COVID-19 exposure notification app in the US, and its sibling for North Carolina — designed so millions of people would trust a screen in the first thirty seconds.",
+        "summary": "The first state COVID-19 exposure notification app in the US, for Virginia, and its sibling for North Carolina — designed so millions of people would trust a screen in the first thirty seconds.",
         "cover": "assets/work/covid-apps/covidwise-hero-dark.webp", "pos": "center 40%",
         "stats": [
-            {"num": "1st", "text": "Official exposure notification app in the US: COVIDWISE, Virginia."},
+            {"num": "1st", "text": "State exposure notification app in the US: COVIDWISE."},
             {"num": "300k+", "text": "COVIDWISE downloads in the first week."},
-            {"num": "2.5M+", "text": "People reached in Virginia alone."},
+            {"num": "2.5M+", "text": "Virginians using COVIDWISE by January 2022, per the state."},
         ],
         "blocks": [
             {"label": "The brief", "title": "The design problem was trust, not features",
@@ -245,7 +244,7 @@ CASES = [
              "figs": [{"src": "assets/work/covid-apps/covidwise-exposures.webp", "cap": "The whole app in three screens.", "half": True},
                       {"src": "assets/work/covid-apps/covidwise-tested-positive.webp", "cap": "Tested positive? Same copy, same reassurance, light and dark.", "half": True}]},
             {"label": "Outcome", "title": "Two state health departments put their name on it",
-             "paras": ["COVIDWISE was the first app of its kind in the country. It was downloaded 300,000+ times in its first week and reached more than 2.5 million people. The system is anonymous by design, so we'll never know how many exposures were caught — which was the point."]},
+             "paras": ["COVIDWISE launched first in the country, in August 2020, and SlowCOVIDNC followed that September. COVIDWISE was downloaded 300,000+ times in its first week, and by January 2022 the state counted more than 2.5 million Virginians using it. The system is anonymous by design, so we'll never know how many exposures were caught — which was the point."]},
         ],
     },
     {

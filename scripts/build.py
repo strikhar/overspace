@@ -214,13 +214,13 @@ def nav(r, current):
 
 def cta(r, subject="New project — Overspace"):
     return f"""<section class="cta" id="contact">
-  <canvas class="stars" data-mode="drift" data-density="0.00008" aria-hidden="true"></canvas>
+  <canvas class="stars" data-density="0.00008" aria-hidden="true"></canvas>
   <div class="wrap" style="position:relative">
     <p class="label reveal">Start a project</p>
     <h2 class="cta__big split" style="margin-top:28px">{lines("Let&rsquo;s build", "what&rsquo;s <em>next.</em>")}</h2>
     <div class="reveal" style="--d:.2s">
       <a class="cta__mail" href="{mailto(subject)}"><span class="circle">{ARROW_UR}</span><span class="link-u">{C.SITE['email']}</span></a>
-      <p class="muted" style="margin-top:20px;max-width:34em">We take on <span data-cap="per-month">4</span> projects a month. <span data-cap-full>We&rsquo;re fully booked right now &mdash; write anyway and we&rsquo;ll hold you a spot for <span data-cap="next">February</span>.</span><span data-cap-open hidden>We have <span data-cap="open">1</span> open this month.</span></p>
+      <p class="muted" style="margin-top:20px;max-width:34em">We take on <span data-cap="per-month">4</span> projects a month. <span data-cap-full>We&rsquo;re fully booked right now &mdash; write anyway and we&rsquo;ll hold you a spot for <span data-cap="next">mid-January</span>.</span><span data-cap-open hidden>We have <span data-cap="open">1</span> open this month.</span></p>
     </div>
   </div>
 </section>
@@ -259,32 +259,51 @@ def tint_style(c):
     return f'--pos:{c.get("pos", "center")}'
 
 
-def live(c, r, mode="view", eager=False, alt=""):
-    """A living thumbnail: frames crossfade with a slow drift; hover scrubs."""
+def live(c, r, eager=False, alt=""):
+    """A living thumbnail: whole screenshots, one after another, on a plain panel."""
     out = []
-    for k, (src, pos) in enumerate(c["frames"]):
+    for k, (src, _) in enumerate(c["frames"]):
         cls = "live__frame" + (" is-active" if k == 0 else "")
         if src.endswith((".mp4", ".webm")):
-            out.append(f'<video class="{cls}" style="object-position:{pos}" src="{r}{src}" muted loop playsinline preload="metadata"></video>')
+            out.append(f'<video class="{cls}" src="{r}{src}" muted loop playsinline preload="metadata"></video>')
         else:
+            w, h = webp_size(src)
             load = "eager" if (eager and k == 0) else "lazy"
-            out.append(f'<img class="{cls}" style="object-position:{pos}" src="{r}{src}" alt="{E(alt) if k == 0 else ""}" loading="{load}" decoding="async">')
+            out.append(f'<img class="{cls}" src="{r}{src}" alt="{E(alt) if k == 0 else ""}" width="{w}" height="{h}" loading="{load}" decoding="async">')
     bars = "".join("<i><b></b></i>" for _ in c["frames"])
-    return f'<div class="live" data-live="{mode}">{"".join(out)}<div class="live__bars" aria-hidden="true">{bars}</div></div>'
+    return f'<div class="live">{"".join(out)}<div class="live__bars" aria-hidden="true">{bars}</div></div>'
 
 
-def reel(r):
-    frames = []
+def icon(d):
+    return f'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="{d}"/></svg>'
+
+
+def prints(r):
+    """Every project, each a set of three whole screenshots that waits in a
+    pile under the table. Picking a pile deals it out (prints() in site.js)."""
+    items, piles = [], []
     for k, c in enumerate(C.CASES):
-        src, pos = c["frames"][0]
-        cls = "live__frame" + (" is-active" if k == 0 else "")
-        frames.append(f'<img class="{cls}" style="object-position:{pos}" src="{r}{src}" alt="" loading="{"eager" if k < 2 else "lazy"}" decoding="async" data-caption="{E(c.get("name", c["client"]))}" data-sub="{E(c["industry"])}" data-href="{r}work/{c["slug"]}.html">')
-    bars = "".join("<i><b></b></i>" for _ in C.CASES)
-    return f'''<a class="reel live" data-live="reel" href="{r}work/{C.CASES[0]["slug"]}.html" data-cursor="View case">{"".join(frames)}
-      <div class="reel__shade" aria-hidden="true"></div>
-      <div class="reel__caption"><span class="label">Now showing</span><span class="reel__title">{E(C.CASES[0].get("name", C.CASES[0]["client"]))}</span><span class="reel__sub muted">{E(C.CASES[0]["industry"])}</span></div>
-      <div class="live__bars" aria-hidden="true">{bars}</div>
-    </a>'''
+        name = E(c.get("name", c["client"]))
+        on, yes = (" is-on", "true") if k == 0 else ("", "false")
+        shots = []
+        load = "eager" if k == 0 else "lazy"  # the first set sits just under the hero
+        for src, _ in c["frames"][:3]:
+            w, h = webp_size(src)
+            shots.append((f'<img src="{r}{src}" alt="" width="{w}" height="{h}" loading="{load}" decoding="async" draggable="false">', w / h))
+        a, b, d = (x[1] for x in shots)
+        # Shape of the two small ones stacked: lets both columns end at the same height.
+        col = 1 / (1 / b + 1 / d)
+        piles.append(f'<button type="button" class="pile{on}" data-pick="{k}" aria-pressed="{yes}"><span class="pile__set">{"".join(x[0] for x in reversed(shots))}</span><span class="pile__name">{name}</span></button>')
+        items.append(f'''<article class="prints__item{on}" style="--a:{a:.4f};--r:{col:.4f};--b:{b:.4f};--d:{d:.4f}">
+        <a class="prints__panel" href="{r}work/{c["slug"]}.html" aria-label="{name} case study">
+          <span class="prints__set" data-cursor="View case"><span class="print prints__big">{shots[0][0]}</span><span class="prints__col"><span class="print" style="--i:1;--ar:var(--b)">{shots[1][0]}</span><span class="print" style="--i:2;--ar:var(--d)">{shots[2][0]}</span></span></span>
+          <span class="prints__cap"><span class="h3">{name}</span><span>{E(c["title"])}</span><span class="label">{E(c["industry"])}, {E(c["year"])}</span><span class="prints__more">See the case {ARROW}</span></span>
+        </a>
+      </article>''')
+    return f'''<div class="prints">
+      <div class="prints__items">{"".join(items)}</div>
+      <div class="prints__piles" role="group" aria-label="Pick a project">{"".join(piles)}</div>
+    </div>'''
 
 
 # ---------------------------------------------------------------------------
@@ -329,14 +348,6 @@ def build_home():
         f'<div class="stat reveal" style="--d:{i*0.08:.2f}s"><span class="stat__num">{s.get("prefix","")}<span data-count="{s["num"]}">{s["num"]}</span><sup>{s["sup"]}</sup></span><p>{E(s["text"])}</p></div>'
         for i, s in enumerate(C.STATS))
 
-    cards = "".join(
-        f'''<article class="warp__card" data-industry="{E(c["industry"])}">
-      <a href="work/{c["slug"]}.html" aria-label="{E(c.get("name", c["client"]))} case study">
-        <div class="warp__media" data-cursor="View case">{live(c, "", "manual", i < 2)}</div>
-        <div class="warp__meta"><h3>{E(c.get("name", c["client"]))} &mdash; <span class="muted">{E(c["title"])}</span></h3><span class="label">{E(c["year"])}</span></div>
-      </a>
-    </article>''' for i, c in enumerate(C.CASES))
-
     inds = "".join(
         f'''<a class="industry reveal" href="{i_["href"]}" data-img="{i_["img"]}"><span class="label">{k+1:02d}</span><span class="industry__name">{E(i_["name"])}</span><span class="industry__clients">{E(i_["clients"])}</span><span class="industry__arrow">{ARROW_UR}</span></a>'''
         for k, i_ in enumerate(C.INDUSTRIES))
@@ -374,7 +385,7 @@ def build_home():
 
 <section class="hero">
   {orbit(r)}
-  <canvas class="stars" data-mode="drift" aria-hidden="true"></canvas>
+  <canvas class="stars" aria-hidden="true"></canvas>
   <div class="wrap hero__inner">
     <p class="hero__eyebrow label reveal">{E(C.SITE["tagline"])} &middot; {" / ".join(E(c["name"]) for c in C.CITIES)}</p>
     <h1 class="display split">{lines("AI-first product design,", "with <em>human</em> judgment.")}</h1>
@@ -384,7 +395,13 @@ def build_home():
       <a class="btn btn--ghost" href="#work">See the work</a>
     </div>
   </div>
-  <div class="hero__reel reveal" style="--d:.7s">{reel(r)}</div>
+</section>
+
+<section class="section work" id="work">
+  <div class="wrap">
+    <div class="work__head"><h2 class="h1 split">{lines("Selected <em>work</em>")}</h2><a class="btn btn--ghost" href="work/index.html">All projects {ARROW}</a></div>
+    {prints(r)}
+  </div>
 </section>
 
 <section class="section" id="ai-first">
@@ -395,26 +412,6 @@ def build_home():
     </div>
     <div class="split-cols">{ai_split()}</div>
     <p class="reveal" style="margin-top:56px"><a class="btn btn--ghost" href="approach.html">Our approach {ARROW}</a></p>
-  </div>
-</section>
-
-<section class="warp" id="work" aria-label="Selected case studies">
-  <div class="warp__stage">
-    <canvas class="stars" data-mode="warp" data-density="0.00035" aria-hidden="true"></canvas>
-    <div class="warp__hud">
-      <div class="warp__hud-top">
-        <h2 class="warp__title">Selected <em>work</em></h2>
-        <div class="warp__counter"><b>01</b><span class="muted">/{len(C.CASES):02d}</span><small>Case studies</small></div>
-      </div>
-      <div class="warp__hud-bot">
-        <div><p class="label" style="margin-bottom:6px">Industry</p><p class="warp__industry"><span>{E(C.CASES[0]["industry"])}</span></p></div>
-        <div class="warp__progress" aria-hidden="true"><i></i></div>
-        <a class="btn btn--ghost warp__cta" href="work/index.html">All work {ARROW}</a>
-      </div>
-    </div>
-    <div class="warp__world">
-    {cards}
-    </div>
   </div>
 </section>
 
@@ -435,7 +432,7 @@ def build_home():
   <div class="wrap">
     <div class="section-head">
       <p class="label reveal">By the numbers</p>
-      <h2 class="h2 split">{lines("A decade of shipping.", "<em>Hundreds of millions</em> of users.")}</h2>
+      <h2 class="h2 split">{lines("A decade of shipping.", "From concerts to <em>public health.</em>")}</h2>
     </div>
     <div class="stats">{stats}</div>
   </div>
@@ -454,7 +451,7 @@ def build_home():
 </section>
 
 <section id="capacity" class="capacity" data-inview>
-  <canvas class="stars" data-mode="drift" data-density="0.00012" aria-hidden="true"></canvas>
+  <canvas class="stars" data-density="0.00012" aria-hidden="true"></canvas>
   <div class="capacity__inner">
     <div class="capacity__top">
       <div style="grid-column:1/span 8">
@@ -465,13 +462,13 @@ def build_home():
     </div>
     <div class="slots">{slots}</div>
     <div class="capacity__foot">
-      <p class="capacity__next"><span data-cap-full>Next opening: <em data-cap="next">February 2027</em></span><span data-cap-open hidden><em data-cap="open">1</em> slot open this month</span></p>
+      <p class="capacity__next"><span data-cap-full>Next opening: <em data-cap="next">mid-January</em></span><span data-cap-open hidden><em data-cap="open">1</em> slot open this month</span></p>
       <a class="btn" href="{mailto('Waitlist — Overspace')}"><span data-cap-full>Join the waitlist</span><span data-cap-open hidden>Book a call</span> {ARROW}</a>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
+<section class="section">
   <div class="wrap">
     <div class="section-head">
       <p class="label reveal">How we work</p>
@@ -512,7 +509,7 @@ def build_work_index():
     items = "".join(
         f'''<article class="work-item reveal" data-tags="{E("|".join(c["tags"]))}">
       <a href="{c["slug"]}.html">
-        <div class="work-item__media img-reveal" data-cursor="View case">{live(c, r, "view")}</div>
+        <div class="work-item__media img-reveal" data-cursor="View case">{live(c, r)}</div>
         <div class="work-item__meta"><div><h3>{E(c.get("name", c["client"]))}</h3><p>{E(c["title"])}</p></div><span class="label">{E(c["industry"])}</span></div>
       </a>
     </article>''' for c in C.CASES)
@@ -559,13 +556,7 @@ def build_case(i, c):
             pts = '<ul class="points">' + "".join(f"<li><b>{k+1:02d}</b><span>{E(p)}</span></li>" for k, p in enumerate(b["points"])) + "</ul>"
         figs = ""
         if b.get("figs"):
-            # Full-width figures keep their own shape. A pair shares the wider one's, cropped from the bottom.
-            size = {f["src"]: webp_size(f["src"]) for f in b["figs"]}
-            pair = max([size[f["src"]][0] / size[f["src"]][1] for f in b["figs"] if f.get("half")] or [1])
-            shape = {f["src"]: pair if f.get("half") else size[f["src"]][0] / size[f["src"]][1] for f in b["figs"]}
-            figs = '<div class="case-figs">' + "".join(
-                f'<figure class="case-fig{" case-fig--half" if f.get("half") else ""} reveal"><div class="frame img-reveal" style="aspect-ratio:{shape[f["src"]]:.4f}"><img src="{r}{f["src"]}" alt="{E(f["cap"])}" loading="lazy" decoding="async"></div><figcaption>{E(f["cap"])}</figcaption></figure>'
-                for f in b["figs"]) + "</div>"
+            figs = case_figs(b["figs"], r)
         blocks.append(f'''<div class="case-block"><p class="label reveal">{E(b["label"])}</p><div class="case-block__body"><h2 class="h3 reveal">{E(b["title"])}</h2><div class="reveal" style="--d:.1s">{paras}</div>{pts}</div></div>{figs}''')
 
     live_link = f'<a class="link-u" href="{c["url"]}" target="_blank" rel="noopener">{E(c["url"].replace("https://", "").replace("www.", ""))} &nearr;</a>' if c.get("url") else "&mdash;"
@@ -588,7 +579,7 @@ def build_case(i, c):
   </div>
 </section>
 <div class="wrap case-cover">
-  <div class="frame img-reveal">{live(c, r, "view", True, f"{name}: {c['title']}")}</div>
+  <div class="frame img-reveal">{live(c, r, True, f"{name}: {c['title']}")}<button type="button" class="zoom" data-cursor="Zoom" data-cap="{E(name)}" aria-label="Zoom in on the {E(name)} screenshots"></button></div>
   {stats}
   {"".join(blocks)}
   {case_services(c, r)}
@@ -622,7 +613,6 @@ def build_studio():
     def person(k, t):
         about = "".join(f"<p>{E(p)}</p>" for p in t["about"])
         skills = "".join(f'<li class="chip">{E(s)}</li>' for s in t["skills"])
-        work = ", ".join(f'<a class="link-u" href="work/{slug}.html">{E(n)}</a>' if slug else E(n) for n, slug in t["work"])
         links = "".join(f'<a class="link-u" href="{u}" target="_blank" rel="noopener">{E(n)} &nearr;</a>' for n, u in t["links"])
         return f'''<dialog class="person" id="person-{k}" aria-labelledby="person-{k}-name">
   <div class="person__in">
@@ -633,7 +623,6 @@ def build_studio():
       <p class="person__role">{E(t["role"])}</p>
       <div class="person__about">{about}</div>
       <h3 class="label">Good at</h3><ul class="person__chips">{skills}</ul>
-      <h3 class="label">Worked on</h3><p>{work}</p>
       <p class="person__links">{links}</p>
     </div>
   </div>
@@ -652,11 +641,11 @@ def build_studio():
     page += "<body>\n" + nav(r, "studio")
     page += f"""<main id="main">
 <section class="page-head" style="position:relative;overflow:hidden">
-  <canvas class="stars" data-mode="drift" aria-hidden="true"></canvas>
+  <canvas class="stars" aria-hidden="true"></canvas>
   <div class="wrap" style="position:relative">
     <p class="label reveal">The studio</p>
     <h1 class="display split" style="margin-top:24px">{lines("Senior designers.", "<em>Zero</em> hand-offs.")}</h1>
-    <p class="lede reveal" style="--d:.3s">Overspace is a product design studio of senior designers in New York and Barcelona. We&rsquo;ve spent the last decade designing products used by hundreds of millions of people &mdash; and we keep the team small on purpose, so the people you meet are the people who do the work.</p>
+    <p class="lede reveal" style="--d:.3s">Overspace is a product design studio of senior designers in New York and Barcelona. We&rsquo;ve spent the last decade designing products for everything from concert tickets to public health &mdash; and we keep the team small on purpose, so the people you meet are the people who do the work.</p>
   </div>
 </section>
 
@@ -704,6 +693,21 @@ def build_studio():
 # ---------------------------------------------------------------------------
 # Services and approach (copy in services.py)
 # ---------------------------------------------------------------------------
+def case_figs(figs, r):
+    # Every figure keeps its own shape. Two halves in a row share the width by shape, so both end up the same height.
+    def fig(f):
+        w, h = webp_size(f["src"])
+        cap = E(f["cap"])
+        return (f'<figure class="case-fig reveal" style="--ar:{w / h:.4f}"><div class="frame img-reveal"><img src="{r}{f["src"]}" alt="{cap}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+                f'<button type="button" class="zoom" data-cursor="Zoom" aria-label="Zoom in: {cap}"></button></div><figcaption>{cap}</figcaption></figure>')
+    rows, todo = [], list(figs)
+    while todo:
+        n = 2 if len(todo) > 1 and todo[0].get("half") and todo[1].get("half") else 1
+        rows.append('<div class="case-row">' + "".join(fig(f) for f in todo[:n]) + "</div>")
+        todo = todo[n:]
+    return '<div class="case-figs">' + "".join(rows) + "</div>"
+
+
 def case_services(c, r):
     """On a case study: the services it is an example of."""
     links = "".join(f'<a class="chip" href="{r}services/{s["slug"]}.html">{E(s["name"])}</a>'
@@ -721,14 +725,6 @@ def paras(ps):
 
 def points(ps):
     return '<ul class="points">' + "".join(f"<li><b>{k+1:02d}</b><span>{E(p)}</span></li>" for k, p in enumerate(ps)) + "</ul>"
-
-
-def half_figs(figs, r):
-    if not figs:
-        return ""
-    return '<div class="case-figs">' + "".join(
-        f'<figure class="case-fig case-fig--half reveal"><div class="frame img-reveal" style="aspect-ratio:3/2"><img src="{r}{f["src"]}" alt="{E(f["cap"])}" loading="lazy" decoding="async"></div><figcaption>{E(f["cap"])}</figcaption></figure>'
-        for f in figs) + "</div>"
 
 
 def faq(items):
@@ -785,12 +781,12 @@ def build_service(s):
     cover = CASE[s["cover"]]
     cname = cover.get("name", cover["client"])
     get = '<dl class="gets">' + "".join(f"<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>" for a, b in s["get"]) + "</dl>"
-    blocks = "".join(block(b["label"], b["title"], paras(b["paras"]), half_figs(b.get("figs"), r)) for b in s["blocks"])
+    blocks = "".join(block(b["label"], b["title"], paras(b["paras"]), case_figs(b["figs"], r) if b.get("figs") else "") for b in s["blocks"])
     src = s.get("source")
     if src:
         blocks += block("Worth knowing", src["title"], paras([src["text"]]) + f'<p class="source reveal"><a class="link-u" href="{src["link"][1]}" target="_blank" rel="noopener">{E(src["link"][0])} &nearr;</a></p>')
     cases = "".join(
-        f'''<article class="proof__item reveal"><a href="{r}work/{k}.html"><div class="work-item__media" data-cursor="View case">{live(CASE[k], r, "view")}</div><h3 class="h3">{E(CASE[k].get("name", CASE[k]["client"]))}</h3><p>{E(why)}</p></a></article>'''
+        f'''<article class="proof__item reveal"><a href="{r}work/{k}.html"><div class="work-item__media" data-cursor="View case">{live(CASE[k], r)}</div><h3 class="h3">{E(CASE[k].get("name", CASE[k]["client"]))}</h3><p>{E(why)}</p></a></article>'''
         for k, why in s["cases"])
     url = f"{C.SITE['url']}/services/{s['slug']}.html"
     page = head(s["seo"], s["desc"], r, f"services/{s['slug']}.html")
@@ -805,7 +801,7 @@ def build_service(s):
   </div>
 </section>
 <div class="wrap case-cover">
-  <div class="frame img-reveal">{live(cover, r, "view", True, f"{cname}, designed by Overspace")}</div>
+  <div class="frame img-reveal">{live(cover, r, True, f"{cname}, designed by Overspace")}</div>
   <p class="svc-cover-cap muted">{E(cname)}. <a class="link-u" href="{r}work/{s["cover"]}.html">Read the case study</a></p>
   {block("In short", s["ask"], paras(s["what"]))}
   {block("When to call us", "Sounds familiar?", points(s["when"]))}
@@ -887,7 +883,7 @@ def build_404():
     page += "<body>\n" + nav(r, "")
     page += f"""<main id="main">
 <section class="page-head lost">
-  <canvas class="stars" data-mode="drift" aria-hidden="true"></canvas>
+  <canvas class="stars" aria-hidden="true"></canvas>
   <div class="wrap" style="position:relative">
     <p class="label reveal">404</p>
     <h1 class="display split" style="margin-top:24px">{lines("Nothing here", "but <em>space.</em>")}</h1>
