@@ -8,8 +8,8 @@ SITE = {
     "name": "Overspace",
     "url": "https://overspace.co",
     "email": "hi@overspace.co",
-    "tagline": "Product design studio",
-    "description": "Overspace is a product design studio for startups and teams building what's next — MVPs, product redesigns, design systems, and the features that take products from good to shipped.",
+    "tagline": "AI-first product design agency",
+    "description": "Overspace is an AI-first product design agency for startups and growing teams. Senior designers for AI products, MVPs, SaaS, redesigns and design systems.",
     "og_image": "og-image.png",
     "social": [("LinkedIn", "https://www.linkedin.com/company/overspace/"), ("Dribbble", "https://dribbble.com/overspace")],
 }
@@ -44,13 +44,15 @@ INDUSTRIES = [
     {"name": "Proptech & hospitality", "clients": "HousingAnywhere, Corner Table", "img": "assets/work/housinganywhere/hero-devices.webp", "href": "work/housinganywhere.html"},
 ]
 
+# "page" = the service page this row links to (scripts/services.py).
 SERVICES = [
-    {"name": "Product strategy", "text": "Getting to the right problem before we design a single screen. We map the business, the users and the constraints, then agree on what to build first.", "chips": ["Discovery workshops", "Opportunity mapping", "Roadmaps", "Success metrics"]},
-    {"name": "User research", "text": "Interviews and usability testing with real users, not just stakeholders. Every project starts with conversations, and keeps going with them.", "chips": ["Interviews", "Usability testing", "In-product surveys", "Analytics & A/B tests"]},
-    {"name": "Rapid prototyping", "text": "Clickable prototypes in days, so ideas get tested before they get built. Often coded, with AI doing the heavy lifting.", "chips": ["Clickable prototypes", "Coded prototypes", "Concept sprints"]},
-    {"name": "UI/UX design", "text": "Zero-to-one MVPs, new features, and sharpening what's already live. Web, iOS, Android, Mac, and email.", "chips": ["0→1 MVPs", "Product redesigns", "Feature design", "Mobile apps", "Dashboards"]},
-    {"name": "Design systems", "text": "Tokens, components and patterns your team can keep building on after we've gone. Handed off so engineers can map them one to one.", "chips": ["Tokens", "Component libraries", "Storybook", "Documentation"]},
-    {"name": "Brand & marketing sites", "text": "Identities and sites that look like the same company as the product. From a logo to thirty-page marketing systems.", "chips": ["Logos & identity", "Marketing sites", "Launch pages"]},
+    {"name": "AI product design", "page": "ai-product-design", "text": "Scores, insights and assistants people can check. We design what the AI says, what it shows as evidence, and what happens when it's wrong.", "chips": ["AI features", "Explainable scores", "Assistants", "Coded prototypes"]},
+    {"name": "Product strategy", "page": "product-strategy", "text": "Getting to the right problem before we design a single screen. We map the business, the users and the constraints, then agree on what to build first.", "chips": ["Discovery workshops", "Opportunity mapping", "Roadmaps", "Success metrics"]},
+    {"name": "User research", "page": "product-strategy", "text": "Interviews and usability testing with real users, not just stakeholders. Every project starts with conversations, and keeps going with them.", "chips": ["Interviews", "Usability testing", "In-product surveys", "Analytics & A/B tests"]},
+    {"name": "Rapid prototyping", "page": "rapid-prototyping", "text": "Clickable prototypes in days, so ideas get tested before they get built. Often coded, with AI doing the heavy lifting.", "chips": ["Clickable prototypes", "Coded prototypes", "Concept sprints"]},
+    {"name": "UI/UX design", "page": "product-design", "text": "Zero-to-one MVPs, new features, and sharpening what's already live. Web, iOS, Android, Mac, and email.", "chips": ["0→1 MVPs", "Product redesigns", "Feature design", "Mobile apps", "Dashboards"]},
+    {"name": "Design systems", "page": "design-systems", "text": "Tokens, components and patterns your team can keep building on after we've gone. Handed off so engineers can map them one to one.", "chips": ["Tokens", "Component libraries", "Storybook", "Documentation"]},
+    {"name": "Brand & marketing sites", "page": "marketing-sites", "text": "Identities and sites that look like the same company as the product. From a logo to thirty-page marketing systems.", "chips": ["Logos & identity", "Marketing sites", "Launch pages"]},
 ]
 
 PROCESS = [
@@ -223,10 +225,10 @@ CASES = [
         "platform": "iOS, Android",
         "services": "App design, flows, illustration",
         "url": "",
-        "summary": "The first official COVID-19 exposure notification app in the US, for North Carolina, and its sibling for Virginia — designed so millions of people would trust a screen in the first thirty seconds.",
+        "summary": "Virginia's COVIDWISE, the first official COVID-19 exposure notification app in the US, and its sibling for North Carolina — designed so millions of people would trust a screen in the first thirty seconds.",
         "cover": "assets/work/covid-apps/covidwise-hero-dark.webp", "pos": "center 40%",
         "stats": [
-            {"num": "1st", "text": "Official exposure notification app in the US."},
+            {"num": "1st", "text": "Official exposure notification app in the US: COVIDWISE, Virginia."},
             {"num": "300k+", "text": "COVIDWISE downloads in the first week."},
             {"num": "2.5M+", "text": "People reached in Virginia alone."},
         ],
@@ -243,7 +245,7 @@ CASES = [
              "figs": [{"src": "assets/work/covid-apps/covidwise-exposures.webp", "cap": "The whole app in three screens.", "half": True},
                       {"src": "assets/work/covid-apps/covidwise-tested-positive.webp", "cap": "Tested positive? Same copy, same reassurance, light and dark.", "half": True}]},
             {"label": "Outcome", "title": "Two state health departments put their name on it",
-             "paras": ["SlowCOVIDNC shipped first in the country. COVIDWISE was downloaded 300,000+ times in its first week and reached more than 2.5 million people. The system is anonymous by design, so we'll never know how many exposures were caught — which was the point."]},
+             "paras": ["COVIDWISE was the first app of its kind in the country. It was downloaded 300,000+ times in its first week and reached more than 2.5 million people. The system is anonymous by design, so we'll never know how many exposures were caught — which was the point."]},
         ],
     },
     {

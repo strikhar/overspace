@@ -4,7 +4,8 @@ Builds the Overspace site from scripts/content.py.
 
     python3 scripts/build.py
 
-Writes: index.html, studio.html, work/index.html, work/<slug>.html, 404.html, sitemap.xml, robots.txt
+Writes: index.html, studio.html, approach.html, work/index.html, work/<slug>.html,
+        services/index.html, services/<slug>.html, 404.html, sitemap.xml, robots.txt
 No dependencies beyond the Python standard library.
 """
 import hashlib
@@ -17,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import content as C  # noqa: E402
+import services as S  # noqa: E402
 
 def E(s):
     """Escape for HTML and turn straight apostrophes into typographic ones."""
@@ -80,7 +82,7 @@ def head(title, desc, r, path, og=None):
 <meta property="og:image" content="{og_img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Overspace, product design studio">
+<meta property="og:image:alt" content="Overspace, AI-first product design agency">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{E(title)}">
 <meta name="twitter:description" content="{E(desc)}">
@@ -101,7 +103,7 @@ def head(title, desc, r, path, og=None):
 function dark(){{var t=d.getAttribute("data-theme");d.classList.toggle("is-dark",t==="dark"||(t!=="light"&&m.matches))}}
 try{{s=JSON.parse(localStorage.getItem(k))||{{}};var q=new URLSearchParams(location.search);
 if(q.has("tweaks"))s.show=q.get("tweaks")!=="0";K.forEach(function(n){{if(q.has(n)){{s[n]=q.get(n);s.show=true}}}});localStorage.setItem(k,JSON.stringify(s));
-if(s.show||(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&s.show!==false))K.forEach(function(n){{if(s[n])d.setAttribute("data-"+n,s[n])}});
+if(s.show||(/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)&&s.show!==false))K.forEach(function(n){{if(s[n])d.setAttribute("data-"+n,s[n])}});
 if(d.getAttribute("data-v")==="base")d.removeAttribute("data-v")}}catch(e){{}}
 dark();m.addEventListener("change",dark)}})();</script>
 </head>
@@ -145,6 +147,7 @@ def console(r, current):
   <nav class="console__box console__menu" aria-label="Primary">
     <a class="console__cell console__logo" href="{r}index.html" aria-label="Overspace — home"><i class="brand__mark" aria-hidden="true"></i></a>
     {link("work/index.html", "Work", "work")}
+    {link("services/index.html", "Services", "services")}
     {link("studio.html", "About", "studio")}
     {link("index.html#contact", "Contact", "_")}
   </nav>
@@ -186,6 +189,7 @@ def nav(r, current):
   <a class="brand" href="{r}index.html" aria-label="Overspace — home"><span class="brand__mark" aria-hidden="true"></span></a>
   <nav class="nav__links" aria-label="Primary">
     {link("work/index.html", "Work", "work")}
+    {link("services/index.html", "Services", "services")}
     {link("studio.html", "Studio", "studio")}
     {link("index.html#capacity", "Availability", "_")}
     {link("index.html#contact", "Contact", "_")}
@@ -199,6 +203,7 @@ def nav(r, current):
   <nav aria-label="Mobile">
     <a class="menu__link" href="{r}index.html">Home</a>
     <a class="menu__link" href="{r}work/index.html">Work</a>
+    <a class="menu__link" href="{r}services/index.html">Services</a>
     <a class="menu__link" href="{r}studio.html">Studio</a>
     <a class="menu__link" href="{r}index.html#contact">Contact</a>
   </nav>
@@ -207,14 +212,14 @@ def nav(r, current):
 """
 
 
-def cta(r):
+def cta(r, subject="New project — Overspace"):
     return f"""<section class="cta" id="contact">
   <canvas class="stars" data-mode="drift" data-density="0.00008" aria-hidden="true"></canvas>
   <div class="wrap" style="position:relative">
     <p class="label reveal">Start a project</p>
     <h2 class="cta__big split" style="margin-top:28px">{lines("Let&rsquo;s build", "what&rsquo;s <em>next.</em>")}</h2>
     <div class="reveal" style="--d:.2s">
-      <a class="cta__mail" href="{mailto('New project — Overspace')}"><span class="circle">{ARROW_UR}</span><span class="link-u">{C.SITE['email']}</span></a>
+      <a class="cta__mail" href="{mailto(subject)}"><span class="circle">{ARROW_UR}</span><span class="link-u">{C.SITE['email']}</span></a>
       <p class="muted" style="margin-top:20px;max-width:34em">We take on <span data-cap="per-month">4</span> projects a month. <span data-cap-full>We&rsquo;re fully booked right now &mdash; write anyway and we&rsquo;ll hold you a spot for <span data-cap="next">February</span>.</span><span data-cap-open hidden>We have <span data-cap="open">1</span> open this month.</span></p>
     </div>
   </div>
@@ -225,16 +230,18 @@ def cta(r):
 def footer(r):
     clocks = "".join(f'<li class="clock"><span>{E(c["name"])}</span><b data-tz="{c["tz"]}">--:--</b></li>' for c in C.CITIES)
     work = "".join(f'<li><a href="{r}work/{c["slug"]}.html">{E(c.get("name", c["client"]))}</a></li>' for c in C.CASES[:6])
+    services = "".join(f'<li><a href="{r}services/{s["slug"]}.html">{E(s["name"])}</a></li>' for s in S.PAGES)
     social = "".join(f'<li><a href="{url}" target="_blank" rel="noopener">{E(n)}</a></li>' for n, url in C.SITE["social"])
     return f"""<footer class="footer">
   <div class="wrap">
     <div class="footer__grid">
-      <div class="footer__col"><h4 class="label">Studio</h4><ul><li><a href="{r}work/index.html">Work</a></li><li><a href="{r}studio.html">About &amp; team</a></li><li><a href="{r}index.html#capacity">Availability</a></li><li><a href="{r}llms.txt">llms.txt</a></li></ul></div>
+      <div class="footer__col"><h4 class="label">Studio</h4><ul><li><a href="{r}work/index.html">Work</a></li><li><a href="{r}studio.html">About &amp; team</a></li><li><a href="{r}approach.html">Our approach</a></li><li><a href="{r}index.html#capacity">Availability</a></li><li><a href="{r}llms.txt">llms.txt</a></li></ul></div>
+      <div class="footer__col"><h4 class="label">Services</h4><ul>{services}</ul></div>
       <div class="footer__col"><h4 class="label">Selected work</h4><ul>{work}</ul></div>
       <div class="footer__col"><h4 class="label">Local time</h4><ul>{clocks}</ul></div>
       <div class="footer__col"><h4 class="label">Contact</h4><ul><li><a href="mailto:{C.SITE['email']}">{C.SITE['email']}</a></li>{social}<li><a href="https://chatgpt.com/?q=What+is+Overspace+%28overspace.co%29%3F" target="_blank" rel="noopener">Ask ChatGPT</a></li><li><a href="https://claude.ai/new?q=What+is+Overspace+%28overspace.co%29%3F" target="_blank" rel="noopener">Ask Claude</a></li></ul></div>
     </div>
-    <div class="footer__base label"><span>&copy; 2026 Overspace. Product design studio.</span><span>{" &middot; ".join(E(c["name"]) for c in C.CITIES)}</span></div>
+    <div class="footer__base label"><span>&copy; 2026 Overspace. {E(C.SITE['tagline'])}.</span><span>{" &middot; ".join(E(c["name"]) for c in C.CITIES)}</span></div>
   </div>
 </footer>
 <div class="veil" aria-hidden="true"></div>
@@ -252,7 +259,7 @@ def tint_style(c):
     return f'--pos:{c.get("pos", "center")}'
 
 
-def live(c, r, mode="view", eager=False):
+def live(c, r, mode="view", eager=False, alt=""):
     """A living thumbnail: frames crossfade with a slow drift; hover scrubs."""
     out = []
     for k, (src, pos) in enumerate(c["frames"]):
@@ -261,7 +268,7 @@ def live(c, r, mode="view", eager=False):
             out.append(f'<video class="{cls}" style="object-position:{pos}" src="{r}{src}" muted loop playsinline preload="metadata"></video>')
         else:
             load = "eager" if (eager and k == 0) else "lazy"
-            out.append(f'<img class="{cls}" style="object-position:{pos}" src="{r}{src}" alt="" loading="{load}" decoding="async">')
+            out.append(f'<img class="{cls}" style="object-position:{pos}" src="{r}{src}" alt="{E(alt) if k == 0 else ""}" loading="{load}" decoding="async">')
     bars = "".join("<i><b></b></i>" for _ in c["frames"])
     return f'<div class="live" data-live="{mode}">{"".join(out)}<div class="live__bars" aria-hidden="true">{bars}</div></div>'
 
@@ -278,6 +285,34 @@ def reel(r):
       <div class="reel__caption"><span class="label">Now showing</span><span class="reel__title">{E(C.CASES[0].get("name", C.CASES[0]["client"]))}</span><span class="reel__sub muted">{E(C.CASES[0]["industry"])}</span></div>
       <div class="live__bars" aria-hidden="true">{bars}</div>
     </a>'''
+
+
+# ---------------------------------------------------------------------------
+# Structured data
+# ---------------------------------------------------------------------------
+ORG_ID = C.SITE["url"] + "/#organization"
+CASE = {c["slug"]: c for c in C.CASES}
+SERVICE = {s["slug"]: s for s in S.PAGES}
+
+
+def ld_json(*nodes):
+    data = json.dumps({"@context": "https://schema.org", "@graph": list(nodes)}, ensure_ascii=False)
+    return f'<script type="application/ld+json">{data.replace("</", "<" + chr(92) + "/")}</script>\n'
+
+
+def crumbs_ld(*trail):
+    """trail = (name, path) pairs, after Home."""
+    items = [("Home", "")] + list(trail)
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": f"{C.SITE['url']}/{p}"} for i, (n, p) in enumerate(items)]}
+
+
+def case_ld(c, name):
+    url = f"{C.SITE['url']}/work/{c['slug']}.html"
+    imgs = [c["cover"]] + [f["src"] for b in c["blocks"] for f in b.get("figs", [])]
+    return {"@type": "CreativeWork", "@id": url, "url": url, "name": f"{name}: {c['title']}", "description": c["summary"],
+            "genre": "Case study", "about": c["industry"], "keywords": c["services"],
+            "image": [f"{C.SITE['url']}/{i}" for i in dict.fromkeys(imgs)], "creator": {"@id": ORG_ID, "@type": "Organization", "name": "Overspace"}}
 
 
 # ---------------------------------------------------------------------------
@@ -311,7 +346,7 @@ def build_home():
         for i in range(4))
 
     services = "".join(
-        f'''<details class="service reveal"{" open" if i == 0 else ""}><summary><span class="label">{i+1:02d}</span><h3 class="h3">{E(s["name"])}</h3><span class="service__plus" aria-hidden="true"></span></summary><div class="service__body"><p>{E(s["text"])}</p><ul>{"".join(f'<li class="chip">{E(ch)}</li>' for ch in s["chips"])}</ul></div></details>'''
+        f'''<details class="service reveal"{" open" if i == 0 else ""}><summary><span class="label">{i+1:02d}</span><h3 class="h3">{E(s["name"])}</h3><span class="service__plus" aria-hidden="true"></span></summary><div class="service__body"><p>{E(s["text"])}</p><ul>{"".join(f'<li class="chip">{E(ch)}</li>' for ch in s["chips"])}</ul><a class="link-u service__more" href="services/{s["page"]}.html">More about {E(SERVICE[s["page"]]["name"])}</a></div></details>'''
         for i, s in enumerate(C.SERVICES))
 
     process = "".join(
@@ -324,14 +359,16 @@ def build_home():
 
     marquee = "".join(f"<span>{E(c)}</span>" for c in C.CLIENTS)
 
-    ld = {
-        "@context": "https://schema.org", "@type": "Organization", "name": "Overspace",
-        "url": C.SITE["url"], "email": C.SITE["email"], "sameAs": [u for _, u in C.SITE["social"]], "description": C.SITE["description"],
+    org = {
+        "@type": "Organization", "@id": ORG_ID, "name": "Overspace",
+        "url": C.SITE["url"] + "/", "logo": C.SITE["url"] + "/og-image-icon.png", "slogan": C.SITE["tagline"], "email": C.SITE["email"], "sameAs": [u for _, u in C.SITE["social"]], "description": C.SITE["description"],
         "founder": [{"@type": "Person", "name": t["name"]} for t in C.TEAM[:3]],
         "address": [{"@type": "PostalAddress", "addressLocality": c["name"]} for c in C.CITIES],
+        "knowsAbout": [s["name"] for s in S.PAGES],
     }
+    site = {"@type": "WebSite", "@id": C.SITE["url"] + "/#website", "url": C.SITE["url"] + "/", "name": "Overspace", "publisher": {"@id": ORG_ID}}
 
-    page = head("Overspace — Product Design Studio", C.SITE["description"], r, "index.html")
+    page = head("Overspace — AI-First Product Design Agency", C.SITE["description"], r, "index.html")
     page += '<body>\n' + nav(r, "home")
     page += f"""<main id="main">
 
@@ -339,9 +376,9 @@ def build_home():
   {orbit(r)}
   <canvas class="stars" data-mode="drift" aria-hidden="true"></canvas>
   <div class="wrap hero__inner">
-    <p class="hero__eyebrow label reveal">Product design studio &middot; {" / ".join(E(c["name"]) for c in C.CITIES)}</p>
+    <p class="hero__eyebrow label reveal">{E(C.SITE["tagline"])} &middot; {" / ".join(E(c["name"]) for c in C.CITIES)}</p>
     <h1 class="display split">{lines("Product design for teams", "building what&rsquo;s <em>next.</em>")}</h1>
-    <p class="hero__lede reveal" style="--d:.45s">We design and ship first versions of new products, sharpen the ones already live, and build the systems that let teams keep going &mdash; across eight industries.</p>
+    <p class="hero__lede reveal" style="--d:.45s">We&rsquo;re a small team of senior designers who prototype in code and use AI every day. We design and ship first versions of new products, sharpen the ones already live, and build the systems that let teams keep going &mdash; across eight industries.</p>
     <div class="hero__ctas reveal" style="--d:.55s">
       <a class="btn" href="#contact">Start a project {ARROW}</a>
       <a class="btn btn--ghost" href="#work">See the work</a>
@@ -427,7 +464,7 @@ def build_home():
     <div class="section-head">
       <p class="label reveal">How we work</p>
       <h2 class="h2 split">{lines("Fast tools.", "<em>Human</em> judgment.")}</h2>
-      <p class="lede reveal">Research first, always. AI does the heavy lifting in production &mdash; imagery in Recraft, prototypes in Claude Code, systems scaffolded in Storybook. What it doesn&rsquo;t do is decide what&rsquo;s right.</p>
+      <p class="lede reveal">Research first, always. AI does the heavy lifting in production &mdash; imagery in Recraft, prototypes in Claude Code, systems scaffolded in Storybook. What it doesn&rsquo;t do is decide what&rsquo;s right. <a class="link-u" href="approach.html">See how we work</a></p>
     </div>
     <div class="process" data-inview>{process}</div>
   </div>
@@ -442,8 +479,7 @@ def build_home():
 
 {cta(r)}
 </main>
-<script type="application/ld+json">{json.dumps(ld)}</script>
-"""
+{ld_json(org, site)}"""
     page += footer(r)
     write("index.html", page)
 
@@ -540,9 +576,10 @@ def build_case(i, c):
   </div>
 </section>
 <div class="wrap case-cover">
-  <div class="frame img-reveal">{live(c, r, "view", True)}</div>
+  <div class="frame img-reveal">{live(c, r, "view", True, f"{name}: {c['title']}")}</div>
   {stats}
   {"".join(blocks)}
+  {case_services(c, r)}
   <a class="next-case" href="{nxt["slug"]}.html">
     <span class="label">Next case &middot; {E(nxt["industry"])}</span><br>
     <span class="next-case__title">{E(nxt.get("name", nxt["client"]))}<span class="arrow">{ARROW_UR}</span></span>
@@ -551,7 +588,7 @@ def build_case(i, c):
 </article>
 {cta(r)}
 </main>
-"""
+{ld_json(case_ld(c, name), crumbs_ld(("Work", "work/"), (name, f"work/{c['slug']}.html")))}"""
     page += footer(r)
     write(f"work/{c['slug']}.html", page)
 
@@ -599,7 +636,7 @@ def build_studio():
         for c in C.CITIES)
     marquee = "".join(f"<span>{E(c)}</span>" for c in C.CLIENTS)
 
-    page = head("Studio — Overspace", "Overspace is a senior product design team working between New York and Barcelona. Meet the people behind the work.", r, "studio.html")
+    page = head("Studio — Overspace", "Meet Overspace: a small, senior, AI-first product design team working between New York and Barcelona. The people you meet are the people who design your product.", r, "studio.html")
     page += "<body>\n" + nav(r, "studio")
     page += f"""<main id="main">
 <section class="page-head" style="position:relative;overflow:hidden">
@@ -652,6 +689,172 @@ def build_studio():
     write("studio.html", page)
 
 
+# ---------------------------------------------------------------------------
+# Services and approach (copy in services.py)
+# ---------------------------------------------------------------------------
+def case_services(c, r):
+    """On a case study: the services it is an example of."""
+    links = "".join(f'<a class="chip" href="{r}services/{s["slug"]}.html">{E(s["name"])}</a>'
+                    for s in S.PAGES if c["slug"] in [k for k, _ in s["cases"]])
+    return f'<div class="case-block case-svc"><p class="label reveal">Services in this project</p><div class="case-block__body reveal"><div class="chips">{links}</div></div></div>' if links else ""
+
+
+def block(label, title, body, figs=""):
+    return f'<section class="case-block"><p class="label reveal">{E(label)}</p><div class="case-block__body"><h2 class="h3 reveal">{E(title)}</h2>{body}</div></section>{figs}'
+
+
+def paras(ps):
+    return '<div class="reveal" style="--d:.1s">' + "".join(f"<p>{E(p)}</p>" for p in ps) + "</div>"
+
+
+def points(ps):
+    return '<ul class="points">' + "".join(f"<li><b>{k+1:02d}</b><span>{E(p)}</span></li>" for k, p in enumerate(ps)) + "</ul>"
+
+
+def half_figs(figs, r):
+    if not figs:
+        return ""
+    return '<div class="case-figs">' + "".join(
+        f'<figure class="case-fig case-fig--half reveal"><div class="frame img-reveal" style="aspect-ratio:3/2"><img src="{r}{f["src"]}" alt="{E(f["cap"])}" loading="lazy" decoding="async"></div><figcaption>{E(f["cap"])}</figcaption></figure>'
+        for f in figs) + "</div>"
+
+
+def faq(items):
+    return '<div class="services faq">' + "".join(
+        f'<details class="service"><summary><h3>{E(q)}</h3><span class="service__plus" aria-hidden="true"></span></summary><p>{E(a)}</p></details>'
+        for q, a in items) + "</div>"
+
+
+def service_rows(pages, r):
+    return '<div class="industries">' + "".join(
+        f'''<a class="industry reveal" href="{r}services/{s["slug"]}.html" data-img="{r}{s["img"]}"><span class="label">{k+1:02d}</span><span class="industry__name">{E(s["name"])}</span><span class="industry__clients">{E(s["short"])}</span><span class="industry__arrow">{ARROW_UR}</span></a>'''
+        for k, s in enumerate(pages)) + '</div><div class="industry__peek" aria-hidden="true"><img alt=""></div>'
+
+
+def build_services_index():
+    r = "../"
+    page = head("Product Design Services — Overspace", "Nine product design services from one senior, AI-first team: AI product design, UI/UX, MVPs, SaaS, redesigns, design systems, prototyping, strategy and sites.", r, "services/index.html")
+    page += "<body>\n" + nav(r, "services")
+    page += f"""<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="label reveal">Services</p>
+    <h1 class="display split" style="margin-top:24px">{lines("Product design,", "start to <em>shipped.</em>")}</h1>
+    <p class="lede reveal" style="--d:.3s">Overspace is an AI-first product design agency for startups and growing teams. These services work best in combination. Start with the one that sounds like your problem.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">{service_rows(S.PAGES, r)}</div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label reveal">Every project</p>
+      <h2 class="h2 split">{lines("What you can", "<em>count on.</em>")}</h2>
+    </div>
+    <div class="principles">{"".join(f'<div class="principle reveal"><span class="label">{k+1:02d}</span><h3 class="h3">{E(p["name"])}</h3><p>{E(p["text"])}</p></div>' for k, p in enumerate(C.PRINCIPLES))}</div>
+    <p class="reveal" style="margin-top:56px"><a class="btn btn--ghost" href="{r}approach.html">How we work {ARROW}</a></p>
+  </div>
+</section>
+{cta(r)}
+</main>
+{ld_json({"@type": "ItemList", "name": "Overspace services", "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": s["name"], "url": f"{C.SITE['url']}/services/{s['slug']}.html"} for k, s in enumerate(S.PAGES)]}, crumbs_ld(("Services", "services/")))}"""
+    page += footer(r)
+    write("services/index.html", page)
+
+
+def build_service(s):
+    r = "../"
+    cover = CASE[s["cover"]]
+    cname = cover.get("name", cover["client"])
+    get = '<dl class="gets">' + "".join(f"<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>" for a, b in s["get"]) + "</dl>"
+    blocks = "".join(block(b["label"], b["title"], paras(b["paras"]), half_figs(b.get("figs"), r)) for b in s["blocks"])
+    src = s.get("source")
+    if src:
+        blocks += block("Worth knowing", src["title"], paras([src["text"]]) + f'<p class="source reveal"><a class="link-u" href="{src["link"][1]}" target="_blank" rel="noopener">{E(src["link"][0])} &nearr;</a></p>')
+    cases = "".join(
+        f'''<article class="proof__item reveal"><a href="{r}work/{k}.html"><div class="work-item__media" data-cursor="View case">{live(CASE[k], r, "view")}</div><h3 class="h3">{E(CASE[k].get("name", CASE[k]["client"]))}</h3><p>{E(why)}</p></a></article>'''
+        for k, why in s["cases"])
+    url = f"{C.SITE['url']}/services/{s['slug']}.html"
+    page = head(s["seo"], s["desc"], r, f"services/{s['slug']}.html")
+    page += "<body>\n" + nav(r, "services")
+    page += f"""<main id="main">
+<section class="case-hero">
+  <div class="wrap">
+    <div class="case-hero__crumbs label reveal"><a href="index.html">Services</a><span>/</span><span>{E(s["name"])}</span></div>
+    <h1 class="h1 split">{lines(E(s["title"][0]), f"<em>{E(s['title'][1])}</em>")}</h1>
+    <p class="lede reveal" style="margin-top:32px;--d:.3s">{E(s["lede"])}</p>
+    <div class="hero__ctas svc-ctas reveal" style="--d:.4s"><a class="btn" href="#contact">Start a project {ARROW}</a><a class="btn btn--ghost" href="#proof">See the work</a></div>
+  </div>
+</section>
+<div class="wrap case-cover">
+  <div class="frame img-reveal">{live(cover, r, "view", True, f"{cname}, designed by Overspace")}</div>
+  <p class="svc-cover-cap muted">{E(cname)}. <a class="link-u" href="{r}work/{s["cover"]}.html">Read the case study</a></p>
+  {block("In short", s["ask"], paras(s["what"]))}
+  {block("When to call us", "Sounds familiar?", points(s["when"]))}
+  {block("What you get", "Deliverables", get)}
+  {blocks}
+  <section class="proof" id="proof">
+    <div class="case-block"><p class="label reveal">Proof</p><div class="case-block__body"><h2 class="h3 reveal">Where we&rsquo;ve done it</h2></div></div>
+    <div class="proof__grid" style="--n:{len(s["cases"])}">{cases}</div>
+  </section>
+  {block("Questions", "Before you write to us", faq(s["faq"]))}
+  <section class="svc-related">
+    <h2 class="label">Often goes with</h2>
+    {service_rows([SERVICE[k] for k in s["related"]], r)}
+  </section>
+</div>
+{cta(r, f"New project: {s['name']}")}
+</main>
+{ld_json({"@type": "Service", "@id": url + "#service", "url": url, "name": s["name"], "serviceType": s["name"], "description": s["desc"], "provider": {"@type": "Organization", "@id": ORG_ID, "name": "Overspace", "url": C.SITE["url"] + "/"}}, crumbs_ld(("Services", "services/"), (s["name"], f"services/{s['slug']}.html")))}"""
+    page += footer(r)
+    write(f"services/{s['slug']}.html", page)
+
+
+def build_approach():
+    r = ""
+    A = S.APPROACH
+    split = "".join(f'<div class="principle reveal"><h3 class="h3" style="margin-top:0">{E(t)}</h3><ul class="split-list">{"".join(f"<li>{E(i)}</li>" for i in items)}</ul></div>' for t, items in A["split"])
+    steps = "".join(
+        f'''<li class="phase reveal"><span class="label">{i+1:02d}</span><h3 class="h3">{E(p["name"])}</h3><p>{E(text)}</p><p class="phase__out"><span class="label">You get</span>{E(out)}</p></li>'''
+        for i, (p, (text, out)) in enumerate(zip(C.PROCESS, A["steps"])))
+    h = A["compare_head"]
+    rows = "".join(f'<tr><th scope="row">{E(row[0])}</th>' + "".join(f'<td data-col="{E(h[k+1])}">{E(v)}</td>' for k, v in enumerate(row[1:])) + "</tr>" for row in A["compare"])
+    page = head("How an AI-First Design Agency Works — Overspace", "What AI-first means at Overspace: what AI does, what people decide, our five-step process, and how we compare with traditional agencies and dev shops.", r, "approach.html")
+    page += "<body>\n" + nav(r, "")
+    page += f"""<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="label reveal">Our approach</p>
+    <h1 class="display split" style="margin-top:24px">{lines("AI-first.", "<em>Human</em> judgment.")}</h1>
+    <p class="lede reveal" style="--d:.3s">AI made design production fast. It didn&rsquo;t make deciding any easier. So we let the tools do the making, and spend our time on what&rsquo;s worth making.</p>
+  </div>
+</section>
+<div class="wrap">
+  {block("In short", "What is an AI-first design agency?", paras(A["definition"]))}
+</div>
+<section class="section--tight"><div class="wrap"><div class="split-cols">{split}</div></div></section>
+<section class="section--tight">
+  <div class="wrap">
+    <div class="section-head"><p class="label reveal">Process</p><h2 class="h2 split">{lines("Five steps,", "<em>one</em> team.")}</h2></div>
+    <ol class="phases">{steps}</ol>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><p class="label reveal">Is it a fit?</p><h2 class="h2 split">{lines("Us, or someone", "<em>else?</em>")}</h2>
+    <p class="lede reveal">There are good reasons to hire a different kind of company. This is how we&rsquo;d explain it to a friend.</p></div>
+    <table class="compare reveal"><thead><tr>{"".join(f'<th scope="col">{E(x)}</th>' if x else "<td></td>" for x in h)}</tr></thead><tbody>{rows}</tbody></table>
+    {block("Questions", "Before you write to us", faq(A["faq"]))}
+  </div>
+</section>
+{cta(r)}
+</main>
+{ld_json(crumbs_ld(("Approach", "approach.html")))}"""
+    page += footer(r)
+    write("approach.html", page)
+
+
 def write(rel, s):
     p = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -683,7 +886,7 @@ def build_404():
 
 
 def build_sitemap():
-    paths = ["", "studio.html", "work/"] + [f'work/{c["slug"]}.html' for c in C.CASES]
+    paths = ["", "studio.html", "approach.html", "services/"] + [f'services/{s["slug"]}.html' for s in S.PAGES] + ["work/"] + [f'work/{c["slug"]}.html' for c in C.CASES]
     urls = "".join(f"  <url><loc>{C.SITE['url']}/{p}</loc></url>\n" for p in paths)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /logo-handwrite.html\n\nSitemap: {C.SITE['url']}/sitemap.xml\n")
@@ -694,6 +897,10 @@ if __name__ == "__main__":
     build_work_index()
     for i, c in enumerate(C.CASES):
         build_case(i, c)
+    build_services_index()
+    for s in S.PAGES:
+        build_service(s)
+    build_approach()
     build_studio()
     build_404()
     build_sitemap()
