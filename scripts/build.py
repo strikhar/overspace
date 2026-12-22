@@ -236,7 +236,7 @@ def footer(r):
   <div class="wrap">
     <div class="footer__grid">
       <div class="footer__col"><h4 class="label">Studio</h4><ul><li><a href="{r}work/index.html">Work</a></li><li><a href="{r}studio.html">About &amp; team</a></li><li><a href="{r}approach.html">Our approach</a></li><li><a href="{r}index.html#capacity">Availability</a></li><li><a href="{r}llms.txt">llms.txt</a></li></ul></div>
-      <div class="footer__col"><h4 class="label">Services</h4><ul>{services}</ul></div>
+      <div class="footer__col"><h4 class="label">Services</h4><ul>{services}<li><a href="{r}services/index.html">All services</a></li></ul></div>
       <div class="footer__col"><h4 class="label">Selected work</h4><ul>{work}</ul></div>
       <div class="footer__col"><h4 class="label">Local time</h4><ul>{clocks}</ul></div>
       <div class="footer__col"><h4 class="label">Contact</h4><ul><li><a href="mailto:{C.SITE['email']}">{C.SITE['email']}</a></li>{social}<li><a href="https://chatgpt.com/?q=What+is+Overspace+%28overspace.co%29%3F" target="_blank" rel="noopener">Ask ChatGPT</a></li><li><a href="https://claude.ai/new?q=What+is+Overspace+%28overspace.co%29%3F" target="_blank" rel="noopener">Ask Claude</a></li></ul></div>
@@ -377,14 +377,25 @@ def build_home():
   <canvas class="stars" data-mode="drift" aria-hidden="true"></canvas>
   <div class="wrap hero__inner">
     <p class="hero__eyebrow label reveal">{E(C.SITE["tagline"])} &middot; {" / ".join(E(c["name"]) for c in C.CITIES)}</p>
-    <h1 class="display split">{lines("Product design for teams", "building what&rsquo;s <em>next.</em>")}</h1>
-    <p class="hero__lede reveal" style="--d:.45s">We&rsquo;re a small team of senior designers who prototype in code and use AI every day. We design and ship first versions of new products, sharpen the ones already live, and build the systems that let teams keep going &mdash; across eight industries.</p>
+    <h1 class="display split">{lines("AI-first product design,", "with <em>human</em> judgment.")}</h1>
+    <p class="hero__lede reveal" style="--d:.45s">AI makes our prototypes, imagery and components fast. Senior designers decide what&rsquo;s worth building and when it&rsquo;s right. Together that gets you new products, sharper existing ones, and the systems to keep going.</p>
     <div class="hero__ctas reveal" style="--d:.55s">
       <a class="btn" href="#contact">Start a project {ARROW}</a>
       <a class="btn btn--ghost" href="#work">See the work</a>
     </div>
   </div>
   <div class="hero__reel reveal" style="--d:.7s">{reel(r)}</div>
+</section>
+
+<section class="section" id="ai-first">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label reveal">AI-first agency</p>
+      <h2 class="h2 split">{lines("AI does the making.", "<em>People</em> do the deciding.")}</h2>
+    </div>
+    <div class="split-cols">{ai_split()}</div>
+    <p class="reveal" style="margin-top:56px"><a class="btn btn--ghost" href="approach.html">Our approach {ARROW}</a></p>
+  </div>
 </section>
 
 <section class="warp" id="work" aria-label="Selected case studies">
@@ -408,6 +419,17 @@ def build_home():
 </section>
 
 <div class="marquee" aria-label="Clients"><div class="marquee__track">{marquee}{marquee}</div></div>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label reveal">What we do</p>
+      <h2 class="h2 split">{lines("From the first sketch", "to the system <em>behind it.</em>")}</h2>
+    </div>
+    <div class="services">{services}</div>
+    <p class="reveal" style="margin-top:40px"><a class="btn" href="services/index.html">All services {ARROW}</a></p>
+  </div>
+</section>
 
 <section class="section">
   <div class="wrap">
@@ -449,22 +471,12 @@ def build_home():
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="label reveal">What we do</p>
-      <h2 class="h2 split">{lines("From the first sketch", "to the system <em>behind it.</em>")}</h2>
-    </div>
-    <div class="services">{services}</div>
-  </div>
-</section>
-
 <section class="section" style="padding-top:0">
   <div class="wrap">
     <div class="section-head">
       <p class="label reveal">How we work</p>
-      <h2 class="h2 split">{lines("Fast tools.", "<em>Human</em> judgment.")}</h2>
-      <p class="lede reveal">Research first, always. AI does the heavy lifting in production &mdash; imagery in Recraft, prototypes in Claude Code, systems scaffolded in Storybook. What it doesn&rsquo;t do is decide what&rsquo;s right. <a class="link-u" href="approach.html">See how we work</a></p>
+      <h2 class="h2 split">{lines("Research first.", "<em>Always.</em>")}</h2>
+      <p class="lede reveal">Five steps, one senior team. AI shortens the making in each of them, so more of the time goes to your users and the hard decisions. <a class="link-u" href="approach.html">See how we work</a></p>
     </div>
     <div class="process" data-inview>{process}</div>
   </div>
@@ -725,6 +737,11 @@ def faq(items):
         for q, a in items) + "</div>"
 
 
+def ai_split():
+    """What AI does and what people decide. On the home and approach pages."""
+    return "".join(f'<div class="principle reveal"><h3 class="h3" style="margin-top:0">{E(t)}</h3><ul class="split-list">{"".join(f"<li>{E(i)}</li>" for i in items)}</ul></div>' for t, items in S.APPROACH["split"])
+
+
 def service_rows(pages, r):
     return '<div class="industries">' + "".join(
         f'''<a class="industry reveal" href="{r}services/{s["slug"]}.html" data-img="{r}{s["img"]}"><span class="label">{k+1:02d}</span><span class="industry__name">{E(s["name"])}</span><span class="industry__clients">{E(s["short"])}</span><span class="industry__arrow">{ARROW_UR}</span></a>'''
@@ -814,7 +831,6 @@ def build_service(s):
 def build_approach():
     r = ""
     A = S.APPROACH
-    split = "".join(f'<div class="principle reveal"><h3 class="h3" style="margin-top:0">{E(t)}</h3><ul class="split-list">{"".join(f"<li>{E(i)}</li>" for i in items)}</ul></div>' for t, items in A["split"])
     steps = "".join(
         f'''<li class="phase reveal"><span class="label">{i+1:02d}</span><h3 class="h3">{E(p["name"])}</h3><p>{E(text)}</p><p class="phase__out"><span class="label">You get</span>{E(out)}</p></li>'''
         for i, (p, (text, out)) in enumerate(zip(C.PROCESS, A["steps"])))
@@ -833,7 +849,7 @@ def build_approach():
 <div class="wrap">
   {block("In short", "What is an AI-first design agency?", paras(A["definition"]))}
 </div>
-<section class="section--tight"><div class="wrap"><div class="split-cols">{split}</div></div></section>
+<section class="section--tight"><div class="wrap"><div class="split-cols">{ai_split()}</div></div></section>
 <section class="section--tight">
   <div class="wrap">
     <div class="section-head"><p class="label reveal">Process</p><h2 class="h2 split">{lines("Five steps,", "<em>one</em> team.")}</h2></div>

@@ -9,7 +9,7 @@ SITE = {
     "url": "https://overspace.co",
     "email": "hi@overspace.co",
     "tagline": "AI-first product design agency",
-    "description": "Overspace is an AI-first product design agency for startups and growing teams. Senior designers for AI products, MVPs, SaaS, redesigns and design systems.",
+    "description": "Overspace is an AI-first product design agency for startups and growing teams. AI speeds up the making, senior designers make the decisions: AI products, MVPs, SaaS and redesigns.",
     "og_image": "og-image.png",
     "social": [("LinkedIn", "https://www.linkedin.com/company/overspace/"), ("Dribbble", "https://dribbble.com/overspace")],
 }
