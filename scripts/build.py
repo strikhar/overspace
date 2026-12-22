@@ -145,7 +145,7 @@ def console(r, current):
     night = _svg('<circle cx="10" cy="10" r="7.5"/><path d="M10 2.5a7.5 7.5 0 010 15z" fill="currentColor"/>')
     return f"""<header class="console" data-tab="status">
   <nav class="console__box console__menu" aria-label="Primary">
-    <a class="console__cell console__logo" href="{r}index.html" aria-label="Overspace — home"><i class="brand__mark" aria-hidden="true"></i></a>
+    <a class="console__cell console__logo" href="{r}index.html" aria-label="Overspace home"><i class="brand__mark" aria-hidden="true"></i></a>
     {link("work/index.html", "Work", "work")}
     {link("services/index.html", "Services", "services")}
     {link("studio.html", "About", "studio")}
@@ -186,7 +186,7 @@ def nav(r, current):
         return f'<a href="{r}{href}"{cur}>{label}</a>'
     return f"""<a class="skip" href="#main">Skip to content</a>
 {console(r, current)}<header class="nav">
-  <a class="brand" href="{r}index.html" aria-label="Overspace — home"><span class="brand__mark" aria-hidden="true"></span></a>
+  <a class="brand" href="{r}index.html" aria-label="Overspace home"><span class="brand__mark" aria-hidden="true"></span></a>
   <nav class="nav__links" aria-label="Primary">
     {link("work/index.html", "Work", "work")}
     {link("services/index.html", "Services", "services")}
@@ -212,7 +212,7 @@ def nav(r, current):
 """
 
 
-def cta(r, subject="New project — Overspace"):
+def cta(r, subject="New project"):
     return f"""<section class="cta" id="contact">
   <canvas class="stars" data-density="0.00008" aria-hidden="true"></canvas>
   <div class="wrap" style="position:relative">
@@ -220,7 +220,7 @@ def cta(r, subject="New project — Overspace"):
     <h2 class="cta__big split" style="margin-top:28px">{lines("Let&rsquo;s build", "what&rsquo;s <em>next.</em>")}</h2>
     <div class="reveal" style="--d:.2s">
       <a class="cta__mail" href="{mailto(subject)}"><span class="circle">{ARROW_UR}</span><span class="link-u">{C.SITE['email']}</span></a>
-      <p class="muted" style="margin-top:20px;max-width:34em">We take on <span data-cap="per-month">4</span> projects a month. <span data-cap-full>We&rsquo;re fully booked right now &mdash; write anyway and we&rsquo;ll hold you a spot for <span data-cap="next">mid-January</span>.</span><span data-cap-open hidden>We have <span data-cap="open">1</span> open this month.</span></p>
+      <p class="muted" style="margin-top:20px;max-width:34em">We take on <span data-cap="per-month">4</span> projects a month. <span data-cap-full>We&rsquo;re fully booked right now. Write anyway and we&rsquo;ll hold you a spot for <span data-cap="next">mid-January</span>.</span><span data-cap-open hidden>We have <span data-cap="open">1</span> open this month.</span></p>
     </div>
   </div>
 </section>
@@ -379,7 +379,7 @@ def build_home():
     }
     site = {"@type": "WebSite", "@id": C.SITE["url"] + "/#website", "url": C.SITE["url"] + "/", "name": "Overspace", "publisher": {"@id": ORG_ID}}
 
-    page = head("Overspace — AI-First Product Design Agency", C.SITE["description"], r, "index.html")
+    page = head("Overspace | AI-First Product Design Agency", C.SITE["description"], r, "index.html")
     page += '<body>\n' + nav(r, "home")
     page += f"""<main id="main">
 
@@ -389,7 +389,7 @@ def build_home():
   <div class="wrap hero__inner">
     <p class="hero__eyebrow label reveal">{E(C.SITE["tagline"])} &middot; {" / ".join(E(c["name"]) for c in C.CITIES)}</p>
     <h1 class="display split">{lines("AI-first product design,", "with <em>human</em> judgment.")}</h1>
-    <p class="hero__lede reveal" style="--d:.45s">AI makes our prototypes, imagery and components fast. Senior designers decide what&rsquo;s worth building and when it&rsquo;s right. Together that gets you new products, sharper existing ones, and the systems to keep going.</p>
+    <p class="hero__lede reveal" style="--d:.45s">We use AI to make prototypes, imagery and components faster. Senior designers decide what to build and when it&rsquo;s ready. We work on new products, redesigns and design systems.</p>
     <div class="hero__ctas reveal" style="--d:.55s">
       <a class="btn" href="#contact">Start a project {ARROW}</a>
       <a class="btn btn--ghost" href="#work">See the work</a>
@@ -431,8 +431,8 @@ def build_home():
   <div class="wrap">
     <div class="section-head">
       <p class="label reveal">Industries</p>
-      <h2 class="h2 split">{lines("Eight industries.", "One standard.")}</h2>
-      <p class="lede reveal">Public health apps for two US states. Ticketing for the world&rsquo;s biggest artists. AI for sales teams. The problems change; the rigour doesn&rsquo;t.</p>
+      <h2 class="h2 split">{lines("Eight industries", "<em>so far.</em>")}</h2>
+      <p class="lede reveal">We&rsquo;ve designed public health apps for two US states, ticketing used by artists like Harry Styles and Billie Eilish, and AI tools for sales teams.</p>
     </div>
     <div class="industries">{inds}</div>
   </div>
@@ -447,12 +447,12 @@ def build_home():
         <p class="label" style="margin-bottom:28px">Availability &middot; <span data-cap="booked">4</span>/<span data-cap="per-month">4</span> booked</p>
         <h2 class="h1">Four projects a month. <em data-cap="headline">Fully booked.</em></h2>
       </div>
-      <p>We cap the studio at four engagements a month, so every project gets a senior team from first call to launch &mdash; never a rotation of juniors. It&rsquo;s why our clients stay for years.</p>
+      <p>We cap the studio at four engagements a month, so the same senior designers stay on your project from the first call to launch. We worked with Nifty for six years.</p>
     </div>
     <div class="slots">{slots}</div>
     <div class="capacity__foot">
       <p class="capacity__next"><span data-cap-full>Next opening: <em data-cap="next">mid-January</em></span><span data-cap-open hidden><em data-cap="open">1</em> slot open this month</span></p>
-      <a class="btn" href="{mailto('Waitlist — Overspace')}"><span data-cap-full>Join the waitlist</span><span data-cap-open hidden>Book a call</span> {ARROW}</a>
+      <a class="btn" href="{mailto('Waitlist')}"><span data-cap-full>Join the waitlist</span><span data-cap-open hidden>Book a call</span> {ARROW}</a>
     </div>
   </div>
 </section>
@@ -462,7 +462,7 @@ def build_home():
     <div class="section-head">
       <p class="label reveal">How we work</p>
       <h2 class="h2 split">{lines("Fast tools.", "<em>Human</em> judgment.")}</h2>
-      <p class="lede reveal">Research first, always. AI does the heavy lifting in production &mdash; imagery in Recraft, prototypes in Claude Code, systems scaffolded in Storybook. What it doesn&rsquo;t do is decide what&rsquo;s right. <a class="link-u" href="approach.html">See how we work</a></p>
+      <p class="lede reveal">Every project starts with research. We make imagery in Recraft and prototypes in Claude Code, and set up design systems in Storybook with Claude&rsquo;s help. Our designers decide what&rsquo;s right for your users. <a class="link-u" href="approach.html">See how we work</a></p>
     </div>
     <div class="process" data-inview>{process}</div>
   </div>
@@ -503,14 +503,14 @@ def build_work_index():
       </a>
     </article>''' for c in C.CASES)
 
-    page = head("Work — Overspace", "Selected case studies from Overspace: product design across commerce, music, health, sales, HR, data and productivity.", r, "work/index.html")
+    page = head("Work | Overspace", "Selected case studies from Overspace: product design across commerce, music, health, sales, HR, data and productivity.", r, "work/index.html")
     page += "<body>\n" + nav(r, "work")
     page += f"""<main id="main">
 <section class="page-head">
   <div class="wrap">
     <p class="label reveal">Selected work &middot; 2016 &mdash; 2026</p>
     <h1 class="display split" style="margin-top:24px">{lines("Work that", "<em>shipped.</em>")}</h1>
-    <p class="lede reveal" style="--d:.3s">Zero-to-one MVPs, redesigns of products already in the market, and design systems that outlived the engagement &mdash; across eight industries.</p>
+    <p class="lede reveal" style="--d:.3s">Zero-to-one MVPs, redesigns of products already in the market, and design systems, across eight industries.</p>
   </div>
 </section>
 <section style="padding-bottom:clamp(96px,12vw,180px)">
@@ -549,7 +549,7 @@ def build_case(i, c):
         blocks.append(f'''<div class="case-block"><p class="label reveal">{E(b["label"])}</p><div class="case-block__body"><h2 class="h3 reveal">{E(b["title"])}</h2><div class="reveal" style="--d:.1s">{paras}</div>{pts}</div></div>{figs}''')
 
     live_link = f'<a class="link-u" href="{c["url"]}" target="_blank" rel="noopener">{E(c["url"].replace("https://", "").replace("www.", ""))} &nearr;</a>' if c.get("url") else "&mdash;"
-    page = head(f"{name} — {c['title']} · Overspace", c["summary"], r, f"work/{c['slug']}.html")
+    page = head(f"{name}: {c['title']} | Overspace", c["summary"], r, f"work/{c['slug']}.html")
     page += "<body>\n" + nav(r, "work")
     page += f"""<main id="main">
 <article>
@@ -626,15 +626,15 @@ def build_studio():
         for c in C.CITIES)
     marquee = "".join(f"<span>{E(c)}</span>" for c in C.CLIENTS)
 
-    page = head("Studio — Overspace", "Meet Overspace: a small, senior, AI-first product design team working between New York and Barcelona. The people you meet are the people who design your product.", r, "studio.html")
+    page = head("Studio | Overspace", "Meet Overspace: a small, senior, AI-first product design team working between New York and Barcelona. The people you meet are the people who design your product.", r, "studio.html")
     page += "<body>\n" + nav(r, "studio")
     page += f"""<main id="main">
 <section class="page-head" style="position:relative;overflow:hidden">
   <canvas class="stars" aria-hidden="true"></canvas>
   <div class="wrap" style="position:relative">
     <p class="label reveal">The studio</p>
-    <h1 class="display split" style="margin-top:24px">{lines("Senior designers.", "<em>Zero</em> hand-offs.")}</h1>
-    <p class="lede reveal" style="--d:.3s">Overspace is a product design studio of senior designers in New York and Barcelona. We&rsquo;ve spent the last decade designing products for everything from concert tickets to public health &mdash; and we keep the team small on purpose, so the people you meet are the people who do the work.</p>
+    <h1 class="display split" style="margin-top:24px">{lines("Three designers,", "<em>two</em> cities.")}</h1>
+    <p class="lede reveal" style="--d:.3s">Overspace is a product design studio of senior designers in New York and Barcelona. We&rsquo;ve spent the last decade designing products for everything from concert tickets to public health. We keep the team small so the people you meet are the ones who do the work.</p>
   </div>
 </section>
 
@@ -642,7 +642,7 @@ def build_studio():
   <div class="wrap">
     <div class="section-head">
       <p class="label reveal">The team</p>
-      <h2 class="h2 split">{lines("The people", "behind the <em>pixels.</em>")}</h2>
+      <h2 class="h2 split">{lines("Meet the", "<em>designers.</em>")}</h2>
     </div>
     <div class="team">{team}</div>
   </div>
@@ -652,8 +652,8 @@ def build_studio():
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <p class="label reveal">How we&rsquo;re different</p>
-      <h2 class="h2 split">{lines("Small by design.", "<em>Big</em> by output.")}</h2>
+      <p class="label reveal">Working together</p>
+      <h2 class="h2 split">{lines("What it&rsquo;s like", "to <em>work with us.</em>")}</h2>
     </div>
     <div class="principles">{principles}</div>
   </div>
@@ -665,7 +665,7 @@ def build_studio():
   <div class="wrap">
     <div class="section-head">
       <p class="label reveal">Where we are</p>
-      <h2 class="h2 split">{lines("Two cities.", "One <em>long</em> workday.")}</h2>
+      <h2 class="h2 split">{lines("How the time", "<em>difference</em> helps.")}</h2>
       <p class="lede reveal">The day starts in Barcelona and ends in New York, so work on your product keeps moving after either side logs off.</p>
     </div>
     <div class="cities">{cities}</div>
@@ -730,14 +730,14 @@ def service_rows(pages, r):
 
 def build_services_index():
     r = "../"
-    page = head("Product Design Services — Overspace", "Nine product design services from one senior, AI-first team: AI product design, UI/UX, MVPs, SaaS, redesigns, design systems, prototyping, strategy and sites.", r, "services/index.html")
+    page = head("Product Design Services | Overspace", "Ten product design services from one senior, AI-first team: AI products, UI/UX, mobile apps, MVPs, SaaS, redesigns, design systems, prototyping, strategy and sites.", r, "services/index.html")
     page += "<body>\n" + nav(r, "services")
     page += f"""<main id="main">
 <section class="page-head">
   <div class="wrap">
     <p class="label reveal">Services</p>
     <h1 class="display split" style="margin-top:24px">{lines("Product design,", "start to <em>shipped.</em>")}</h1>
-    <p class="lede reveal" style="--d:.3s">Overspace is an AI-first product design agency for startups and growing teams. These services work best in combination. Start with the one that sounds like your problem.</p>
+    <p class="lede reveal" style="--d:.3s">Overspace is an AI-first product design agency for startups and growing teams. Start with the one that sounds closest to your problem. Most of them overlap, and we can combine them in one project.</p>
   </div>
 </section>
 <section>
@@ -788,7 +788,7 @@ def build_service(s):
   <div class="frame img-reveal">{live(cover, r, True, f"{cname}, designed by Overspace")}</div>
   <p class="svc-cover-cap muted">{E(cname)}. <a class="link-u" href="{r}work/{s["cover"]}.html">Read the case study</a></p>
   {block("In short", s["ask"], paras(s["what"]))}
-  {block("When to call us", "Sounds familiar?", points(s["when"]))}
+  {block("When to call us", "Signs you need this", points(s["when"]))}
   {block("What you get", "Deliverables", get)}
   {blocks}
   <section class="proof" id="proof">
@@ -816,14 +816,14 @@ def build_approach():
         for i, (p, (text, out)) in enumerate(zip(C.PROCESS, A["steps"])))
     h = A["compare_head"]
     rows = "".join(f'<tr><th scope="row">{E(row[0])}</th>' + "".join(f'<td data-col="{E(h[k+1])}">{E(v)}</td>' for k, v in enumerate(row[1:])) + "</tr>" for row in A["compare"])
-    page = head("How an AI-First Design Agency Works — Overspace", "What AI-first means at Overspace: where AI speeds up the work, where senior designers decide, our five-step process, and how we compare with traditional agencies and dev shops.", r, "approach.html")
+    page = head("How an AI-First Design Agency Works | Overspace", "What AI-first means at Overspace: where AI speeds up the work, where senior designers decide, our five-step process, and how we compare with traditional agencies and dev shops.", r, "approach.html")
     page += "<body>\n" + nav(r, "")
     page += f"""<main id="main">
 <section class="page-head">
   <div class="wrap">
     <p class="label reveal">Our approach</p>
-    <h1 class="display split" style="margin-top:24px">{lines("AI-first.", "<em>Human</em> judgment.")}</h1>
-    <p class="lede reveal" style="--d:.3s">AI made design production fast. It didn&rsquo;t make deciding any easier. So we let the tools do the making, and spend our time on what&rsquo;s worth making.</p>
+    <h1 class="display split" style="margin-top:24px">{lines("How we work", "with <em>AI.</em>")}</h1>
+    <p class="lede reveal" style="--d:.3s">We use AI to build prototypes, images and components faster. Our designers put the time that saves into your users and the harder decisions.</p>
   </div>
 </section>
 <div class="wrap">
@@ -831,14 +831,14 @@ def build_approach():
 </div>
 <section class="section--tight">
   <div class="wrap">
-    <div class="section-head"><p class="label reveal">Process</p><h2 class="h2 split">{lines("Five steps,", "<em>one</em> team.")}</h2></div>
+    <div class="section-head"><p class="label reveal">Process</p><h2 class="h2 split">{lines("How a project", "<em>runs.</em>")}</h2></div>
     <ol class="phases">{steps}</ol>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
     <div class="section-head"><p class="label reveal">Is it a fit?</p><h2 class="h2 split">{lines("Us, or someone", "<em>else?</em>")}</h2>
-    <p class="lede reveal">There are good reasons to hire a different kind of company. This is how we&rsquo;d explain it to a friend.</p></div>
+    <p class="lede reveal">There are good reasons to hire a different kind of company.</p></div>
     <table class="compare reveal"><thead><tr>{"".join(f'<th scope="col">{E(x)}</th>' if x else "<td></td>" for x in h)}</tr></thead><tbody>{rows}</tbody></table>
     {block("Questions", "Before you write to us", faq(A["faq"]))}
   </div>
@@ -861,7 +861,7 @@ def write(rel, s):
 def build_404():
     """GitHub Pages shows this for any missing address, at any depth, so links start at the root."""
     r = "/"
-    page = head("Page not found — Overspace", "This page doesn't exist.", r, "404.html")
+    page = head("Page not found | Overspace", "This page doesn't exist.", r, "404.html")
     page = page.replace(f'<link rel="canonical" href="{C.SITE["url"]}/404.html">', '<meta name="robots" content="noindex">')
     page += "<body>\n" + nav(r, "")
     page += f"""<main id="main">
