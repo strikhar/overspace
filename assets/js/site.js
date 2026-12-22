@@ -1,14 +1,14 @@
 /* ==========================================================================
    Overspace — site.js
    No dependencies. Everything degrades: no JS → readable page,
-   prefers-reduced-motion → no warp, no starfield motion, no transitions.
+   prefers-reduced-motion → no autoplay, no starfield motion, no transitions.
    ========================================================================== */
 
 /* ---- Studio capacity: edit these three lines each month ---- */
 window.OVERSPACE = {
   perMonth: 4,               // projects we take on per month
   booked: 4,                 // how many of those are taken right now
-  nextOpening: "February 2027", // shown when booked >= perMonth
+  nextOpening: "mid-January", // shown when booked >= perMonth
   email: "hi@overspace.co",
 };
 
@@ -119,7 +119,7 @@ window.OVERSPACE = {
   })();
 
   /* ------------------------------------------------------------------
-     Starfield — one class, two moods: "drift" (hero, capacity) and "warp"
+     Starfield — a slow drift behind the hero and page heads
      ------------------------------------------------------------------ */
   var starRGB = "15,15,13";
   function readStar(el) {
@@ -132,10 +132,8 @@ window.OVERSPACE = {
   function Stars(canvas, opts) {
     this.c = canvas;
     this.ctx = canvas.getContext("2d");
-    this.mode = opts.mode || "drift";
     this.density = opts.density || 0.00018;
     this.colorFrom = opts.colorFrom || null; // element whose --star to use
-    this.speed = 0; // warp speed, set externally
     this.mx = 0; this.my = 0; this.tmx = 0; this.tmy = 0;
     this.visible = true;
     this.pts = [];
@@ -157,14 +155,11 @@ window.OVERSPACE = {
     this.c.width = Math.round(this.w * dpr); this.c.height = Math.round(this.h * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var n = Math.round(this.w * this.h * this.density);
-    n = clamp(n, 60, this.mode === "warp" ? 700 : 420);
+    n = clamp(n, 60, 420);
     this.pts = [];
-    for (var i = 0; i < n; i++) this.pts.push(this.spawn(true));
+    for (var i = 0; i < n; i++) this.pts.push(this.spawn());
   };
-  Stars.prototype.spawn = function (anyZ) {
-    if (this.mode === "warp") {
-      return { x: (Math.random() - 0.5) * 2, y: (Math.random() - 0.5) * 2, z: anyZ ? Math.random() : 1, pz: null };
-    }
+  Stars.prototype.spawn = function () {
     return { x: Math.random() * this.w, y: Math.random() * this.h, d: Math.random(), tw: Math.random() * Math.PI * 2 };
   };
   Stars.prototype.frame = function (t) {
@@ -174,47 +169,23 @@ window.OVERSPACE = {
     ctx.clearRect(0, 0, w, h);
     this.mx = lerp(this.mx, this.tmx, 0.05); this.my = lerp(this.my, this.tmy, 0.05);
     var i, p;
-    if (this.mode === "warp") {
-      var cx = w / 2 + this.mx * 40, cy = h / 2 + this.my * 40, f = Math.max(w, h) * 0.6;
-      var v = 0.0012 + this.speed;
-      for (i = 0; i < this.pts.length; i++) {
-        p = this.pts[i];
-        var oz = p.z;
-        p.z -= v;
-        if (p.z <= 0.02) { this.pts[i] = this.spawn(false); continue; }
-        var sx = cx + (p.x / p.z) * f, sy = cy + (p.y / p.z) * f;
-        if (sx < -50 || sx > w + 50 || sy < -50 || sy > h + 50) { this.pts[i] = this.spawn(false); continue; }
-        var px = cx + (p.x / oz) * f, py = cy + (p.y / oz) * f;
-        var a = clamp((1 - p.z) * 1.2, 0, 0.9);
-        var size = clamp((1 - p.z) * 2.2, 0.4, 2.4);
-        ctx.strokeStyle = "rgba(" + rgb + "," + a + ")";
-        ctx.lineWidth = size;
-        ctx.beginPath();
-        ctx.moveTo(px, py);
-        // streak length grows with speed
-        var k = 1 + this.speed * 900;
-        ctx.lineTo(px + (sx - px) * k, py + (sy - py) * k);
-        ctx.stroke();
-      }
-    } else {
-      for (i = 0; i < this.pts.length; i++) {
-        p = this.pts[i];
-        var par = 0.3 + p.d * 1.4;
-        p.y -= 0.04 * par;
-        if (p.y < -4) { p.y = h + 4; p.x = Math.random() * w; }
-        var x = p.x - this.mx * 30 * par, y = p.y - this.my * 30 * par;
-        var al = (0.12 + p.d * 0.55) * (0.65 + 0.35 * Math.sin(t * 0.0012 + p.tw));
-        ctx.fillStyle = "rgba(" + rgb + "," + al + ")";
-        var s = 0.5 + p.d * 1.3;
-        ctx.fillRect(x, y, s, s);
-      }
+    for (i = 0; i < this.pts.length; i++) {
+      p = this.pts[i];
+      var par = 0.3 + p.d * 1.4;
+      p.y -= 0.04 * par;
+      if (p.y < -4) { p.y = h + 4; p.x = Math.random() * w; }
+      var x = p.x - this.mx * 30 * par, y = p.y - this.my * 30 * par;
+      var al = (0.12 + p.d * 0.55) * (0.65 + 0.35 * Math.sin(t * 0.0012 + p.tw));
+      ctx.fillStyle = "rgba(" + rgb + "," + al + ")";
+      var s = 0.5 + p.d * 1.3;
+      ctx.fillRect(x, y, s, s);
     }
   };
 
   var fields = [];
   $$("canvas.stars").forEach(function (c) {
     var host = c.closest(".capacity");
-    fields.push(new Stars(c, { mode: c.getAttribute("data-mode") || "drift", density: parseFloat(c.getAttribute("data-density")) || undefined, colorFrom: host }));
+    fields.push(new Stars(c, { density: parseFloat(c.getAttribute("data-density")) || undefined, colorFrom: host }));
   });
   if (fields.length) {
     if (reduce) fields.forEach(function (f) { f.frame(0); });
@@ -223,192 +194,187 @@ window.OVERSPACE = {
 
 
   /* ------------------------------------------------------------------
-     Living thumbnails — frames crossfade with a slow drift.
-     data-live="view"   plays while in the middle of the viewport
-     data-live="manual" played by someone else (the warp)
-     data-live="reel"   always plays while on screen; updates a caption
-     Hover (desktop) scrubs through frames with the pointer.
+     Living thumbnails — whole screenshots crossfade while the thumbnail
+     is near the middle of the screen. The mouse doesn't change them.
      ------------------------------------------------------------------ */
-  var lives = [];
-  (function living() {
-    var drifts = [[-1.2, 1], [1.2, -0.8], [0.8, 1.2], [-0.8, -1]];
-    $$(".live").forEach(function (root, n) {
-      var frames = $$(".live__frame", root);
-      var bars = $$(".live__bars i", root);
-      var mode = root.getAttribute("data-live") || "view";
-      var interval = mode === "reel" ? 3600 : 2600;
-      root.style.setProperty("--interval", interval + "ms");
-      root.style.setProperty("--drift", (interval * 2.4) + "ms");
-      var i = 0, timer = null, playing = false, inView = false, hovering = false;
-      var reelLink = mode === "reel" ? root : null;
-      var title = $(".reel__title", root), sub = $(".reel__sub", root);
+  $$(".live").forEach(function (root) {
+    var frames = $$(".live__frame", root), bars = $$(".live__bars i", root);
+    var i = 0, timer = 0, inView = false, interval = 3200;
+    if (reduce || frames.length < 2 || !("IntersectionObserver" in window)) return;
+    root.style.setProperty("--interval", interval + "ms");
+    function setBars() {
+      bars.forEach(function (b, k) { b.classList.remove("is-on"); b.classList.toggle("is-done", k < i); });
+      void bars[i].offsetWidth; bars[i].classList.add("is-on");
+    }
+    function next() {
+      var was = frames[i]; i = (i + 1) % frames.length;
+      was.classList.remove("is-active"); if (was.pause) was.pause();
+      frames[i].classList.add("is-active"); if (frames[i].play) frames[i].play().catch(function () {});
+      setBars();
+    }
+    function sync() {
+      var on = inView;
+      if (on === !!timer) return;
+      clearInterval(timer); timer = on ? setInterval(next, interval) : 0;
+      root.classList.toggle("is-playing", on);
+      if (on) setBars();
+    }
+    new IntersectionObserver(function (en) { inView = en[en.length - 1].isIntersecting; sync(); }, { rootMargin: "-28% 0px -28% 0px" }).observe(root);
+  });
 
-      function setBars() {
-        bars.forEach(function (b, k) {
-          b.classList.toggle("is-on", false);
-          b.classList.toggle("is-done", k < i);
-        });
-        if (bars[i]) { void bars[i].offsetWidth; bars[i].classList.add("is-on"); }
-      }
-      function show(k) {
-        var prev = frames[i];
-        i = (k + frames.length) % frames.length;
-        var f = frames[i];
-        var d = drifts[(i + n) % drifts.length];
-        f.style.setProperty("--dx", d[0] + "%"); f.style.setProperty("--dy", d[1] + "%");
-        if (prev && prev !== f) { prev.classList.toggle("is-active", false); if (prev.tagName === "VIDEO") prev.pause(); }
-        f.classList.toggle("is-active", false); void f.offsetWidth; f.classList.add("is-active");
-        if (f.tagName === "VIDEO") { try { f.currentTime = 0; f.play(); } catch (e) {} }
-        setBars();
-        if (reelLink) {
-          reelLink.classList.add("is-swapping");
-          setTimeout(function () {
-            if (title) title.textContent = f.getAttribute("data-caption") || "";
-            if (sub) sub.textContent = f.getAttribute("data-sub") || "";
-            if (f.getAttribute("data-href")) reelLink.setAttribute("href", f.getAttribute("data-href"));
-            reelLink.classList.toggle("is-swapping", false);
-          }, 300);
-        }
-      }
-      function tick() { show(i + 1); }
-      function play() {
-        if (playing || reduce || frames.length < 2) return;
-        playing = true; root.classList.add("is-playing");
-        setBars();
-        timer = setInterval(tick, interval);
-      }
-      function stop() {
-        playing = false; clearInterval(timer); root.classList.toggle("is-playing", false);
-      }
-      function sync() { if ((inView || mode === "manual-on") && !hovering) play(); else stop(); }
-
-      if ((mode === "view" || mode === "reel") && "IntersectionObserver" in window) {
-        new IntersectionObserver(function (en) { inView = en[0].isIntersecting; sync(); },
-          mode === "reel" ? { threshold: 0.25 } : { rootMargin: "-28% 0px -28% 0px", threshold: 0 }).observe(root);
-      }
-
-      if (finePointer && frames.length > 1) {
-        root.addEventListener("mouseenter", function () { hovering = true; stop(); root.classList.add("is-scrubbing"); });
-        root.addEventListener("mousemove", function (e) {
-          var r = root.getBoundingClientRect();
-          var k = clamp(Math.floor(((e.clientX - r.left) / r.width) * frames.length), 0, frames.length - 1);
-          if (k !== i) show(k);
-        });
-        root.addEventListener("mouseleave", function () { hovering = false; root.classList.toggle("is-scrubbing", false); sync(); });
-      }
-
-      var api = { el: root, setActive: function (on) { mode = on ? "manual-on" : "manual"; sync(); } };
-      root._live = api;
-      lives.push(api);
-      if (frames[0]) { frames[0].style.setProperty("--dx", "-1%"); }
+  function swipe(el, go) {
+    var x = null, y = 0;
+    el.addEventListener("touchstart", function (e) { x = e.touches.length === 1 ? e.touches[0].clientX : null; y = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener("touchend", function (e) {
+      if (x === null) return;
+      var dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
     });
+  }
+
+  /* ------------------------------------------------------------------
+     Selected work — pick a pile and its three screenshots travel to the
+     table; the set that was there goes back to its own pile.
+     ------------------------------------------------------------------ */
+  (function prints() {
+    var root = $(".prints");
+    if (!root) return;
+    var items = $$(".prints__item", root), piles = $$(".pile", root), at = 0, anims = [], timer = 0;
+    var move = !reduce && !!Element.prototype.animate;
+    function stop() {
+      clearTimeout(timer);
+      anims.forEach(function (a) { a.cancel(); }); anims = [];
+      items.forEach(function (it) { it.classList.remove("is-out"); });
+    }
+    // dir 1: pile to table. dir -1: back to the pile.
+    function travel(k, dir) {
+      var p = $(".pile__set", piles[k]).getBoundingClientRect();
+      $$(".print", items[k]).forEach(function (el, n) {
+        var b = el.getBoundingClientRect(), s = 96 / b.width;
+        var there = "translate(" + (p.left + p.width / 2 - b.left - b.width / 2) + "px," + (p.top + p.height / 2 - b.top - b.height / 2) + "px) scale(" + s + ") rotate(" + [-5, 4, -1][n] + "deg)";
+        var a = [{ transform: there, opacity: dir > 0 ? 1 : 0 }, { transform: "none", opacity: 1 }];
+        anims.push(el.animate(dir > 0 ? a : a.reverse(), {
+          duration: dir > 0 ? 760 : 420, delay: dir > 0 ? 80 + n * 70 : 0, fill: "both",
+          easing: dir > 0 ? "cubic-bezier(.22,1,.36,1)" : "cubic-bezier(.5,0,.75,.4)"
+        }));
+      });
+    }
+    function pick(k) {
+      k = (k + items.length) % items.length;
+      if (k === at) return;
+      stop();
+      var old = at; at = k;
+      items.forEach(function (it, j) { it.classList.toggle("is-on", j === k); });
+      $$("[data-pick]", root).forEach(function (b) {
+        var on = Number(b.getAttribute("data-pick")) === k;
+        b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on));
+      });
+      if (move) {
+        items[old].classList.add("is-out");
+        travel(old, -1); travel(k, 1);
+        timer = setTimeout(stop, 1100);
+      }
+    }
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-pick]");
+      if (!b) return;
+      pick(Number(b.getAttribute("data-pick")));
+      // On a phone the table can be above the screen: bring it back into view.
+      var top = $(".prints__items", root).getBoundingClientRect().top;
+      if (top < 0) window.scrollBy({ top: top - 84, behavior: reduce ? "instant" : "smooth" });
+    });
+    swipe($(".prints__items", root), function (d) { pick(at + d); });
+    // The first set deals itself out when the section arrives.
+    if (move && "IntersectionObserver" in window) {
+      root.classList.add("is-waiting");
+      var io = new IntersectionObserver(function (en) {
+        if (!en[en.length - 1].isIntersecting) return;
+        io.disconnect(); root.classList.remove("is-waiting");
+        if (!anims.length) { travel(at, 1); timer = setTimeout(stop, 1100); }
+      }, { threshold: 0.35 });
+      io.observe($(".prints__items", root));
+    }
   })();
 
   /* ------------------------------------------------------------------
-     The Warp — scroll drives a camera through a field of case cards
+     Zoom — any screenshot on a case page opens full screen. Click again
+     (or +) for full size, drag to move around, arrows or swipe for the next.
      ------------------------------------------------------------------ */
-  (function warp() {
-    var root = $(".warp");
-    if (!root) return;
-    var cards = $$(".warp__card", root);
-    var n = cards.length;
-    root.style.setProperty("--count", n);
-    var supports3D = window.CSS && CSS.supports && CSS.supports("transform-style", "preserve-3d");
-    if (reduce || !supports3D) { root.classList.add("warp--flat"); return; }
-
-    var field = null;
-    fields.forEach(function (f) { if (f.mode === "warp" && root.contains(f.c)) field = f; });
-    var counter = $(".warp__counter b", root);
-    var industry = $(".warp__industry span", root);
-    var bar = $(".warp__progress", root);
-    var title = $(".warp__title", root);
-    var GAP = 1300;
-    var cam = -GAP, target = -GAP, lastCam = cam, active = -1;
-    var layout = [];
-
-    function computeLayout() {
-      var mobile = window.innerWidth < 760;
-      var spread = mobile ? 0.03 : 0.11;
-      layout = cards.map(function (c, i) {
-        var side = i % 2 === 0 ? -1 : 1;
-        var jitter = ((i * 37) % 10) / 10 - 0.5; // deterministic variety
-        return {
-          side: side,
-          x: side * window.innerWidth * (spread + jitter * 0.03),
-          y: mobile ? -window.innerHeight * 0.02 : jitter * window.innerHeight * 0.06,
-          ry: side * 8,
-          rz: jitter * 3,
-        };
+  (function zoom() {
+    var btns = $$(".zoom");
+    if (!btns.length) return;
+    if (!window.HTMLDialogElement) { btns.forEach(function (b) { b.hidden = true; }); return; }
+    var caps = {}, list = [];
+    $$(".case-fig img").forEach(function (m) { caps[m.src] = m.alt; });
+    btns.forEach(function (b) {
+      $$("img", b.parentNode).forEach(function (m) {
+        if (list.some(function (o) { return o.src === m.src; })) return;
+        list.push({ src: m.src, cap: caps[m.src] || b.getAttribute("data-cap") || "", w: m.getAttribute("width"), h: m.getAttribute("height") });
       });
-    }
-    computeLayout();
-    window.addEventListener("resize", computeLayout);
+    });
+    var svg = function (d) { return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+    var d = document.createElement("dialog");
+    d.className = "lightbox"; d.setAttribute("aria-label", "Screenshot");
+    d.innerHTML = '<div class="lightbox__view"><img alt=""></div><div class="lightbox__foot"><p aria-live="polite"><span></span> <span class="lightbox__n"></span></p><div class="lightbox__bar">' +
+      '<button type="button" data-step="-1" aria-label="Previous screenshot">' + svg("M15 8H2M7 3L2 8l5 5") + '</button>' +
+      '<button type="button" data-step="1" aria-label="Next screenshot">' + svg("M1 8h13M9 3l5 5-5 5") + '</button>' +
+      '<button type="button" data-size aria-pressed="false" aria-label="Full size">' + svg("M8 2v12M2 8h12") + '</button>' +
+      '<button type="button" data-close aria-label="Close">' + svg("M3 3l10 10M13 3L3 13") + '</button></div></div>';
+    document.body.appendChild(d);
+    var view = $(".lightbox__view", d), img = $("img", view), text = $$("p span", d), sizeBtn = $("[data-size]", d);
+    var at = 0, big = false, drag = null, moved = false;
 
-    // Dwell: the camera rests on each card, then sweeps to the next one.
-    function dwell(t) {
-      var f = Math.floor(t), x = t - f;
-      var a = 0.45, b = 0.95; // rest for the first 45% of each step
-      var y = x < a ? 0 : x > b ? 1 : (x - a) / (b - a);
-      y = y * y * (3 - 2 * y); // smoothstep
-      return f + y;
+    function size(on, fx, fy) {
+      var fit = img.clientWidth; // measured before the size limits come off
+      big = on;
+      d.classList.toggle("is-big", on); sizeBtn.setAttribute("aria-pressed", String(on));
+      if (!on) { img.style.width = ""; return; }
+      img.style.width = Math.round(Math.min(Math.max(img.naturalWidth, fit * 1.8), fit * 4)) + "px";
+      view.scrollLeft = img.offsetLeft + img.offsetWidth * fx - view.clientWidth / 2;
+      view.scrollTop = img.offsetTop + img.offsetHeight * fy - view.clientHeight / 2;
     }
-
-    function measure() {
-      var r = root.getBoundingClientRect();
-      var span = root.offsetHeight - window.innerHeight;
-      var p = clamp(-r.top / Math.max(1, span), 0, 1);
-      var t = -0.55 + p * (n - 1 + 1.0);
-      target = dwell(t) * GAP;
-      if (bar) bar.style.setProperty("--p", p.toFixed(4));
-      return p;
+    function show(k) {
+      at = (k + list.length) % list.length;
+      if (big) size(false);
+      var o = list[at];
+      img.width = o.w; img.height = o.h; img.src = o.src; img.alt = o.cap;
+      text[0].textContent = o.cap; text[1].textContent = (at + 1) + " / " + list.length;
     }
-    window.addEventListener("scroll", measure, { passive: true });
-    measure();
-    cam = target;
-
-    function render() {
-      cam = lerp(cam, target, 0.09);
-      var vel = cam - lastCam; lastCam = cam;
-      if (field) field.speed = clamp(Math.abs(vel) * 0.000014, 0, 0.022);
-      for (var i = 0; i < n; i++) {
-        var z = -i * GAP + cam;
-        var L = layout[i];
-        var o;
-        if (z < -4600) o = 0;
-        else if (z < -2600) o = (z + 4600) / 2000;
-        else if (z < 200) o = 1;
-        else if (z < 650) o = 1 - (z - 200) / 450;
-        else o = 0;
-        var el = cards[i];
-        if (o <= 0) {
-          if (el.style.visibility !== "hidden") el.style.visibility = "hidden";
-        } else {
-          el.style.visibility = "visible";
-          var near = clamp(z / 650, 0, 1);       // 0 at focus → 1 when flying past
-          var far = clamp(-z / GAP, 0, 3);       // how many steps away
-          var x = L.x * (1 + far * 0.6) + L.side * near * near * window.innerWidth * 0.55;
-          el.style.transform =
-            "translate3d(" + x.toFixed(1) + "px," + L.y.toFixed(1) + "px," + z.toFixed(1) + "px)" +
-            " rotateY(" + (L.ry * Math.min(far, 1) + L.side * near * 18).toFixed(2) + "deg) rotateZ(" + (L.rz * (1 - near)).toFixed(2) + "deg)";
-          el.style.opacity = o.toFixed(3);
-        }
-        el.style.pointerEvents = z > -500 && z < 200 ? "auto" : "none";
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var m = $(".live__frame.is-active", b.parentNode) || $("img", b.parentNode);
+        list.forEach(function (o, k) { if (o.src === m.src) at = k; });
+        show(at); d.showModal();
+      });
+    });
+    d.addEventListener("click", function (e) {
+      var s = e.target.closest("[data-step]");
+      if (s) return show(at + Number(s.getAttribute("data-step")));
+      if (e.target.closest("[data-close]")) return d.close();
+      if (e.target.closest("[data-size]")) return size(!big, 0.5, 0.5);
+      if (moved) { moved = false; return; }
+      if (e.target === img) return size(!big, e.offsetX / img.clientWidth, e.offsetY / img.clientHeight);
+      if (e.target === view) d.close();
+    });
+    d.addEventListener("keydown", function (e) {
+      if (big) {
+        var by = { ArrowRight: [120, 0], ArrowLeft: [-120, 0], ArrowDown: [0, 120], ArrowUp: [0, -120] }[e.key];
+        if (by) { e.preventDefault(); view.scrollBy(by[0], by[1]); }
+        return;
       }
-      var a = clamp(Math.round(cam / GAP), 0, n - 1);
-      if (a !== active) {
-        if (active >= 0) { var pl = $(".live", cards[active]); if (pl && pl._live) pl._live.setActive(false); }
-        active = a;
-        var nl = $(".live", cards[active]); if (nl && nl._live) nl._live.setActive(true);
-        if (counter) counter.textContent = String(active + 1).padStart(2, "0");
-        if (industry) {
-          industry.style.opacity = 0; industry.style.transform = "translateY(8px)";
-          var label = cards[active].getAttribute("data-industry") || "";
-          setTimeout(function () { industry.textContent = label; industry.style.opacity = 1; industry.style.transform = "none"; }, 180);
-        }
-      }
-      requestAnimationFrame(render);
-    }
-    requestAnimationFrame(render);
+      if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1); }
+    });
+    img.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    view.addEventListener("mousedown", function (e) { moved = false; if (big && e.button === 0) drag = { x: e.clientX, y: e.clientY, l: view.scrollLeft, t: view.scrollTop }; });
+    window.addEventListener("mousemove", function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+      view.scrollLeft = drag.l - dx; view.scrollTop = drag.t - dy;
+    });
+    window.addEventListener("mouseup", function () { drag = null; });
+    swipe(view, function (n) { if (!big) show(at + n); });
   })();
 
   /* ------------------------------------------------------------------

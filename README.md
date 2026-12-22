@@ -21,7 +21,7 @@ Edit the three lines at the top of `assets/js/site.js`:
 ```js
 perMonth: 4,
 booked: 4,
-nextOpening: "February 2027",
+nextOpening: "mid-January",
 ```
 
 The nav pill, the availability board and the contact section all update from these lines.
@@ -30,14 +30,14 @@ If `booked` drops below `perMonth`, the site switches to "N slots open" automati
 ## Structure
 
 - `assets/css/site.css`: design tokens and all styles. Light and dark follow the device setting.
-- `assets/js/site.js`: starfield, scroll warp, reveals, clocks, filters, page transitions. No dependencies.
+- `assets/js/site.js`: Selected work prints, screenshot zoom, reveals, clocks, filters, page transitions. No dependencies.
 - `assets/work/<slug>/`: case-study images (WebP).
 - `assets/team/`: team photos. Add a path to `photo` in `TEAM` in `content.py`.
 
 ## Preview locally
 
 ```sh
-python3 -m http.server 8000   # then open http://localhost:8000
+python3 scripts/serve.py   # then open http://localhost:4190
 ```
 
 ## Comparing design versions (tweaks panel)
@@ -45,6 +45,8 @@ python3 -m http.server 8000   # then open http://localhost:8000
 `assets/css/versions.css` holds the design versions. **Bold** (after Büro) is the default, set by `data-v="bold"` in `head()` in `scripts/build.py`. The others are **Calm** (after COLLINS), **Warm** (after OFF+BRAND), **Orbit**, and `base`, the original.
 
 A panel in the bottom-right corner switches version, page edges, motion, hero alignment, starfield and light/dark. It shows on localhost, or on any host with `?tweaks` (remembered until you press "Hide panel"). Visitors without the flag see Bold.
+
+Selected work on the home page shows every project in `CASES`, using the first three `frames` of each.
 
 Links can set a version directly: `?v=calm`, `?v=bold&edge=wide`, `?v=warm&theme=dark`.
 
@@ -55,7 +57,7 @@ anything with `data-cursor="…"`. It is off for touch and reduced motion (`curs
 
 ### Black edge and background
 `assets/css/edge.css` sets the size (`--edge`) and corners (`--edge-r`); `assets/js/edge.js` draws the moving light.
-The same picture shows in the edge and behind the footer. Reduced motion gets a still frame. `?frame=off` hides it.
+The same picture shows in the edge and behind the footer, and nowhere else. Reduced motion gets a still frame. `?frame=off` hides it.
 
 ### Team cards
 Each person in `TEAM` (`scripts/content.py`) gets a card and a dialog on `studio.html`. Photos go in `assets/team/`.

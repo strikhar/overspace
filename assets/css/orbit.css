@@ -41,7 +41,7 @@ html[data-world="neptune"]:not([data-motion]) { --m: .75;  --rise: 24px; }
 html[data-world="jupiter"]:not([data-motion]) { --m: .5;   --rise: 12px; }
 
 /* ---------- Type ---------- */
-html[data-v="orbit"] :is(.display, .h1, .h2, .h3, .stat__num, .warp__title, .warp__counter, .quote blockquote, .cta__big, .next-case__title, .member h3, .industry__name, .capacity__next, .slot__num, .city__time, .marquee__track span) { font-weight: 400; }
+html[data-v="orbit"] :is(.display, .h1, .h2, .h3, .stat__num, .quote blockquote, .cta__big, .next-case__title, .member h3, .industry__name, .capacity__next, .slot__num, .city__time, .marquee__track span) { font-weight: 400; }
 html[data-v="orbit"] em { font-style: normal; }
 html[data-v="orbit"] :is(.display, .h1) { font-size: clamp(36px, 4.3vw, 72px); line-height: 1.03; letter-spacing: -0.045em; }
 html[data-v="orbit"] .h2 { font-size: clamp(32px, 4vw, 64px); line-height: 1.04; letter-spacing: -0.045em; }
@@ -52,7 +52,7 @@ html[data-v="orbit"] :is(.label, .mono, .step__n) { font-family: var(--sans); fo
 html[data-v="orbit"] .stat__num { letter-spacing: -0.055em; }
 
 /* ---------- Square corners, hairlines between sections ---------- */
-html[data-v="orbit"] :is(.btn, .chip, .filters button, .slot, .member__city, .capacity, .warp__media, .work-item__media, .frame, .industry__peek) { border-radius: 0; }
+html[data-v="orbit"] :is(.btn, .chip, .filters button, .slot, .member__city, .capacity, .work-item__media, .frame, .print img, .industry__peek) { border-radius: 0; }
 html[data-v="orbit"] .stars { display: none; }
 html[data-v="orbit"] :is(.section, .section--tight) { padding: 24px 0 clamp(88px, 10vw, 160px) !important; border-top: 1px solid var(--line); }
 html[data-v="orbit"] .section-head .label { padding-top: .35em; }
@@ -69,7 +69,7 @@ html[data-v="orbit"].js .img-reveal.is-in { clip-path: inset(0 0 0 0); }
 
 /* ---------- Hero: the orbit first, then one plain statement ---------- */
 html[data-v="orbit"] .hero { display: block; padding: 0; text-align: left; }
-html[data-v="orbit"] :is(.hero__eyebrow, .hero__reel) { display: none; }
+html[data-v="orbit"] .hero__eyebrow { display: none; }
 html[data-v="orbit"] .hero__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 20px; padding-top: 24px; padding-bottom: 40px; border-top: 1px solid var(--line); }
 html[data-v="orbit"] .hero h1 { grid-column: 1 / span 8; grid-row: 1 / span 2; max-width: none; }
 html[data-v="orbit"] .hero__lede { grid-column: 9 / span 4; margin: 6px 0 0; max-width: none; }
@@ -88,32 +88,22 @@ html[data-v="orbit"] .orbit { display: block; position: relative; height: calc(1
 .orbit__caption b, .orbit__world b { font-weight: 500; }
 .orbit__caption span, .orbit__world span { color: var(--muted); font-variant-numeric: tabular-nums; }
 
-/* ---------- Work: a plain 12-column grid instead of the fly-through ---------- */
-html[data-v="orbit"] .warp { height: auto; border-top: 1px solid var(--line); }
-html[data-v="orbit"] .warp__stage { position: relative; height: auto; perspective: none; overflow: visible; background: none; padding: 24px var(--pad) clamp(64px, 7vw, 110px); }
-html[data-v="orbit"] .warp__hud { position: relative; inset: auto; padding: 0 0 clamp(32px, 4vw, 64px); display: block; }
-html[data-v="orbit"] :is(.warp__hud-bot, .warp__counter) { display: none; }
-html[data-v="orbit"] .warp__title { font-size: clamp(32px, 4vw, 64px); letter-spacing: -0.045em; line-height: 1.04; }
-html[data-v="orbit"] .warp__world { position: relative; inset: auto; transform-style: flat; }
-html[data-v="orbit"] :is(.warp__world, .work-grid) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px 20px; align-items: start; }
-html[data-v="orbit"] .warp__card { position: relative; left: auto; top: auto; margin: 0; width: auto; opacity: 1 !important; visibility: visible !important; transform: none !important; pointer-events: auto !important; }
-html[data-v="orbit"] :is(.warp__card, .work-item):nth-child(n) { grid-column: span 3; margin-top: 0; }
-html[data-v="orbit"] :is(.warp__card, .work-item):is(:nth-child(8n+3), :nth-child(8n+4), :nth-child(8n+7), :nth-child(8n+8)) { grid-column: span 6; }
-html[data-v="orbit"] .warp__media { box-shadow: none; aspect-ratio: 4 / 3; height: auto; width: 100%; }
-html[data-v="orbit"] .warp__media::after { display: none; }
-html[data-v="orbit"] :is(.warp__meta, .work-item__meta) { display: grid; gap: 2px; margin-top: 10px; }
-html[data-v="orbit"] :is(.warp__meta h3, .work-item__meta h3) { font-size: 16px; line-height: 1.25; letter-spacing: -0.01em; font-weight: 500; }
-html[data-v="orbit"] .warp__meta h3 .muted { font-weight: 400; }
+/* ---------- Work page: a plain 12-column grid ---------- */
+html[data-v="orbit"] .work-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px 20px; align-items: start; }
+html[data-v="orbit"] .work-item:nth-child(n) { grid-column: span 3; margin-top: 0; }
+html[data-v="orbit"] .work-item:is(:nth-child(8n+3), :nth-child(8n+4), :nth-child(8n+7), :nth-child(8n+8)) { grid-column: span 6; }
+html[data-v="orbit"] .work-item__meta { display: grid; gap: 2px; margin-top: 10px; }
+html[data-v="orbit"] .work-item__meta h3 { font-size: 16px; line-height: 1.25; letter-spacing: -0.01em; font-weight: 500; }
 html[data-v="orbit"] .work-item__meta p { margin: 0; font-size: 16px; line-height: 1.25; }
-html[data-v="orbit"] :is(.warp__meta, .work-item__meta) .label { font-weight: 400; color: var(--muted); }
+html[data-v="orbit"] .work-item__meta .label { font-weight: 400; color: var(--muted); }
 
 @media (max-width: 860px) {
   html[data-v="orbit"] .hero__inner > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
   html[data-v="orbit"] .orbit { height: min(64svh, 560px); min-height: 400px; }
   html[data-v="orbit"] .orbit__card { width: clamp(150px, 40vw, 240px); }
-  html[data-v="orbit"] :is(.warp__card, .work-item):nth-child(n) { grid-column: span 6; }
-  html[data-v="orbit"] :is(.warp__card, .work-item):is(:nth-child(8n+3), :nth-child(8n+4), :nth-child(8n+7), :nth-child(8n+8)) { grid-column: 1 / -1; }
-  html[data-v="orbit"] :is(.warp__world, .work-grid) { gap: 32px 12px; }
+  html[data-v="orbit"] .work-item:nth-child(n) { grid-column: span 6; }
+  html[data-v="orbit"] .work-item:is(:nth-child(8n+3), :nth-child(8n+4), :nth-child(8n+7), :nth-child(8n+8)) { grid-column: 1 / -1; }
+  html[data-v="orbit"] .work-grid { gap: 32px 12px; }
 }
 
 /* ==========================================================================
