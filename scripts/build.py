@@ -404,17 +404,6 @@ def build_home():
   </div>
 </section>
 
-<section class="section" id="ai-first">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="label reveal">AI-first agency</p>
-      <h2 class="h2 split">{lines("AI does the making.", "<em>People</em> do the deciding.")}</h2>
-    </div>
-    <div class="split-cols">{ai_split()}</div>
-    <p class="reveal" style="margin-top:56px"><a class="btn btn--ghost" href="approach.html">Our approach {ARROW}</a></p>
-  </div>
-</section>
-
 <div class="marquee" aria-label="Clients"><div class="marquee__track">{marquee}{marquee}</div></div>
 
 <section class="section" id="services">
@@ -472,8 +461,8 @@ def build_home():
   <div class="wrap">
     <div class="section-head">
       <p class="label reveal">How we work</p>
-      <h2 class="h2 split">{lines("Research first.", "<em>Always.</em>")}</h2>
-      <p class="lede reveal">Five steps, one senior team. AI shortens the making in each of them, so more of the time goes to your users and the hard decisions. <a class="link-u" href="approach.html">See how we work</a></p>
+      <h2 class="h2 split">{lines("Fast tools.", "<em>Human</em> judgment.")}</h2>
+      <p class="lede reveal">Research first, always. AI does the heavy lifting in production &mdash; imagery in Recraft, prototypes in Claude Code, systems scaffolded in Storybook. What it doesn&rsquo;t do is decide what&rsquo;s right. <a class="link-u" href="approach.html">See how we work</a></p>
     </div>
     <div class="process" data-inview>{process}</div>
   </div>
@@ -733,11 +722,6 @@ def faq(items):
         for q, a in items) + "</div>"
 
 
-def ai_split():
-    """What AI does and what people decide. On the home and approach pages."""
-    return "".join(f'<div class="principle reveal"><h3 class="h3" style="margin-top:0">{E(t)}</h3><ul class="split-list">{"".join(f"<li>{E(i)}</li>" for i in items)}</ul></div>' for t, items in S.APPROACH["split"])
-
-
 def service_rows(pages, r):
     return '<div class="industries">' + "".join(
         f'''<a class="industry reveal" href="{r}services/{s["slug"]}.html" data-img="{r}{s["img"]}"><span class="label">{k+1:02d}</span><span class="industry__name">{E(s["name"])}</span><span class="industry__clients">{E(s["short"])}</span><span class="industry__arrow">{ARROW_UR}</span></a>'''
@@ -832,7 +816,7 @@ def build_approach():
         for i, (p, (text, out)) in enumerate(zip(C.PROCESS, A["steps"])))
     h = A["compare_head"]
     rows = "".join(f'<tr><th scope="row">{E(row[0])}</th>' + "".join(f'<td data-col="{E(h[k+1])}">{E(v)}</td>' for k, v in enumerate(row[1:])) + "</tr>" for row in A["compare"])
-    page = head("How an AI-First Design Agency Works — Overspace", "What AI-first means at Overspace: what AI does, what people decide, our five-step process, and how we compare with traditional agencies and dev shops.", r, "approach.html")
+    page = head("How an AI-First Design Agency Works — Overspace", "What AI-first means at Overspace: where AI speeds up the work, where senior designers decide, our five-step process, and how we compare with traditional agencies and dev shops.", r, "approach.html")
     page += "<body>\n" + nav(r, "")
     page += f"""<main id="main">
 <section class="page-head">
@@ -845,7 +829,6 @@ def build_approach():
 <div class="wrap">
   {block("In short", "What is an AI-first design agency?", paras(A["definition"]))}
 </div>
-<section class="section--tight"><div class="wrap"><div class="split-cols">{ai_split()}</div></div></section>
 <section class="section--tight">
   <div class="wrap">
     <div class="section-head"><p class="label reveal">Process</p><h2 class="h2 split">{lines("Five steps,", "<em>one</em> team.")}</h2></div>

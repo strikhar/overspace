@@ -832,11 +832,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .svc-related { padding-top: clamp(80px, 10vw, 140px); }
 .svc-related > h2 { margin-bottom: 16px; }
 
-.split-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.split-list { margin-top: 28px; }
-.split-list li { padding: 14px 0; border-top: 1px solid var(--line); color: var(--ink-2); }
-@media (max-width: 700px) { .split-cols { grid-template-columns: 1fr; gap: 56px; } }
-
 .phases { border-top: 1px solid var(--line); }
 .phase { display: grid; grid-template-columns: 70px 1fr 2fr 1.2fr; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .phase p { color: var(--ink-2); max-width: 34em; }

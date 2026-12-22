@@ -384,11 +384,8 @@ PAGES = [
 # --------------------------------------------------------------------------
 APPROACH = {
     "definition": ["An AI-first design agency uses AI throughout its own process, from first prototypes to design system scaffolding, so more of the project goes on decisions and less on production.",
-                   "For us it means two things. We work with AI tools every day, and we design products that have AI inside them. In both cases the judgment is human."],
-    "split": [
-        ("AI does", ["Coded prototypes, in Claude Code", "Imagery, in Recraft", "Design system scaffolding, with Claude and Storybook", "Variants, states and realistic sample data"]),
-        ("People decide", ["Which problem is worth solving", "What to ask users, and what their answers mean", "Which direction is right, and what to cut", "Whether it's good enough to ship"]),
-    ],
+                   "For us it means two things. We work with AI tools every day, and we design products that have AI inside them. In both cases the judgment is human.",
+                   "In practice that's prototypes in Claude Code, imagery in Recraft, and design systems scaffolded with Claude and Storybook. Senior designers choose the problem, the direction, and what's good enough to ship."],
     # Extends PROCESS in content.py: same five steps, same order.
     "steps": [
         ("Interviews, workshops and a look at your analytics. We learn the problem, the people and the numbers before designing anything.", "Findings, priorities and success metrics"),
