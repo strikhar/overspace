@@ -149,9 +149,9 @@ def head(title, desc, r, path, level):
 <meta name="twitter:title" content="{E(title)}">
 <meta name="twitter:description" content="{E(desc)}">
 <meta name="twitter:image" content="{og_img}">
-<link rel="icon" type="image/png" sizes="32x32" href="{r}favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="{r}favicon-16x16.png">
-<link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
+<link rel="icon" sizes="32x32" href="{r}{asset("favicon.ico")}">
+<link rel="icon" type="image/svg+xml" href="{r}{asset("favicon.svg")}">
+<link rel="apple-touch-icon" href="{r}{asset("apple-touch-icon.png")}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -293,7 +293,7 @@ def case_ld(c):
 def build_home():
     org = {
         "@type": "Organization", "@id": ORG_ID, "name": "Overspace",
-        "url": C.SITE["url"] + "/", "logo": C.SITE["url"] + "/og-image-icon.png", "slogan": C.SITE["tagline"], "email": C.SITE["email"], "sameAs": [u for _, u in C.SITE["social"]], "description": C.SITE["description"],
+        "url": C.SITE["url"] + "/", "logo": C.SITE["url"] + "/" + asset("og-image-icon.png"), "slogan": C.SITE["tagline"], "email": C.SITE["email"], "sameAs": [u for _, u in C.SITE["social"]], "description": C.SITE["description"],
         "founder": [{"@type": "Person", "name": t["name"]} for t in C.TEAM],
         "address": [{"@type": "PostalAddress", "addressLocality": c["name"]} for c in C.CITIES],
         "knowsAbout": [s["name"] for s in S.PAGES],
