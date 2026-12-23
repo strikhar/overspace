@@ -148,7 +148,7 @@ dirs.altitude = (() => {
   };
 
   /* ---- A designer's profile: the portrait on the card opens up into a sheet ---- */
-  const profile = t => `<button class="shut" type="button" aria-label="Close">Close</button><div class="pic">${img(t.photo, t.name)}</div><div class="bio"><h2 id="who">${t.name}</h2><p class="dim">${t.role}</p>${where(t)}${t.about.map(p => `<p>${p}</p>`).join('')}<h3>Good at</h3><p>${t.skills.join(', ')}</p><p class="links">${t.links.filter(l => l[0] === 'LinkedIn').map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p><p class="others">${D.team.filter(o => o !== t).map(o => `<a href="#altitude-studio-${o.id}">${img(o.photo, '')}${o.name.split(' ')[0]}</a>`).join('')}</p></div>`;
+  const profile = t => `<button class="shut" type="button" aria-label="Close">Close</button><div class="pic">${img(t.photo, t.name)}</div><div class="bio"><h2 id="who">${t.name}</h2><p class="dim">${t.role}</p>${where(t)}${t.about.map(p => `<p>${p}</p>`).join('')}<p class="links">${t.links.filter(l => l[0] === 'LinkedIn').map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p><p class="others">${D.team.filter(o => o !== t).map(o => `<a href="#altitude-studio-${o.id}">${img(o.photo, '')}${o.name.split(' ')[0]}</a>`).join('')}</p></div>`;
   const cardOf = id => $(`[data-card="${id}"] img`, text);
   // both ends of the opening: the sheet cut down to the card's portrait, and the whole sheet
   function unfold(id) {
