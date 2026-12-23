@@ -38,14 +38,14 @@ client meets on the first call are the ones who do the work.
 ## Selected Clients
 Atrium, Seated, Showcase, Nifty, Flex, Impulse, HousingAnywhere, Method,
 Ring4, SpringML, Corner Table, Dat.ai, Synchro, Giftly, Variant 3D, and
-dozens more. Work has included COVIDWISE, the first state COVID-19 exposure
-notification app in the US, and apps featured as Apple's App of the Day.
+dozens more. Work has included the first official COVID exposure apps
+in the US, for Virginia and North Carolina, and apps featured as Apple's App of the Day.
 
 ## Case Studies
 - Giftly (commerce & gifting): marketplace redesign and design system: https://overspace.co/work/giftly.html
 - Atrium (sales & B2B SaaS, AI): Sales Coach and four more features, website, design system: https://overspace.co/work/atriumhq.html
 - Seated (music & ticketing): concert presales for artists like Harry Styles and Billie Eilish, on a platform that counts more than 30 million fans: https://overspace.co/work/seated.html
-- SlowCOVIDNC & COVIDWISE (public health): COVIDWISE (Virginia) was the first state COVID-19 exposure notification app in the US, SlowCOVIDNC is its sibling for North Carolina: https://overspace.co/work/covid-apps.html
+- COVIDWISE & SlowCOVIDNC (public health): the first official COVID exposure apps in the US, for Virginia and North Carolina: https://overspace.co/work/covid-apps.html
 - Nifty (productivity SaaS): six years from MVP to a four-platform product that 20,000+ teams have used: https://overspace.co/work/nifty.html
 - SOAX (data & developer tools): 30+ page marketing site on one system: https://overspace.co/work/soax.html
 - HousingAnywhere (proptech): marketing site, search and booking on every screen size, for a platform where 18 million people a year look for a home: https://overspace.co/work/housinganywhere.html

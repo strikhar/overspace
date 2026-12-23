@@ -100,7 +100,7 @@ PAGES = [
         "ask": "What does mobile app design include?",
         "short": "iOS and Android apps, from onboarding to dark mode.",
         "seo": "Mobile App Design Agency for iOS & Android | Overspace",
-        "desc": "iOS and Android app design from the team behind COVIDWISE, the first state COVID-19 exposure app in the US, and Nifty's mobile apps. Flows, UI and handoff.",
+        "desc": "iOS and Android app design from the team behind the first official COVID exposure apps in the US and Nifty's mobile apps. Flows, UI and handoff.",
         "lede": "We design iOS and Android apps, including two that state health departments put their name on.",
         "what": ["It covers everything someone sees and taps: onboarding, permissions, navigation, notifications, and the main task the app exists for. It also covers what happens with no signal, no data or a phone set to large text.",
                  "Phones get used in short bursts, often with one hand and half an eye on the screen. So the main task has to be quick to find and hard to get wrong."],
@@ -115,7 +115,7 @@ PAGES = [
                 ("Handoff", "Components and specs for your iOS and Android engineers.")],
         "blocks": [
             {"label": "How we think", "title": "Explain it before you ask for it",
-             "paras": ["The COVID-19 exposure apps needed people to turn on Bluetooth exposure notifications during a public health crisis. The technology was private by design, but people had to understand that before they'd switch it on. So onboarding told a short illustrated story about how it worked, in plain language, before asking for anything.",
+             "paras": ["The first official COVID exposure apps in the US needed people to turn on Bluetooth exposure notifications during a public health crisis. The technology was private by design, but people had to understand that before they'd switch it on. So onboarding told a short illustrated story about how it worked, in plain language, before asking for anything.",
                        "When someone tests positive, the app first shows exactly what the phone will share and what it won't."],
              "figs": [{"src": "assets/work/covid-apps/covidwise-exposures.webp", "cap": "COVIDWISE: the whole app in three screens.", "half": True},
                       {"src": "assets/work/covid-apps/covidwise-tested-positive.webp", "cap": "COVIDWISE: sharing a positive result, in light and dark.", "half": True}]},
