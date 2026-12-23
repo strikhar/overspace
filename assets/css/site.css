@@ -819,12 +819,6 @@ html:has(dialog[open]) { overflow: hidden; }
 
 .case-block__body p.source { margin-top: 20px; font-size: 15px; }
 
-.proof { scroll-margin-top: 40px; }
-.proof__grid { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 48px 24px; padding-top: 40px; }
-.proof__item .work-item__media { position: relative; }
-.proof__item h3 { margin-top: 16px; }
-.proof__item p { margin-top: 6px; color: var(--muted); font-size: 15.5px; max-width: 28em; }
-@media (max-width: 760px) { .proof__grid { grid-template-columns: 1fr; } }
 
 .faq .service summary { grid-template-columns: 1fr 40px; padding: 20px 0; }
 .faq .service h3 { font-size: 18px; line-height: 1.35; font-weight: 500; }

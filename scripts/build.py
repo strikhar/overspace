@@ -769,9 +769,6 @@ def build_service(s):
     src = s.get("source")
     if src:
         blocks += block("Worth knowing", src["title"], paras([src["text"]]) + f'<p class="source reveal"><a class="link-u" href="{src["link"][1]}" target="_blank" rel="noopener">{E(src["link"][0])} &nearr;</a></p>')
-    cases = "".join(
-        f'''<article class="proof__item reveal"><a href="{r}work/{k}.html"><div class="work-item__media" data-cursor="View case">{live(CASE[k], r)}</div><h3 class="h3">{E(CASE[k].get("name", CASE[k]["client"]))}</h3><p>{E(why)}</p></a></article>'''
-        for k, why in s["cases"])
     url = f"{C.SITE['url']}/services/{s['slug']}.html"
     page = head(s["seo"], s["desc"], r, f"services/{s['slug']}.html")
     page += "<body>\n" + nav(r, "services")
@@ -781,7 +778,7 @@ def build_service(s):
     <div class="case-hero__crumbs label reveal"><a href="index.html">Services</a><span>/</span><span>{E(s["name"])}</span></div>
     <h1 class="h1 split">{lines(E(s["title"][0]), f"<em>{E(s['title'][1])}</em>")}</h1>
     <p class="lede reveal" style="margin-top:32px;--d:.3s">{E(s["lede"])}</p>
-    <div class="hero__ctas svc-ctas reveal" style="--d:.4s"><a class="btn" href="#contact">Start a project {ARROW}</a><a class="btn btn--ghost" href="#proof">See the work</a></div>
+    <div class="hero__ctas svc-ctas reveal" style="--d:.4s"><a class="btn" href="#contact">Start a project {ARROW}</a><a class="btn btn--ghost" href="{r}work/index.html">See the work</a></div>
   </div>
 </section>
 <div class="wrap case-cover">
@@ -791,10 +788,6 @@ def build_service(s):
   {block("When to call us", "Signs you need this", points(s["when"]))}
   {block("What you get", "Deliverables", get)}
   {blocks}
-  <section class="proof" id="proof">
-    <div class="case-block"><p class="label reveal">Proof</p><div class="case-block__body"><h2 class="h3 reveal">Where we&rsquo;ve done it</h2></div></div>
-    <div class="proof__grid" style="--n:{len(s["cases"])}">{cases}</div>
-  </section>
   {block("Questions", "Before you write to us", faq(s["faq"]))}
   <section class="svc-related">
     <h2 class="label">Often goes with</h2>

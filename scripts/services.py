@@ -11,7 +11,7 @@ Rules that keep these pages worth reading:
 title  = the two lines of the headline (the second is set in italics)
 ask    = the question the opening section answers
 short  = one line for lists
-cases  = (case-study slug, what that project shows about this service)
+cases  = (case-study slug, what that project shows); not shown here, but links those case studies to this page
 cover  = case-study slug whose living thumbnail opens the page
 """
 
