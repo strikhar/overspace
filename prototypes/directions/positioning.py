@@ -8,7 +8,7 @@ BIG = {
     "covid-apps": {
         "client": "COVIDWISE & SlowCOVIDNC",
         "claim": "The first official COVID exposure app in the US",
-        "tile": "COVID apps for Virginia and North Carolina",  # the page's headline already has the claim
+        "tile": "COVID apps for Virginia and North Carolina",
         "note": "More than 2.5 million Virginians were using COVIDWISE by January 2022.",
     },
     # Fans, artists: https://www.seated.com/ and https://www.seated.com/blog/we-just-bought-back-seated
@@ -43,5 +43,5 @@ BIG = {
     # Customers: https://soax.com/about
     "soax": {"claim": "Thirty pages for a company with 10,000 customers", "note": "SOAX still uses the designs."},
 }
-# the first three are shown larger
-ORDER = ["covid-apps", "seated", "nifty", "atriumhq", "housinganywhere", "giftly", "soax"]
+# the first two are shown larger
+ORDER = ["seated", "nifty", "covid-apps", "atriumhq", "housinganywhere", "giftly", "soax"]

@@ -34,16 +34,16 @@ dirs.altitude = (() => {
   const plan = {
     far: () => ({ h: H(), at: i => ({ x: W() / 2 - 2 + Math.cos(i) * 2, y: H() * .46 + Math.sin(i) * 2, w: 3, h: 3, r: 2 }) }),
     home: () => ({ h: H(), at: orbit }),
-    street() { // one wide, two halves, then a grid. With an industry picked, everything is the same size.
+    street() { // two halves, then a grid. With an industry picked, everything is the same size.
       const w = W(), m = 24, gap = 24, full = w - m * 2, cols = w < 700 ? 1 : w < 1200 ? 2 : 3, list = order.filter(i => !pick || D.cases[i].sectors.includes(pick)), pos = {};
       let y = topY() + leadHeight() + 28, x = 0;
       const row = (items, n, ratio) => items.forEach((i, k) => {
         const cw = (full - (n - 1) * gap) / n, h = cw * ratio; x = k % n;
         pos[i] = { x: m + x * (cw + gap), y, w: cw, h, r: 6 };
-        if (x === n - 1 || k === items.length - 1) y += h + (items.slice(k - x, k + 1).some(i => D.cases[i].note) ? n === 1 && w > 700 ? 144 : 184 : 116);
+        if (x === n - 1 || k === items.length - 1) y += h + (items.slice(k - x, k + 1).some(i => D.cases[i].note) ? 184 : 116);
       });
       if (pick || cols === 1) row(list, cols, .72);
-      else { row(list.slice(0, 1), 1, .44); row(list.slice(1, 3), 2, .62); row(list.slice(3), cols, .72); }
+      else { row(list.slice(0, 2), 2, .62); row(list.slice(2), cols, .72); }
       return { h: y + 110, at: i => pos[i] || { ...rects[i], o: 0 } };
     },
     work(slug) {
@@ -69,7 +69,7 @@ dirs.altitude = (() => {
     const p = (plan[level] || plan.page)(slugNow);
     root.style.setProperty('--H', H() + 'px'); root.classList.toggle('still', instant); if (instant) root.offsetWidth;
     tiles.forEach((t, i) => {
-      t.classList.toggle('big', !pick && order.indexOf(i) < 3);
+      t.classList.toggle('big', !pick && order.indexOf(i) < 2);
       const r = p.at(i), o = r.o ?? 1;
       move(t, r.x, r.y); Object.assign(t.style, { width: r.w + 'px', height: r.h + 'px', borderRadius: r.r + 'px', opacity: o, pointerEvents: o === 1 ? '' : 'none' });
       if (level !== 'work') rects[i] = r; t.tabIndex = o < 1 || level === 'far' ? -1 : 0;
@@ -103,7 +103,7 @@ dirs.altitude = (() => {
   const copy = {
     far: () => `<p class="far">All ${N} projects are in that dot.</p>`,
     home: () => `<div class="center"><h1>AI-first product design, with human judgment</h1><p>${lines[opt.text]}</p><a class="go" href="#altitude-street">Explore our work</a></div>${clocks()}`,
-    street: () => `<header class="work"><h1>We designed the first official COVID exposure app in the US</h1><p>It was Virginia’s. We designed North Carolina’s too. Seated, where we worked on concert presales, counts 30 million fans, and 20,000 teams have used Nifty.</p>${tags()}</header>${foot}`,
+    street: () => `<header class="work"><h1>We’ve helped dozens of teams bring their products to market</h1><p>They range from the first official <a href="#altitude-work-covid-apps">COVID exposure apps</a> in the US to <a href="#altitude-work-seated">Seated</a>, a ticketing platform with 30 million fans and artists like Harry Styles, and <a href="#altitude-work-nifty">Nifty</a>, a project tool 20,000 teams have used.</p>${tags()}</header>${foot}`,
     work: c => `<header class="chead"><h1>${c.claim || c.title}</h1><p>${c.summary}</p></header>${stats(c)}<dl class="facts">${facts(c)}</dl>${blocks(c)}<p class="next"><span>Next project</span><a href="#altitude-work-${after(c).slug}">${after(c).title}</a></p><p class="up"><a href="#altitude-street">All projects</a></p>${foot}`,
     services: () => `${lead('Services', 'We design the product, and your engineers build it.')}<ul class="svc">${D.services.map(s => `<li><h2>${s.name}</h2><p>${s.text}</p></li>`).join('')}</ul>${foot}`,
     studio: () => `${lead('Studio', 'The people you meet on the first call are the ones who design your product.')}<div class="team">${D.team.map(t => `<a href="#altitude-studio-${t.id}" data-card="${t.id}"><span class="shot">${img(t.photo, '')}${where(t)}</span><h2>${t.name}</h2><p>${t.role.split(' · ')[1]}</p><p>${t.bio}</p></a>`).join('')}</div><footer class="foot">${mail()}</footer>`,
