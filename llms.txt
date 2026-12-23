@@ -25,10 +25,12 @@ All services: https://overspace.co/services/
 - [MVP design](https://overspace.co/services/mvp-design.html): A first version worth showing, without the features it doesn't need.
 - [SaaS product design](https://overspace.co/services/saas-product-design.html): Dashboards, workflows and complex tools that stay legible.
 - [Product redesign](https://overspace.co/services/product-redesign.html): Improving a product that's already live, without losing its users.
+- [UX audit](https://overspace.co/services/ux-audit.html): A senior review of your live product, with the problems ranked. Sold on its own.
 - [Design systems](https://overspace.co/services/design-systems.html): Tokens, components and documentation your team can build on.
 - [Rapid prototyping](https://overspace.co/services/rapid-prototyping.html): Test the idea with real users before anyone builds it.
 - [Product strategy & research](https://overspace.co/services/product-strategy.html): Research and planning that tell you what to build first.
 - [Brand & marketing sites](https://overspace.co/services/marketing-sites.html): Identities, launch pages and thirty-page sites on one system.
+- [Embedded designer](https://overspace.co/services/embedded-product-designer.html): A senior designer working with your team, by the month.
 
 The studio has worked on dozens of products, including its own. The designers a
 client meets on the first call are the ones who do the work.

@@ -53,8 +53,10 @@ SERVICES = [
     {"name": "User research", "page": "product-strategy", "text": "We interview the people who use your product and watch them try it, at the start of a project and again as the design changes.", "chips": ["Interviews", "Usability testing", "In-product surveys", "Analytics & A/B tests"]},
     {"name": "Rapid prototyping", "page": "rapid-prototyping", "text": "A clickable prototype in days, so you can test an idea before you build it. We often code them, using AI tools to go faster.", "chips": ["Clickable prototypes", "Coded prototypes", "Concept sprints"]},
     {"name": "UI/UX design", "page": "product-design", "text": "First versions, new features, and improvements to products that are already live. Web, iOS, Android, Mac and email.", "chips": ["0→1 MVPs", "Product redesigns", "Feature design", "Mobile apps", "Dashboards"]},
+    {"name": "UX audit", "page": "ux-audit", "text": "We go through your live product, rank what gets in people's way, and suggest a fix for each problem. You can buy it on its own.", "chips": ["Expert review", "Ranked problems", "Consistency check"]},
     {"name": "Design systems", "page": "design-systems", "text": "Tokens, components and patterns your team can use after we leave, named so engineers can match them to code.", "chips": ["Tokens", "Component libraries", "Storybook", "Documentation"]},
     {"name": "Brand & marketing sites", "page": "marketing-sites", "text": "Logos, launch pages and marketing sites of thirty pages or more, designed to match the product.", "chips": ["Logos & identity", "Marketing sites", "Launch pages"]},
+    {"name": "Embedded designer", "page": "embedded-product-designer", "text": "A senior designer who works with your team by the month, on new features and improvements to what's live.", "chips": ["By the month", "Works from your roadmap", "Design QA"]},
 ]
 
 PROCESS = [

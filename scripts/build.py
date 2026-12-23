@@ -730,7 +730,7 @@ def service_rows(pages, r):
 
 def build_services_index():
     r = "../"
-    page = head("Product Design Services | Overspace", "Ten product design services from one senior, AI-first team: AI products, UI/UX, mobile apps, MVPs, SaaS, redesigns, design systems, prototyping, strategy and sites.", r, "services/index.html")
+    page = head("Product Design Services | Overspace", "Twelve product design services from one senior, AI-first team: AI products, UI/UX, mobile, MVPs, SaaS, redesigns, UX audits, embedded designers and more.", r, "services/index.html")
     page += "<body>\n" + nav(r, "services")
     page += f"""<main id="main">
 <section class="page-head">
