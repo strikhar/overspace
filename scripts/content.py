@@ -11,7 +11,8 @@ SITE = {
     "tagline": "AI-first product design agency",
     "description": "Overspace is an AI-first product design agency for startups and growing teams. AI speeds up the making, senior designers make the decisions: AI products, MVPs, SaaS and redesigns.",
     "og_image": "share.jpg",
-    "social": [("LinkedIn", "https://www.linkedin.com/company/overspace/"), ("Dribbble", "https://dribbble.com/overspace")],
+    "social": [("LinkedIn", "https://www.linkedin.com/company/overspace/")],  # in the footer
+    "profiles": ["https://www.linkedin.com/company/overspace/", "https://dribbble.com/overspace"],  # only in the data for search engines
     "playlist": "6omi8r724zLy112spOWjuf",  # Spotify, on the contact page
 }
 
