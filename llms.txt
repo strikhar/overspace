@@ -10,7 +10,7 @@
 - Focus: Product design for startups and growing companies
 - Founders: Illia Strikhar, Dmytro Strykhar, Niia Bieliavtseva
 - Team: Three senior product designers, fully remote, operating between New York and Barcelona
-- Capacity: Takes on four projects a month; currently fully booked (see https://overspace.co/#capacity)
+- Capacity: Takes on four projects a month; currently fully booked, next opening in mid-January (see https://overspace.co/contact.html)
 - Email: hi@overspace.co
 
 ## What Overspace Does
@@ -44,11 +44,11 @@ notification app in the US, and apps featured as Apple's App of the Day.
 ## Case Studies
 - Giftly (commerce & gifting): marketplace redesign and design system: https://overspace.co/work/giftly.html
 - Atrium (sales & B2B SaaS, AI): Sales Coach and four more features, website, design system: https://overspace.co/work/atriumhq.html
-- Seated (music & ticketing): booking flows in light and dark for artists like Harry Styles and Billie Eilish: https://overspace.co/work/seated.html
+- Seated (music & ticketing): concert presales for artists like Harry Styles and Billie Eilish, on a platform that counts more than 30 million fans: https://overspace.co/work/seated.html
 - SlowCOVIDNC & COVIDWISE (public health): COVIDWISE (Virginia) was the first state COVID-19 exposure notification app in the US, SlowCOVIDNC is its sibling for North Carolina: https://overspace.co/work/covid-apps.html
-- Nifty (productivity SaaS): six years from MVP to a four-platform product: https://overspace.co/work/nifty.html
+- Nifty (productivity SaaS): six years from MVP to a four-platform product that 20,000+ teams have used: https://overspace.co/work/nifty.html
 - SOAX (data & developer tools): 30+ page marketing site on one system: https://overspace.co/work/soax.html
-- HousingAnywhere (proptech): marketing site, search and booking on every screen size: https://overspace.co/work/housinganywhere.html
+- HousingAnywhere (proptech): marketing site, search and booking on every screen size, for a platform where 18 million people a year look for a home: https://overspace.co/work/housinganywhere.html
 - Agenteur (HR tech & AI): zero-to-one MVP in eight weeks: https://overspace.co/work/agenteur.html
 - Hirement (HR tech): logo, design system and product UI: https://overspace.co/work/hirement.html
 - Showcase (HR tech): video job applications, from MVP definition to iOS app, web app and dashboard: https://overspace.co/work/showcase.html
