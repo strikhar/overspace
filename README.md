@@ -53,6 +53,11 @@ The cover also needs a copy 480px wide called `cover-480.webp` in the same folde
 python3 scripts/serve.py   # then open http://localhost:4190
 ```
 
+## Favicon
+
+`favicon.svg` is the logo in black, and turns white when the device is in dark mode. Browsers that can't show it get
+`favicon.ico`, a white logo on a black tile. `apple-touch-icon.png` is for phone home screens.
+
 ## Left from the previous design
 
 `assets/css/{site,orbit,versions,logo,edge}.css` and `assets/js/{site,console,edge,tweaks}.js` are no longer used by any page.
