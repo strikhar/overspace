@@ -8,11 +8,10 @@ Rules that keep these pages worth reading:
   - every claim about our work must already be true of a case study in content.py;
   - outside facts link to their source.
 
-title  = the two lines of the headline (the second is set in italics)
+title  = the headline, in two halves
 ask    = the question the opening section answers
 short  = one line for lists
 cases  = (case-study slug, what that project shows); not shown here, but links those case studies to this page
-cover  = case-study slug whose living thumbnail opens the page
 """
 
 NNG = "https://www.nngroup.com/articles/"
@@ -24,8 +23,6 @@ PAGES = [
         "name": "AI product design",
         "title": ("AI product design", "people can check."),
         "short": "Scores, insights and assistants that show their reasoning.",
-        "img": "assets/work/atriumhq/sales-coach.webp",
-        "cover": "atriumhq",
         "seo": "AI Product Design Agency | Overspace",
         "desc": "We design AI products people can check: scores, insights and assistants that show their reasoning. See how it worked for Atrium's Sales Coach and Agenteur.",
         "lede": "An AI feature is only useful if people can tell when to believe it. We design how it answers, what evidence it shows, and how someone corrects it.",
@@ -63,8 +60,6 @@ PAGES = [
         "name": "UI/UX & product design",
         "title": ("UI/UX and", "product design."),
         "short": "Flows, features and interfaces for web, mobile and desktop.",
-        "img": "assets/work/seated/buy-1.webp",
-        "cover": "seated",
         "seo": "UI/UX & Product Design Services | Overspace",
         "desc": "Senior UI/UX and product design for web, iOS, Android, Mac and email. New features and full flows, from research to interface, by the people you meet on the first call.",
         "lede": "New features and whole flows for products people use every day, designed by the same senior people from the first call to launch.",
@@ -104,8 +99,6 @@ PAGES = [
         "title": ("Mobile app design", "for iOS and Android."),
         "ask": "What does mobile app design include?",
         "short": "iOS and Android apps, from onboarding to dark mode.",
-        "img": "assets/work/covid-apps/covidwise-exposures.webp",
-        "cover": "covid-apps",
         "seo": "Mobile App Design Agency for iOS & Android | Overspace",
         "desc": "iOS and Android app design from the team behind COVIDWISE, the first state COVID-19 exposure app in the US, and Nifty's mobile apps. Flows, UI and handoff.",
         "lede": "We design iOS and Android apps, including two that state health departments put their name on.",
@@ -143,8 +136,6 @@ PAGES = [
         "name": "MVP design",
         "title": ("MVP design,", "from idea to first users."),
         "short": "A first version worth showing, without the features it doesn't need.",
-        "img": "assets/work/agenteur/hero-laptop.webp",
-        "cover": "agenteur",
         "seo": "MVP Design for Startups | Overspace",
         "desc": "MVP design for startups: we find the one thing your product must do, prototype it, and design a first version your engineers can build. Agenteur took eight weeks.",
         "lede": "A first version should show you whether anyone wants the product. We help you choose what goes in, design it properly, and leave the rest for later.",
@@ -186,8 +177,6 @@ PAGES = [
         "name": "SaaS product design",
         "title": ("SaaS product design", "for people at work."),
         "short": "Dashboards, workflows and complex tools that stay legible.",
-        "img": "assets/work/nifty/projects-overview.webp",
-        "cover": "nifty",
         "seo": "SaaS Product Design Agency | Overspace",
         "desc": "SaaS product design for B2B teams: dashboards, workflows, permissions and complex tools that stay legible. Work for Atrium, Nifty, SOAX and Hirement.",
         "lede": "We design B2B software for people who have it open all day, so the tasks they repeat take less time.",
@@ -229,8 +218,6 @@ PAGES = [
         "name": "Product redesign",
         "title": ("Product redesign", "without starting over."),
         "short": "Improving a product that's already live, without losing its users.",
-        "img": "assets/work/giftly/home-marketplace.webp",
-        "cover": "giftly",
         "seo": "Product Redesign & UX Modernization | Overspace",
         "desc": "Product redesign for live products: we audit every screen, keep what works, and rebuild the rest on one design system. See Giftly, HousingAnywhere and Seated.",
         "lede": "For products that work but have become dated or inconsistent. We keep what people rely on, fix what slows them down, and move it all onto one design system.",
@@ -270,8 +257,6 @@ PAGES = [
         "title": ("A UX audit", "you can act on."),
         "ask": "What is a UX audit?",
         "short": "A senior review of your live product, with the problems ranked.",
-        "img": "assets/work/giftly/gift-card.webp",
-        "cover": "giftly",
         "seo": "UX Audit Services for Digital Products | Overspace",
         "desc": "A standalone UX audit of your live product by senior designers: what works, what gets in people's way, what to fix first, and how. No redesign required.",
         "lede": "Senior designers go through your live product and tell you what's getting in people's way, how serious it is, and what to fix first.",
@@ -307,8 +292,6 @@ PAGES = [
         "name": "Design systems",
         "title": ("Design systems", "engineers actually use."),
         "short": "Tokens, components and documentation your team can build on.",
-        "img": "assets/work/atriumhq/design-system-colors.webp",
-        "cover": "soax",
         "seo": "Design System Agency | Tokens, Components, Storybook | Overspace",
         "desc": "We build design systems with tokens, components and Storybook documentation that engineers can map one to one. Work for Atrium, SOAX, Seated and Giftly.",
         "lede": "We build design systems so your engineers don't have to ask \u201cwhich blue?\u201d every week, and we show your team how to keep them up to date.",
@@ -350,8 +333,6 @@ PAGES = [
         "name": "Rapid prototyping",
         "title": ("Rapid prototyping,", "in days and in code."),
         "short": "Test the idea with real users before anyone builds it.",
-        "img": "assets/work/hirement/candidate-interview.webp",
-        "cover": "hirement",
         "seo": "Rapid Prototyping with AI | Overspace",
         "desc": "Clickable and coded prototypes in days, built with AI tools and tested with real users, so you can validate a product idea before you pay to build it.",
         "lede": "We turn an idea into something people can try within days, often in code, so you can test it before you pay to build it.",
@@ -389,8 +370,6 @@ PAGES = [
         "name": "Product strategy & research",
         "title": ("Product strategy", "that starts with users."),
         "short": "Research and planning that tell you what to build first.",
-        "img": "assets/work/nifty/discussions.webp",
-        "cover": "nifty",
         "seo": "Product Strategy & User Research | Overspace",
         "desc": "Product strategy and user research: interviews, workshops and usability testing that show what to build first, and why, before you spend on design and code.",
         "lede": "We talk to your users, compare the options, and agree with you on what to build first.",
@@ -429,8 +408,6 @@ PAGES = [
         "name": "Brand & marketing sites",
         "title": ("Marketing sites", "that match the product."),
         "short": "Identities, launch pages and thirty-page sites on one system.",
-        "img": "assets/work/soax/hero-laptop.webp",
-        "cover": "soax",
         "seo": "Website & Brand Design for SaaS and Startups | Overspace",
         "desc": "Brand identity and marketing website design for SaaS companies and startups: logos, launch pages and full sites that look like the product behind them.",
         "lede": "People should recognise your product when they click through from your website. We design the two to match.",
@@ -469,8 +446,6 @@ PAGES = [
         "title": ("An embedded product", "designer, by the month."),
         "ask": "What is an embedded product designer?",
         "short": "A senior designer working with your team, by the month.",
-        "img": "assets/work/nifty/projects-overview.webp",
-        "cover": "nifty",
         "seo": "Embedded Product Designer by the Month | Overspace",
         "desc": "Add a senior product designer to your team by the month, for new features and steady improvements. We worked with Nifty for six years and ship with Giftly weekly.",
         "lede": "A senior designer who works with your team month after month, on whatever the product needs next.",
@@ -527,6 +502,6 @@ APPROACH = {
     ],
     "faq": [("Is AI designing my product?", "No. AI speeds up production: prototypes, imagery, component scaffolding. Senior designers choose the problem, the direction and every detail that ships."),
             ("Do you write production code?", "We prototype in code and design systems that map to code. Your engineers, or a development partner, build the production product, and we stay with them through launch."),
-            ("How many projects do you take on?", "Up to four a month, so each one gets senior people from start to finish. The availability board on the home page shows where we are now."),
+            ("How many projects do you take on?", "Up to four a month, so each one gets senior people from start to finish. The contact page shows where we are now."),
             ("How do we start?", "Write to hi@overspace.co with what you're making, who it's for and when you need it. Rough notes are fine.")],
 }
