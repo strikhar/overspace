@@ -1,68 +1,43 @@
-"""LinkedIn company page cover, in the Altitude look: every project, from a dot to full size.
-Run:  python3 social/linkedin-cover/build.py ["First line" "Second line"]
-Writes an editable SVG (live text) per tone into dist/; render.js turns them into PNGs.
-LinkedIn page covers are 1512 x 256. The logo covers x 45-286 from y 134 down (desktop),
-and may reach further on phones, so the text starts at 400."""
-import base64, io, math, sys
-from html import escape
+"""LinkedIn company page covers: minimal, no text, drawn from the Overspace mark (a ring with a bar over it).
+Run:  python3 social/linkedin-cover/build.py && node social/linkedin-cover/render.js
+Writes SVGs into dist/, one dark and one light per idea; render.js turns them into PNGs.
+Covers are 1512 x 256. The logo covers x 45-286 from y 134 down on desktop, up to about x 350 on phones."""
+import math
 from pathlib import Path
-from PIL import Image
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-import content as c
-
-LINES = sys.argv[1:] or ["AI-first product design,", "with human judgment"]
 W, H = 1512, 256
-TONES = {"dark": ("#101214", "#eceeef", "#ffffff"), "light": ("#e8ecef", "#141618", "#141618")}
-MID = 142  # vertical middle of the text
-# One flight path: every project starts as a dot, passes over the text and lands large on the right.
-# x, y, diameter along the path; pictures are spaced so the gaps between them stay even.
-PATH = [(40, 74, 5), (340, 40, 11), (620, 30, 19), (850, 34, 34), (985, 58, 58), (1120, 100, 100), (1265, 140, 158), (1440, 128, 226)]
-ORDER = ["solyd", "method", "housinganywhere", "nifty", "agenteur", "showcase", "corner-table", "covid-apps", "ring4", "hirement",
-         "gitmart", "flex", "seated", "impulse", "atriumhq", "soax", "tbsj", "synchro", "giftly"]
+TONES = {"dark": ("#101214", "#eceeef", "#23282c"), "light": ("#e8ecef", "#141618", "#d3dade")}
 
-def at(t):
-    """Smooth point on PATH, t from 0 to 1 (Catmull-Rom)."""
-    n = len(PATH) - 1; i = min(int(t * n), n - 1); u = t * n - i
-    p = [PATH[max(0, min(n, i + k))] for k in (-1, 0, 1, 2)]
-    return [.5 * (2 * b + (d - a) * u + (2 * a - 5 * b + 4 * d - e) * u * u + (3 * b - a - 3 * d + e) * u ** 3) for a, b, d, e in zip(*p)]
+def mark(cx, cy, r, fill, bar=True):
+    """The logo's own proportions: ring 39.25 / 20.86, bar 38.36 x 13.23 sitting 43.52 above the centre."""
+    k = r / 39.25; t = 18.39 * k
+    ring = f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r - t/2:.2f}" fill="none" stroke="{fill}" stroke-width="{t:.2f}"/>'
+    return ring + (f'<rect x="{cx - 19.18*k:.2f}" y="{cy - 56.75*k:.2f}" width="{38.36*k:.2f}" height="{13.23*k:.2f}" fill="{fill}"/>' if bar else "")
 
-def along(n):
-    """n points on the path, from the big end back, with equal gaps between picture edges."""
-    fine = [at(i / 4000) for i in range(4000, -1, -1)]
-    def walk(gap):
-        out = [fine[0]]
-        for q in fine:
-            if math.dist(q[:2], out[-1][:2]) >= (q[2] + out[-1][2]) / 2 + gap: out.append(q)
-        return out
-    lo, hi = 1, 200
-    for _ in range(40):
-        mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if len(walk(mid)) >= n else (lo, mid)
-    return walk(lo)[:n][::-1]
+def horizon(bg, ink, soft):  # the logo from very close: the ring is a horizon, the bar floats over it
+    r, top = 3400, 158
+    return f'<circle cx="960" cy="{top + r}" r="{r}" fill="{soft}"/><rect x="900" y="92" width="120" height="24" fill="{ink}"/>'
 
-def picture(case, size):
-    im = Image.open(ROOT / case["cover"]).convert("RGB")
-    s = min(im.size)
-    x, y = (0, 0) if case["pos"] == "left top" else ((im.width - s) // 2, int((im.height - s) * (.4 if "40%" in case["pos"] else .5)))
-    im = im.crop((x, y, x + s, y + s)).resize((size * 3, size * 3), Image.LANCZOS)
-    b = io.BytesIO(); im.save(b, "JPEG", quality=92)
-    return base64.b64encode(b.getvalue()).decode()
+def row(bg, ink, soft):  # a line of rings, one of them is us
+    n, r, gap = 14, 17, 78
+    return "".join(mark(420 + i * gap, 136, r, ink if i == 10 else soft_ring(bg), i == 10) for i in range(n))
 
-cases = {x["slug"]: x for x in c.CASES}
-pics = [(x, y, s, slug, picture(cases[slug], max(8, round(s)))) for (x, y, s), slug in zip(along(len(ORDER)), ORDER, strict=True)]
-(HERE / "dist").mkdir(exist_ok=True)
-for tone, (bg, ink, edge) in TONES.items():
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-         f'<rect width="{W}" height="{H}" fill="{bg}"/>']
-    for x, y, s, slug, b in pics:
-        o.append(f'<g id="{slug}"><clipPath id="c-{slug}"><circle cx="{x:.1f}" cy="{y:.1f}" r="{s/2:.1f}"/></clipPath>'
-                 f'<image x="{x-s/2:.1f}" y="{y-s/2:.1f}" width="{s:.1f}" height="{s:.1f}" clip-path="url(#c-{slug})" xlink:href="data:image/jpeg;base64,{b}"/>'
-                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{max(.1, s/2-.5):.1f}" fill="none" stroke="{edge}" stroke-opacity=".14"/></g>')
-    size, lead = 54, 60
-    top = MID - lead * len(LINES) / 2 + 46
-    o.append(f'<text font-family="Instrument Sans" font-weight="500" font-size="{size}" letter-spacing="-1.6" fill="{ink}">' +
-             "".join(f'<tspan x="400" y="{top + i * lead:.0f}">{escape(l)}</tspan>' for i, l in enumerate(LINES)) + "</text></svg>")
-    (HERE / "dist" / f"overspace-linkedin-cover-{tone}.svg").write_text("\n".join(o))
+def soft_ring(bg):
+    return "#343a3e" if bg == "#101214" else "#bfc7cc"
+
+def scale(bg, ink, soft):  # one shape seen from further and further away
+    x, d, o = 1330, 168, ""
+    while d > 1.6:
+        o += f'<circle cx="{x:.1f}" cy="128" r="{d/2:.2f}" fill="{ink}"/>'
+        n = d * .62; x -= d / 2 + n / 2 + 26 + d * .12; d = n
+    return o
+
+def crop(bg, ink, soft):  # the logo, large and cut off by the edge
+    return mark(1120, 318, 200, soft)
+
+IDEAS = {"1-horizon": horizon, "2-one-of-many": row, "3-distance": scale, "4-big-mark": crop}
+dist = Path(__file__).resolve().parent / "dist"
+dist.mkdir(exist_ok=True)
+for name, draw in IDEAS.items():
+    for tone, colors in TONES.items():
+        (dist / f"{name}-{tone}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="{colors[0]}"/>{draw(*colors)}</svg>\n')
