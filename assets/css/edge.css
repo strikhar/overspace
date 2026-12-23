@@ -1,0 +1,35 @@
+/* ==========================================================================
+   Overspace — edge.css
+   A slim black edge around the page with moving light in it (edge.js).
+   The page is a rounded sheet; at the end it lifts to show the footer on
+   the full background. Size: --edge. Corners: --edge-r.
+   Off: data-frame="off" on <html> (also in the tweaks panel).
+   ========================================================================== */
+:root { --edge: clamp(8px, .85vw, 14px); --edge-r: clamp(18px, 1.7vw, 28px); }
+html[data-frame="off"] { --edge: 0px; --edge-r: 0px; }
+
+html { background: #050506; }
+body { background: transparent; padding-inline: var(--edge); }
+#main { display: block; background: var(--bg); isolation: isolate; border-radius: 0 0 var(--edge-r) var(--edge-r); overflow: clip; }
+
+.sky, .edge { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sky { z-index: -1; }
+/* scroll-margin only carries the two sizes to edge.js, as plain pixels */
+.edge { z-index: 99; scroll-margin: var(--edge) 0 0 var(--edge-r); }
+html:not(.has-sky) .sky { background: radial-gradient(60% 50% at 15% 100%, #b5320f, transparent), radial-gradient(50% 60% at 95% 10%, #12235f, transparent), #050506; }
+html:not(.has-sky) .edge { background: #050506; }
+html[data-frame="off"] .edge { display: none; }
+
+/* Fixed pieces sit inside the edge */
+.nav { inset: var(--edge) var(--edge) auto; }
+.nav.is-hidden { transform: translateY(calc(-100% - var(--edge))); }
+.menu { inset: var(--edge); }
+.console { top: calc(var(--edge) + 12px); left: calc(var(--edge) + 12px); right: calc(var(--edge) + 12px); }
+
+/* Footer on the background */
+.footer {
+  --ink: #f5f3ee; --ink-2: #dcd9d2; --muted: #b3afa7; --line: rgba(245, 243, 238, .18); --line-strong: rgba(245, 243, 238, .4);
+  position: relative; isolation: isolate; color: var(--ink); border-top: 0; padding: clamp(72px, 9vw, 140px) 0 calc(var(--edge) + 36px);
+}
+/* A soft shade keeps the text readable while the light moves behind it */
+.footer::before { content: ""; position: absolute; inset: 0 calc(var(--edge) * -1); z-index: -1; background: linear-gradient(180deg, rgba(5, 5, 6, .15), rgba(5, 5, 6, .58) 60%); }

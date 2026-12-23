@@ -1,0 +1,17 @@
+/* ==========================================================================
+   Overspace logo: the original O with a bar over it, on its own. It is a mask,
+   so it takes the text colour. Redrawn as a vector from the 2020 logo.
+   ========================================================================== */
+:root { --mark: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M30.71 2H69.07V15.23H30.71zM10.75 58.75a39.25 39.25 0 1 0 78.5 0a39.25 39.25 0 1 0 -78.5 0zM29.14 58.75a20.86 20.86 0 1 0 41.72 0a20.86 20.86 0 1 0 -41.72 0z%22/%3E%3C/svg%3E"); }
+
+.brand { min-width: 44px; min-height: 44px; }
+.brand__mark { width: 34px; height: 34px; flex: none; border: 0; border-radius: 0; background: currentColor; -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+.brand__mark::after { display: none; }
+
+/* In the boxed header: a square cell */
+.console__logo { aspect-ratio: 1; padding: 0; justify-content: center; }
+.console__logo .brand__mark { width: 26px; height: 26px; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.brand, .console__logo):hover .brand__mark { transform: translateY(-3px); }
+}
