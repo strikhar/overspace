@@ -81,7 +81,7 @@ TEAM = [
      "about": ["Illia has been designing products for ten years. That includes Nifty, from the first version to four platforms, and the COVID-19 exposure apps for Virginia and North Carolina. Virginia's was the first state app of its kind in the US.",
                "If you write to us, Illia is usually the one who answers."],
      "skills": ["Product strategy", "Zero-to-one MVPs", "Design systems", "Brand identity"],
-     "links": [("LinkedIn", "https://www.linkedin.com/in/strikhar/")]},
+     "links": [("illia.co", "https://illia.co"), ("LinkedIn", "https://www.linkedin.com/in/strikhar/")]},
     {"name": "Dmytro Strykhar", "role": "Co-founder · Senior Product Designer", "city": "Barcelona", "photo": "assets/team/dmytro.webp",
      "bio": "Eight years on SaaS, AI and e-commerce products, from the first interviews to design QA.",
      "about": ["Dmytro has spent eight years on SaaS, AI and e-commerce products. On a project, that means the research and workshops at the start, and the A/B tests and design QA at the end.",
