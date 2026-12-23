@@ -497,7 +497,7 @@ window.OVERSPACE = {
       var shown = refresh();
       if (status) status.textContent = shown + (shown === 1 ? " project" : " projects");
       if (picked[kind]) query.set(names[kind], picked[kind]); else query.delete(names[kind]);
-      history.replaceState(history.state, "", location.pathname + (query.toString() ? "?" + query : "") + location.hash);
+      try { history.replaceState(history.state, "", location.pathname + (query.toString() ? "?" + query : "") + location.hash); } catch (err) { /* sandboxed previews refuse this */ }
     });
   })();
 
