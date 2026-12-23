@@ -1,7 +1,8 @@
 """LinkedIn company page cover, in the Altitude look: every project, from a dot to full size.
 Run:  python3 social/linkedin-cover/build.py ["First line" "Second line"]
 Writes an editable SVG (live text) per tone into dist/; render.js turns them into PNGs.
-LinkedIn page covers are 1512 x 256. The logo covers x 45-286 from y 134 down (desktop)."""
+LinkedIn page covers are 1512 x 256. The logo covers x 45-286 from y 134 down (desktop),
+and may reach further on phones, so the text starts at 400."""
 import base64, io, math, sys
 from html import escape
 from pathlib import Path
@@ -63,5 +64,5 @@ for tone, (bg, ink, edge) in TONES.items():
     size, lead = 54, 60
     top = MID - lead * len(LINES) / 2 + 46
     o.append(f'<text font-family="Instrument Sans" font-weight="500" font-size="{size}" letter-spacing="-1.6" fill="{ink}">' +
-             "".join(f'<tspan x="340" y="{top + i * lead:.0f}">{escape(l)}</tspan>' for i, l in enumerate(LINES)) + "</text></svg>")
+             "".join(f'<tspan x="400" y="{top + i * lead:.0f}">{escape(l)}</tspan>' for i, l in enumerate(LINES)) + "</text></svg>")
     (HERE / "dist" / f"overspace-linkedin-cover-{tone}.svg").write_text("\n".join(o))
