@@ -10,7 +10,7 @@ SITE = {
     "email": "hi@overspace.co",
     "tagline": "AI-first product design agency",
     "description": "Overspace is an AI-first product design agency for startups and growing teams. AI speeds up the making, senior designers make the decisions: AI products, MVPs, SaaS and redesigns.",
-    "og_image": "og-image.png",
+    "og_image": "share.jpg",
     "social": [("LinkedIn", "https://www.linkedin.com/company/overspace/"), ("Dribbble", "https://dribbble.com/overspace")],
     "playlist": "6omi8r724zLy112spOWjuf",  # Spotify, on the contact page
 }
@@ -53,7 +53,7 @@ TESTIMONIALS = [
 TEAM = [
     {"name": "Illia Strikhar", "role": "Co-founder · Design Director", "city": "New York", "photo": "assets/team/illia.webp",
      "bio": "Designed Nifty from its first version through web, iOS, Android and Mac.",
-     "about": ["Illia has been designing products for ten years. That includes Nifty, from the first version to four platforms, and the COVID-19 exposure apps for Virginia and North Carolina. Virginia's was the first state app of its kind in the US.",
+     "about": ["Illia has been designing products for ten years. That includes Nifty, from the first version to four platforms, and the first official COVID exposure apps in the US, for Virginia and North Carolina.",
                "If you write to us, Illia is usually the one who answers."],
      "links": [("LinkedIn", "https://www.linkedin.com/in/strikhar/")]},
     {"name": "Dmytro Strykhar", "role": "Co-founder · Senior Product Designer", "city": "Barcelona", "photo": "assets/team/dmytro.webp",
@@ -77,8 +77,8 @@ PRINCIPLES = [
 # --------------------------------------------------------------------------
 # Case studies. Order = display order everywhere, and the first two are shown larger on the Work page.
 # sectors[0] = the group a project sits in under "By industry" on the Work page.
-# claim = headline of the case page, tile = caption on the Work page (falls back to claim, then title),
-# note = one more line under that caption. All three are optional. Give every figure a public source.
+# claim = headline of the case page and caption everywhere else (falls back to title), note = one more line
+# under that caption on the Work page. Both are optional. Give every figure a public source.
 # cover also needs a copy 480px wide next to it, called cover-480.webp. Paths are relative to the site root,
 # "pos" is where the cover is cropped from.
 # --------------------------------------------------------------------------
@@ -161,12 +161,10 @@ CASES = [
         "slug": "covid-apps",
         "client": "SpringML",
         "name": "COVIDWISE & SlowCOVIDNC",
-        "title": "Two states, one job: tell people they were exposed",
-        # First: https://www.nbcnews.com/tech/tech-news/virginia-launches-first-us-app-using-apple-google-coronavirus-notifica-rcna68
+        "title": "The first official COVID exposure apps in the US",
+        # The phrase "first official COVID exposure apps" is Illia's, for both apps. Virginia's was the first in the country: https://www.nbcnews.com/tech/tech-news/virginia-launches-first-us-app-using-apple-google-coronavirus-notifica-rcna68
         # 2.5M, app and iPhone Express together: https://www.vdh.virginia.gov/?p=4905
         # North Carolina was not second: Alabama, North Dakota, Wyoming and Nevada launched in between.
-        "claim": "The first official COVID exposure app in the US",
-        "tile": "COVID apps for Virginia and North Carolina",
         "note": "More than 2.5 million Virginians were using COVIDWISE by January 2022.",
         "industry": "Health & public sector",
         "sectors": ["Health & wellbeing"],
@@ -174,10 +172,10 @@ CASES = [
         "platform": "iOS, Android",
         "services": "App design, flows, illustration",
         "url": "",
-        "summary": "The first state COVID-19 exposure notification app in the US, for Virginia, and its sibling for North Carolina. People had to understand and trust them within about thirty seconds.",
+        "summary": "The first official COVID exposure apps in the US: COVIDWISE for Virginia and SlowCOVIDNC for North Carolina. People had to understand and trust them within about thirty seconds.",
         "cover": "assets/work/covid-apps/covidwise-hero-dark.webp", "pos": "center 40%",
         "stats": [
-            {"num": "1st", "text": "State exposure notification app in the US: COVIDWISE."},
+            {"num": "1st", "text": "Official COVID exposure apps in the US, for Virginia and North Carolina."},
             {"num": "300k+", "text": "COVIDWISE downloads in the first week."},
             {"num": "2.5M+", "text": "Virginians using COVIDWISE by January 2022, per the state."},
         ],

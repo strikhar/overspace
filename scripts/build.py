@@ -144,7 +144,7 @@ def head(title, desc, r, path, level):
 <meta property="og:image" content="{og_img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Overspace, AI-first product design agency">
+<meta property="og:image:alt" content="AI-first product design, with human judgment. Six app screens designed by Overspace.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{E(title)}">
 <meta name="twitter:description" content="{E(desc)}">
@@ -169,7 +169,7 @@ def tile(c, r, level, slug):
     note = f'<small>{E(c["note"])}</small>' if c.get("note") else ""
     return (f'<a class="t" href="{r}work/{c["slug"]}.html" data-slug="{c["slug"]}" data-sector="{E(c["sectors"][0])}">'
             f'<img src="{r}{small}" srcset="{r}{small} 480w, {r}{c["cover"]} {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="" style="object-position:{c["pos"]}" decoding="async">'
-            f'<span class="cap"><b>{E(name(c))}</b> <span>{E(c.get("tile") or c.get("claim") or c["title"])}</span>{note}</span></a>')
+            f'<span class="cap"><b>{E(name(c))}</b> <span>{E(c.get("claim") or c["title"])}</span>{note}</span></a>')
 
 
 def mail():
@@ -327,7 +327,7 @@ def build_case(i, c):
 {opening(c.get("claim") or c["title"], c["summary"], "chead")}
 {f'<dl class="stats">{stats}</dl>' if stats else ""}<dl class="facts">{facts}</dl>
 {blocks(c["blocks"], r)}{quotes}{section("Services in this project", services_list(used, r)) if used else ""}
-<p class="next"><span>Next project</span><a href="{nxt["slug"]}.html">{E(nxt["title"])}</a></p><p class="up"><a href="index.html">All projects</a></p>""",
+<p class="next"><span>Next project</span><a href="{nxt["slug"]}.html">{E(nxt.get("claim") or nxt["title"])}</a></p><p class="up"><a href="index.html">All projects</a></p>""",
          ld_json(case_ld(c), crumbs_ld(("Work", "work/"), (name(c), f"work/{c['slug']}.html"))), "work", c["slug"])
 
 

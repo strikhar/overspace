@@ -58,6 +58,11 @@ python3 scripts/serve.py   # then open http://localhost:4190
 `favicon.svg` is the logo in black, and turns white when the device is in dark mode. Browsers that can't show it get
 `favicon.ico`, a white logo on a black tile. `apple-touch-icon.png` is for phone home screens.
 
+## Share image
+
+`share.jpg` (1200 x 630) is what chat apps show when someone shares any page. Give a new version a new file name in
+`SITE["og_image"]`, because chat apps keep the old picture for a while.
+
 ## Left from the previous design
 
 `assets/css/{site,orbit,versions,logo,edge}.css` and `assets/js/{site,console,edge,tweaks}.js` are no longer used by any page.
