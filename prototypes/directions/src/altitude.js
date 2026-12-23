@@ -1,9 +1,11 @@
 /* Altitude. The same 19 pictures stay on the page the whole time. Each view only gives
    them new places and sizes, so moving between pages reads as going up or down. */
 dirs.altitude = (() => {
-  let root, sky, text, tiles, sheet, raf = 0, level = '', spin = 0, settled = 0, hold = false, slugNow = '', turn = 0, pull = 0, labels = [], rects = [];
-  const steps = ['far', 'home', 'map', 'street', 'work'];
+  let root, sky, text, tiles, sheet, raf = 0, level = '', spin = 0, settled = 0, hold = false, slugNow = '', turn = 0, pull = 0, pick = '', rects = [];
+  const steps = ['far', 'home', 'street', 'work'];
   const N = D.cases.length, W = () => root.clientWidth, topY = () => $('.top', root).offsetHeight, bar = () => $('#switch').offsetHeight, H = () => innerHeight - bar();
+  const order = D.cases.map((c, i) => i).sort((a, b) => rank(a) - rank(b)); // the work page starts with the biggest projects
+  function rank(i) { const k = D.order.indexOf(D.cases[i].slug); return k < 0 ? 99 + i : k; }
   const person = s => D.team.find(t => t.id === s);
 
   /* ---- Preview choices: the line under the headline, light or dark. Remembered in this browser. ---- */
@@ -29,22 +31,20 @@ dirs.altitude = (() => {
     const s = (slim ? 46 : Math.min(96, w * .062)) * (inner ? 1 : .74);
     return { x: w / 2 + Math.cos(a) * rx - s / 2, y: topY() + h / 2 + Math.sin(a) * ry - s / 2, w: s, h: s, r: s / 2 };
   };
-  const byIndustry = D.sectors.map(s => [s, D.cases.filter(c => c.sectors[0] === s)]).filter(g => g[1].length);
   const plan = {
     far: () => ({ h: H(), at: i => ({ x: W() / 2 - 2 + Math.cos(i) * 2, y: H() * .46 + Math.sin(i) * 2, w: 3, h: 3, r: 2 }) }),
     home: () => ({ h: H(), at: orbit }),
-    map() {
-      const w = W(), slim = w < 700, m = 24, cols = slim ? 1 : w < 1100 ? 2 : 4, cw = (w - m * 2 - (cols - 1) * 24) / cols, per = slim ? 3 : 2, tw = (cw - 6 * (per - 1)) / per, th = tw * .72, pos = {}, y = Array(cols).fill(topY() + 150); labels = [];
-      byIndustry.forEach(([s, list]) => {
-        const c = y.indexOf(Math.min(...y)), x = m + c * (cw + 24); labels.push([s, x, y[c]]);
-        list.forEach((p, i) => pos[p.slug] = { x: x + (i % per) * (tw + 6), y: y[c] + 32 + Math.floor(i / per) * (th + 6), w: tw, h: th, r: 3 });
-        y[c] += 32 + Math.ceil(list.length / per) * (th + 6) + 56;
+    street() { // one wide, two halves, then a grid. With an industry picked, everything is the same size.
+      const w = W(), m = 24, gap = 24, full = w - m * 2, cols = w < 700 ? 1 : w < 1200 ? 2 : 3, list = order.filter(i => !pick || D.cases[i].sectors.includes(pick)), pos = {};
+      let y = topY() + leadHeight() + 28, x = 0;
+      const row = (items, n, ratio) => items.forEach((i, k) => {
+        const cw = (full - (n - 1) * gap) / n, h = cw * ratio; x = k % n;
+        pos[i] = { x: m + x * (cw + gap), y, w: cw, h, r: 6 };
+        if (x === n - 1 || k === items.length - 1) y += h + (items.slice(k - x, k + 1).some(i => D.cases[i].note) ? n === 1 && w > 700 ? 144 : 184 : 116);
       });
-      return { h: Math.max(...y) + 150, at: i => pos[D.cases[i].slug] };
-    },
-    street() {
-      const w = W(), m = 24, cols = w < 700 ? 1 : w < 1200 ? 2 : 3, gap = 24, cw = (w - m * 2 - (cols - 1) * gap) / cols, ch = cw * .72;
-      return { h: topY() + 150 + Math.ceil(N / cols) * (ch + 92) + 150, at: i => ({ x: m + (i % cols) * (cw + gap), y: topY() + 150 + Math.floor(i / cols) * (ch + 92), w: cw, h: ch, r: 5 }) };
+      if (pick || cols === 1) row(list, cols, .72);
+      else { row(list.slice(0, 1), 1, .44); row(list.slice(1, 3), 2, .62); row(list.slice(3), cols, .72); }
+      return { h: y + 110, at: i => pos[i] || { ...rects[i], o: 0 } };
     },
     work(slug) {
       const w = W(), t = topY() + 12, m = 24, h = Math.min(innerHeight * .64, (w - 48) * .62), f = D.cases.findIndex(c => c.slug === slug), o = rects[f];
@@ -61,10 +61,15 @@ dirs.altitude = (() => {
     },
   };
   const move = (t, x, y) => t.style.transform = `translate(${x}px,${y}px)`;
+  function leadHeight() { // measured before the page is shown, because the pictures move first
+    const t = text.cloneNode(); t.className = 'probe'; t.innerHTML = copy.street(); root.append(t);
+    const h = $('.work', t).offsetHeight; t.remove(); return h;
+  }
   function place(instant) {
     const p = (plan[level] || plan.page)(slugNow);
     root.style.setProperty('--H', H() + 'px'); root.classList.toggle('still', instant); if (instant) root.offsetWidth;
     tiles.forEach((t, i) => {
+      t.classList.toggle('big', !pick && order.indexOf(i) < 3);
       const r = p.at(i), o = r.o ?? 1;
       move(t, r.x, r.y); Object.assign(t.style, { width: r.w + 'px', height: r.h + 'px', borderRadius: r.r + 'px', opacity: o, pointerEvents: o === 1 ? '' : 'none' });
       if (level !== 'work') rects[i] = r; t.tabIndex = o < 1 || level === 'far' ? -1 : 0;
@@ -82,7 +87,7 @@ dirs.altitude = (() => {
 
   /* ---- Pages ---- */
   const lead = (h, p) => `<header class="lead"><h1>${h}</h1><p>${p}</p></header>`;
-  const views = on => `<a href="#altitude-map"${on === 'map' ? ' aria-current="true"' : ''}>By industry</a> <a href="#altitude-street"${on === 'street' ? ' aria-current="true"' : ''}>All projects</a>`;
+  const tags = () => `<div class="tags"><button type="button" data-pick="" aria-pressed="${!pick}">All projects</button><div>${D.sectors.map(n => `<button type="button" data-pick="${n}" aria-pressed="${pick === n}">${n}</button>`).join('')}</div></div>`;
   const foot = `<footer class="foot">${mail()}${clocks()}</footer>`;
   const zone = { 'New York': 'America/New_York', Barcelona: 'Europe/Madrid' };
   const where = t => `<span class="tag">${t.city} <time data-tz="${zone[t.city]}"></time></span>`;
@@ -97,10 +102,9 @@ dirs.altitude = (() => {
   let playing = player;
   const copy = {
     far: () => `<p class="far">All ${N} projects are in that dot.</p>`,
-    home: () => `<div class="center"><h1>AI-first product design, with human judgment</h1><p>${lines[opt.text]}</p><a class="go" href="#altitude-map">Explore our work</a></div>${clocks()}`,
-    map: () => lead('Work', views('map')) + labels.map(l => `<h2 class="lab" style="left:${l[1]}px;top:${l[2]}px">${l[0]}</h2>`).join('') + foot,
-    street: () => lead('Work', views('street')) + foot,
-    work: c => `<header class="chead"><h1>${c.title}</h1><p>${c.summary}</p></header><dl class="facts">${facts(c)}</dl>${stats(c)}${blocks(c)}<p class="next"><span>Next project</span><a href="#altitude-work-${after(c).slug}">${after(c).title}</a></p><p class="up"><a href="#altitude-street">All projects</a></p>${foot}`,
+    home: () => `<div class="center"><h1>AI-first product design, with human judgment</h1><p>${lines[opt.text]}</p><a class="go" href="#altitude-street">Explore our work</a></div>${clocks()}`,
+    street: () => `<header class="work"><h1>We designed the first official COVID exposure app in the US</h1><p>It was Virginia’s. We designed North Carolina’s too. Seated, where we worked on concert presales, counts 30 million fans, and 20,000 teams have used Nifty.</p>${tags()}</header>${foot}`,
+    work: c => `<header class="chead"><h1>${c.claim || c.title}</h1><p>${c.summary}</p></header>${stats(c)}<dl class="facts">${facts(c)}</dl>${blocks(c)}<p class="next"><span>Next project</span><a href="#altitude-work-${after(c).slug}">${after(c).title}</a></p><p class="up"><a href="#altitude-street">All projects</a></p>${foot}`,
     services: () => `${lead('Services', 'We design the product, and your engineers build it.')}<ul class="svc">${D.services.map(s => `<li><h2>${s.name}</h2><p>${s.text}</p></li>`).join('')}</ul>${foot}`,
     studio: () => `${lead('Studio', 'The people you meet on the first call are the ones who design your product.')}<div class="team">${D.team.map(t => `<a href="#altitude-studio-${t.id}" data-card="${t.id}"><span class="shot">${img(t.photo, '')}${where(t)}</span><h2>${t.name}</h2><p>${t.role.split(' · ')[1]}</p><p>${t.bio}</p></a>`).join('')}</div><footer class="foot">${mail()}</footer>`,
     contact: () => `<header class="hello"><h1>Say hello</h1>${mail()}<p><a href="#altitude-studio-illia">Illia</a> usually answers. We take on four projects a month, and the next slot opens in mid-January.</p></header>${moons}<section class="play"><h2>What we’re listening to</h2>${playing}</section>${clocks()}`,
@@ -146,7 +150,7 @@ dirs.altitude = (() => {
     if (!first && who && (level === 'studio' || level === 'contact')) { openSheet(who); return; }
     if (sheet.open) { closeSheet(); if (p === level) return; }
     const n = ++turn, c = p === 'work' ? bySlug(s) : null, came = level, was = slugNow;
-    if (p === 'work' && !c) p = 'street'; if (!copy[p]) p = 'home';
+    if (p === 'work' && !c || p === 'map') p = 'street'; if (!copy[p]) p = 'home';
     text.classList.add('leave');
     if (first && p === 'work') { level = 'street'; place(true); }
     if (!first) { // jump the scroll and shift the pictures by the same amount, so nothing moves on screen
@@ -167,17 +171,18 @@ dirs.altitude = (() => {
     text.innerHTML = copy[p](c); text.classList.remove('leave'); tick(); if (!first) text.focus({ preventScroll: true });
     if (who) { await wait(first ? 200 : 500); if (n === turn) openSheet(who); }
   }
-  const re = () => { place(true); if (level === 'map') text.innerHTML = copy.map(); };
+  const re = () => place(true);
+  function choose(name) { pick = name; $$('[data-pick]', text).forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === pick)); place(false); }
   function step(d) {
     const i = steps.indexOf(level); if (i < 0) { location.hash = '#altitude'; return; }
-    const k = steps[Math.max(0, Math.min(4, i + d))]; if (k === level) return;
+    const k = steps[Math.max(0, Math.min(steps.length - 1, i + d))]; if (k === level) return;
     location.hash = k === 'home' ? '#altitude' : k === 'work' ? `#altitude-work-${slugNow || 'giftly'}` : '#altitude-' + k;
   }
 
   return {
     mount(app) {
       root = app; rects = [];
-      app.innerHTML = `<div class="top"><a class="home" href="#altitude" aria-label="Overspace home"><i class="mark"></i></a><nav aria-label="Main"><a href="#altitude-street">Work</a><a href="#altitude-services">Services</a><a href="#altitude-studio">Studio</a><a href="#altitude-contact">Contact</a></nav></div><div class="sky">${D.cases.map(c => `<a class="t" href="#altitude-work-${c.slug}" aria-label="${c.client}: ${c.title}">${img(c.cover, '', `style="object-position:${c.pos}"`)}<span class="cap"><b>${c.client}</b>${c.title}</span></a>`).join('')}</div><main tabindex="-1"></main><a class="planet" href="#altitude-contact"><span>The next opening is mid-January</span></a><dialog class="who" aria-labelledby="who"></dialog>`;
+      app.innerHTML = `<div class="top"><a class="home" href="#altitude" aria-label="Overspace home"><i class="mark"></i></a><nav aria-label="Main"><a href="#altitude-street">Work</a><a href="#altitude-services">Services</a><a href="#altitude-studio">Studio</a><a href="#altitude-contact">Contact</a></nav></div><div class="sky">${D.cases.map(c => `<a class="t" href="#altitude-work-${c.slug}" aria-label="${c.client}: ${c.title}">${img(c.cover, '', `style="object-position:${c.pos}"`)}<span class="cap"><b>${c.client}</b><span>${c.tile}</span>${c.note ? `<small>${c.note}</small>` : ''}</span></a>`).join('')}</div><main tabindex="-1"></main><a class="planet" href="#altitude-contact"><span>The next opening is mid-January</span></a><dialog class="who" aria-labelledby="who"></dialog>`;
       sky = $('.sky', app); text = $('main', app); tiles = $$('.t', app); sheet = $('dialog', app);
       const o = document.createElement('div'); o.id = 'opts';
       o.innerHTML = `<label>Description <select>${lines.map((t, i) => `<option value="${i}">${t}</option>`).join('')}</select></label><button type="button"></button>`;
@@ -186,6 +191,7 @@ dirs.altitude = (() => {
       const shut = () => location.hash = '#altitude-' + level;
       sheet.oncancel = e => { e.preventDefault(); shut(); }; sheet.onclick = e => { if (e.target === sheet && !sheet.classList.contains('moving') || e.target.closest('.shut')) shut(); };
       $('.home', app).onclick = e => { if (level === 'home') { e.preventDefault(); location.hash = '#altitude-far'; } }; // home, from home: one step further out
+      text.onclick = e => { const b = e.target.closest('[data-pick]'); if (b) choose(b.dataset.pick); };
       const outer = () => level === 'home' || level === 'far';
       app.onwheel = e => { if (!outer() || performance.now() < settled) return; pull = Math.max(0, pull + e.deltaY); if (pull > 160) { pull = 0; step(1); } };
       app.ontouchstart = e => pull = e.touches[0].clientY;

@@ -9,6 +9,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import content as c
+from positioning import BIG, ORDER
 
 DIST = HERE / "dist"
 if DIST.exists():  # keep the folder itself, a local server may be running in it
@@ -31,20 +32,22 @@ def put(src):
 
 cases = []
 for x in c.CASES:
+    big = BIG.get(x["slug"], {})
     cases.append({
-        "slug": x["slug"], "client": x.get("name", x["client"]), "title": x["title"], "summary": x["summary"],
+        "slug": x["slug"], "client": big.get("client", x.get("name", x["client"])), "title": x["title"], "summary": x["summary"],
         "industry": x["industry"], "sectors": x["sectors"], "on": x["on"],
         "year": x.get("year", "").replace(" — ", " to "),
         "platform": x["platform"], "services": x["services"],
         "cover": put(x["cover"]), "pos": x["pos"], "thumb": put(x["cover"]),
         "frames": [put(f) + [p] for f, p in x["frames"]],
-        "stats": x.get("stats", []),
-        "blocks": [{"title": b["title"], "paras": b.get("paras", []), "points": b.get("points", []),
+        "claim": big.get("claim", ""), "tile": big.get("tile", big.get("claim", x["title"])), "note": big.get("note", ""),
+        "stats": [{"num": n, "text": t} for n, t in big["stats"]] if "stats" in big else x.get("stats", []),
+        "blocks": [{"title": b["title"], "paras": big.get("paras", {}).get(b["title"], b.get("paras", [])), "points": b.get("points", []),
                     "figs": [{"img": put(f["src"]), "cap": f["cap"], "half": f.get("half", False)} for f in b.get("figs", [])]}
                    for b in x["blocks"]],
     })
 data = {
-    "email": c.SITE["email"], "cases": cases,
+    "email": c.SITE["email"], "cases": cases, "order": ORDER,
     "sectors": [i["name"] for i in c.INDUSTRIES],
     "services": [{k: s[k] for k in ("name", "text", "chips", "page")} for s in c.SERVICES],
     "process": c.PROCESS, "principles": c.PRINCIPLES,
