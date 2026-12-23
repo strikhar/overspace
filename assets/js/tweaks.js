@@ -12,14 +12,13 @@
   var doc = document.documentElement;
 
   var GROUPS = [
-    { key: "work", label: "Projects", def: "list", opts: [["list", "List"], ["map", "Map"], ["grid", "Grid"], ["piles", "Piles"], ["now", "Live today"]],
-      note: { list: "Every project, industry and platform readable at once. Point at a row to see it.",
-              map: "All 19 projects, placed by industry and platform.",
-              grid: "Nine cards, with the industry and platform above each screenshot.",
-              piles: "Today's piles, with labels on every one.",
+    { key: "work", label: "Projects", def: "list", opts: [["list", "Simple list"], ["side", "List + screenshot"], ["grid", "Grid"], ["names", "Names"], ["now", "Live today"]],
+      note: { list: "One line per project, with a small screenshot.",
+              side: "Text only, with one big screenshot that follows the pointer.",
+              grid: "A card per project.",
+              names: "All 19 names, set large. Filters fade the ones that don't match.",
               now: "What's on overspace.co now, to compare." } },
-    { key: "lead", label: "Big text", opts: [["", "Project"], ["industry", "Industry"]] },
-    { key: "plat", label: "Platform", opts: [["", "Icon + word"], ["full", "Full detail"], ["icon", "Icon only"]] },
+    { key: "filters", label: "Filters", opts: [["", "Buttons"], ["text", "Plain text"]] },
     { key: "v", label: "Version", def: "bold", opts: [["bold", "Bold"], ["calm", "Calm"], ["warm", "Warm"], ["orbit", "Orbit"], ["base", "Original"]],
       note: { base: "The first redesign: Newsreader Light, centred hero, starfield.",
               calm: "After COLLINS: serif 72px, tracking −2%, wide 98px margins, 0.7–0.8s ease-out.",
@@ -45,6 +44,10 @@
   function write(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
 
   var state = read();
+  // Forget saved choices that are no longer on offer.
+  GROUPS.forEach(function (g) {
+    if (state[g.key] && !g.opts.some(function (o) { return o[0] === state[g.key]; })) { delete state[g.key]; write(state); }
+  });
   if (preview && state.min === undefined && matchMedia("(max-width: 600px)").matches) state.min = true;
   var params = new URLSearchParams(location.search);
   if (params.has("tweaks")) { state.show = params.get("tweaks") !== "0"; write(state); }
@@ -76,11 +79,6 @@
     document.body.appendChild(el);
 
     function sync() {
-      // Big text and Platform change the List, Grid and Piles only.
-      var fixed = state.work === "map" || state.work === "now";
-      ["lead", "plat"].forEach(function (k) {
-        el.querySelectorAll('[data-key="' + k + '"] button').forEach(function (b) { b.disabled = fixed; });
-      });
       GROUPS.forEach(function (g) {
         var cur = state[g.key] || (g.def || "");
         el.querySelectorAll('[data-key="' + g.key + '"] button').forEach(function (b) {

@@ -297,22 +297,32 @@ window.OVERSPACE = {
   })();
 
   /* ------------------------------------------------------------------
-     Projects as a list: the screenshot beside it follows the row in hand.
+     Home page projects: the screenshot beside the list follows the row in
+     hand. Filtering, or the button under the list, brings out the rest.
      ------------------------------------------------------------------ */
-  (function wlist() {
-    var root = $(".wlist");
+  (function picks() {
+    var root = $(".picks");
     if (!root) return;
-    var rows = $$(".wrow", root), shots = $$(".wlist__shot", root);
-    function show(e) {
-      var row = e.target.closest(".wrow");
-      if (!row) return;
-      rows.forEach(function (el, k) {
+    var items = $$(".pick", root), shots = $$(".picks__shot", root), all = $(".picks__all", root);
+    function show(row) {
+      items.forEach(function (el, k) {
         el.classList.toggle("is-on", el === row);
         shots[k].classList.toggle("is-on", el === row);
       });
     }
-    root.addEventListener("pointerover", show);
-    root.addEventListener("focusin", show);
+    function hand(e) { var row = e.target.closest(".pick"); if (row) show(row); }
+    root.addEventListener("pointerover", hand);
+    root.addEventListener("focusin", hand);
+    all.addEventListener("click", function () {
+      root.classList.add("is-all");
+      // The button is about to go: move on to the first project it revealed.
+      var next = $(".pick.is-extra a", root);
+      if (next) next.focus({ preventScroll: true });
+    });
+    document.addEventListener("os:filter", function (e) {
+      root.classList.toggle("is-filtered", e.detail);
+      show(items.filter(function (el) { return !el.classList.contains("is-hidden"); })[0]);
+    });
   })();
 
   /* ------------------------------------------------------------------
@@ -477,7 +487,7 @@ window.OVERSPACE = {
   (function filters() {
     var bar = $(".filters");
     if (!bar) return;
-    var items = $$(".work-item"), buttons = $$("button", bar), status = $("[data-filter-status]", bar);
+    var items = $$(".work-item, .pick"), buttons = $$("button", bar), status = $("[data-filter-status]", bar);
     var picked = { on: "", sectors: "" };
     function has(it, kind, value) { return !value || it.getAttribute("data-" + kind).split("|").indexOf(value) !== -1; }
     function fits(it, on, sectors) { return has(it, "on", on) && has(it, "sectors", sectors); }
@@ -498,6 +508,7 @@ window.OVERSPACE = {
         b.disabled = !n && !on;
         $("sup", b).textContent = n;
       });
+      document.dispatchEvent(new CustomEvent("os:filter", { detail: !!(picked.on || picked.sectors) }));
       return shown;
     }
     // The choice is kept in the address, so Back from a case study returns to the same list.
