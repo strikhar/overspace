@@ -170,7 +170,7 @@ def orbit(r):
     """Orbit version hero: case studies circle a dotted planet (drawn by console.js)."""
     cards = "".join(
         f'<a class="orbit__card" href="{r}work/{c["slug"]}.html" data-name="{E(c.get("name", c["client"]))}" data-title="{E(c["title"])}" aria-label="{E(c.get("name", c["client"]))} case study" draggable="false"><img src="{r}{c["frames"][0][0]}" style="object-position:{c["frames"][0][1]}" alt="" loading="lazy" decoding="async" draggable="false"></a>'
-        for c in C.CASES)
+        for c in C.CASES[:C.HOME_CASES])
     first = C.CASES[0]
     return f"""<div class="orbit" role="group" aria-label="Case studies in orbit">
     <canvas aria-hidden="true"></canvas>
@@ -279,10 +279,10 @@ def icon(d):
 
 
 def prints(r):
-    """Every project, each a set of three whole screenshots that waits in a
+    """The first HOME_CASES projects, each a set of three whole screenshots that waits in a
     pile under the table. Picking a pile deals it out (prints() in site.js)."""
     items, piles = [], []
-    for k, c in enumerate(C.CASES):
+    for k, c in enumerate(C.CASES[:C.HOME_CASES]):
         name = E(c.get("name", c["client"]))
         on, yes = (" is-on", "true") if k == 0 else ("", "false")
         shots = []
@@ -487,16 +487,16 @@ def build_home():
 # ---------------------------------------------------------------------------
 def build_work_index():
     r = "../"
-    tags = []
-    for c in C.CASES:
-        for t in c["tags"]:
-            if t not in tags:
-                tags.append(t)
-    count = {t: sum(t in c["tags"] for c in C.CASES) for t in tags}
-    filters = f'<button type="button" data-filter="all" aria-pressed="true">All<sup>{len(C.CASES)}</sup></button>' + "".join(
-        f'<button type="button" data-filter="{E(t)}" aria-pressed="false">{E(t)}<sup>{count[t]}</sup></button>' for t in tags)
+    def row(kind, label, names):
+        """One row of filters. Counts are kept up to date by filters() in site.js."""
+        def btn(value, text, n, on):
+            return f'<button type="button" data-kind="{kind}" data-value="{E(value)}" aria-pressed="{on}">{E(text)}<sup>{n}</sup></button>'
+        n = {v: sum(v in c[kind] for c in C.CASES) for v in names}
+        buttons = btn("", "All", len(C.CASES), "true") + "".join(btn(v, v, n[v], "false") for v in names if n[v])
+        return f'<div class="filters__row" role="group" aria-label="{label}"><span class="label">{label}</span><div class="filters__set">{buttons}</div></div>'
+    filters = row("on", "Platform", ["Web", "Mobile"]) + row("sectors", "Industry", [i["name"] for i in C.INDUSTRIES])
     items = "".join(
-        f'''<article class="work-item reveal" data-tags="{E("|".join(c["tags"]))}">
+        f'''<article class="work-item reveal" data-on="{E("|".join(c["on"]))}" data-sectors="{E("|".join(c["sectors"]))}">
       <a href="{c["slug"]}.html">
         <div class="work-item__media img-reveal" data-cursor="View case">{live(c, r)}</div>
         <div class="work-item__meta"><div><h3>{E(c.get("name", c["client"]))}</h3><p>{E(c["title"])}</p></div><span class="label">{E(c["industry"])}</span></div>
@@ -515,7 +515,7 @@ def build_work_index():
 </section>
 <section style="padding-bottom:clamp(96px,12vw,180px)">
   <div class="wrap">
-    <div class="filters reveal" role="group" aria-label="Filter case studies">{filters}</div>
+    <div class="filters reveal">{filters}<p class="sr-only" role="status" data-filter-status></p></div>
     <div class="work-grid">{items}</div>
   </div>
 </section>
@@ -549,6 +549,7 @@ def build_case(i, c):
         blocks.append(f'''<div class="case-block"><p class="label reveal">{E(b["label"])}</p><div class="case-block__body"><h2 class="h3 reveal">{E(b["title"])}</h2><div class="reveal" style="--d:.1s">{paras}</div>{pts}</div></div>{figs}''')
 
     live_link = f'<a class="link-u" href="{c["url"]}" target="_blank" rel="noopener">{E(c["url"].replace("https://", "").replace("www.", ""))} &nearr;</a>' if c.get("url") else "&mdash;"
+    when = f'<div><dt class="label">Year &middot; Live</dt><dd>{E(c["year"])} &middot; {live_link}</dd></div>' if c.get("year") else ""
     page = head(f"{name}: {c['title']} | Overspace", c["summary"], r, f"work/{c['slug']}.html")
     page += "<body>\n" + nav(r, "work")
     page += f"""<main id="main">
@@ -563,7 +564,7 @@ def build_case(i, c):
       <div><dt class="label">Industry</dt><dd>{E(c["industry"])}</dd></div>
       <div><dt class="label">Services</dt><dd>{E(c["services"])}</dd></div>
       <div><dt class="label">Platform</dt><dd>{E(c["platform"])}</dd></div>
-      <div><dt class="label">Year &middot; Live</dt><dd>{E(c["year"])} &middot; {live_link}</dd></div>
+      {when}
     </dl>
   </div>
 </section>

@@ -458,16 +458,46 @@ window.OVERSPACE = {
   (function filters() {
     var bar = $(".filters");
     if (!bar) return;
-    var items = $$(".work-item");
-    $$("button", bar).forEach(function (b) {
-      b.addEventListener("click", function () {
-        var f = b.getAttribute("data-filter");
-        $$("button", bar).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        items.forEach(function (it) {
-          var tags = (it.getAttribute("data-tags") || "").split("|");
-          it.classList.toggle("is-hidden", f !== "all" && tags.indexOf(f) === -1);
-        });
+    var items = $$(".work-item"), buttons = $$("button", bar), status = $("[data-filter-status]", bar);
+    var picked = { on: "", sectors: "" };
+    function has(it, kind, value) { return !value || it.getAttribute("data-" + kind).split("|").indexOf(value) !== -1; }
+    function fits(it, on, sectors) { return has(it, "on", on) && has(it, "sectors", sectors); }
+    function refresh() {
+      var shown = 0;
+      items.forEach(function (it) {
+        var ok = fits(it, picked.on, picked.sectors);
+        it.classList.toggle("is-hidden", !ok);
+        if (ok) shown++;
       });
+      // Each count says what you would see after pressing that button, so no choice ends on an empty page.
+      buttons.forEach(function (b) {
+        var kind = b.getAttribute("data-kind"), value = b.getAttribute("data-value"), on = picked[kind] === value;
+        var n = items.filter(function (it) {
+          return kind === "on" ? fits(it, value, picked.sectors) : fits(it, picked.on, value);
+        }).length;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.disabled = !n && !on;
+        $("sup", b).textContent = n;
+      });
+      return shown;
+    }
+    // The choice is kept in the address, so Back from a case study returns to the same list.
+    var query = new URLSearchParams(location.search);
+    var names = { on: "platform", sectors: "industry" };
+    Object.keys(names).forEach(function (kind) {
+      var want = query.get(names[kind]);
+      if (want && buttons.some(function (b) { return b.getAttribute("data-kind") === kind && b.getAttribute("data-value") === want; })) picked[kind] = want;
+    });
+    if (!refresh()) { picked.on = picked.sectors = ""; refresh(); }
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      var kind = b.getAttribute("data-kind");
+      picked[kind] = b.getAttribute("data-value");
+      var shown = refresh();
+      if (status) status.textContent = shown + (shown === 1 ? " project" : " projects");
+      if (picked[kind]) query.set(names[kind], picked[kind]); else query.delete(names[kind]);
+      history.replaceState(history.state, "", location.pathname + (query.toString() ? "?" + query : "") + location.hash);
     });
   })();
 
