@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Overspace — work-options.css
+   Ways to show the projects on the home page, picked with data-work on <html>
+   (tweaks.js): list (default) | map | grid | piles | now.
+   data-lead  (unset = project name) | industry : which one is set large
+   data-plat  (unset = icon and word) | full | icon
+   ========================================================================== */
+.wlist, .wgrid, .wmap, .tags, .on__full { display: none; }
+html:not([data-work]) .wlist, html[data-work="list"] .wlist { display: grid; }
+html:not([data-work]) .prints, html:is([data-work="list"], [data-work="grid"], [data-work="map"]) .prints { display: none; }
+html[data-work="grid"] .wgrid { display: grid; }
+html[data-work="map"] .wmap { display: block; }
+
+/* ---------- Labels ---------- */
+.on { display: inline-flex; align-items: center; gap: 7px; }
+.on__icons { display: inline-flex; gap: 3px; flex: none; }
+.on svg { display: block; }
+html[data-plat="full"] .on__full { display: inline; }
+html[data-plat="full"] .on__short { display: none; }
+html[data-plat="icon"] .on__short { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- List ---------- */
+.wlist { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 3.4vw, 52px); align-items: stretch; }
+.wlist__side { position: relative; border-radius: var(--radius); background: var(--bg-2); overflow: hidden; }
+.wlist__shot { position: absolute; inset: clamp(14px, 1.8vw, 28px); display: grid; place-items: center; opacity: 0; transform: scale(.985); transition: opacity .3s var(--ease), transform .6s var(--ease); }
+.wlist__shot.is-on { opacity: 1; transform: none; }
+.wlist__shot img { width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; border-radius: clamp(6px, .8vw, 12px); box-shadow: 0 0 0 1px var(--line); }
+.wlist__head, .wrow { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, .75fr); gap: 20px; align-items: center; }
+.wlist__head { padding-bottom: 12px; }
+.wlist li { border-top: 1px solid var(--line); }
+.wlist li:last-child { border-bottom: 1px solid var(--line); }
+.wrow { min-height: 60px; padding: 10px 0; font-size: 16px; line-height: 1.25; letter-spacing: -.02em; transition: color .25s; }
+.wrow__img { display: none; }
+.wrow__name { font-family: var(--serif); font-size: clamp(21px, 1.85vw, 28px); line-height: 1.1; letter-spacing: -.04em; }
+@media (hover: hover) and (min-width: 861px) {
+  .wlist ul:hover .wrow:not(.is-on) { color: var(--muted); }
+}
+html[data-lead="industry"] .wrow .ind { order: -1; font-family: var(--serif); font-size: clamp(21px, 1.85vw, 28px); line-height: 1.1; letter-spacing: -.04em; }
+html[data-lead="industry"] .wrow__name { font: inherit; letter-spacing: inherit; }
+html[data-lead="industry"] .wlist__head span:nth-child(2) { order: -1; }
+
+/* ---------- Grid ---------- */
+.wgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4vw, 60px) clamp(12px, 1.4vw, 20px); }
+.wcard { display: flex; flex-direction: column; min-width: 0; }
+.wcard__top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 10px; font-size: 16px; line-height: 1.25; letter-spacing: -.02em; }
+.wcard__top .on { flex: 0 1 auto; }
+.wcard__img { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 6%; border-radius: var(--radius); background: var(--bg-2); overflow: hidden; }
+.wcard__img img { width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; border-radius: clamp(6px, .8vw, 12px); box-shadow: 0 0 0 1px var(--line); transition: transform .6s var(--ease); }
+.wcard:hover .wcard__img img { transform: scale(1.02); }
+.wcard__name { margin-top: 14px; font-family: var(--serif); font-size: clamp(22px, 2vw, 30px); line-height: 1.1; letter-spacing: -.04em; }
+.wcard__title { margin-top: 5px; color: var(--muted); font-size: 16px; line-height: 1.3; letter-spacing: -.02em; }
+html[data-lead="industry"] .wcard__top { align-items: flex-end; }
+html[data-lead="industry"] .wcard__top .ind { font-family: var(--serif); font-size: clamp(21px, 1.85vw, 28px); line-height: 1.1; letter-spacing: -.04em; }
+html[data-lead="industry"] .wcard__name { font: inherit; font-size: 16px; line-height: 1.3; letter-spacing: -.02em; }
+html[data-lead="industry"] .wcard__title { margin-top: 0; }
+
+/* ---------- Map ---------- */
+.wmap__row { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.6fr) minmax(0, 1.6fr) minmax(0, 1.1fr); gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); align-items: start; }
+.wmap__row:last-child { border-bottom: 1px solid var(--line); }
+.wmap__head { border-top: 0; padding: 0 0 12px; font-size: 16px; line-height: 1.25; letter-spacing: -.02em; }
+.wmap__ind { font-family: var(--serif); font-size: clamp(20px, 1.7vw, 26px); line-height: 1.1; letter-spacing: -.04em; }
+.wmap__cell { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; align-self: end; }
+.wmap__item { display: flex; flex-direction: column; gap: 7px; width: 138px; font-size: 15px; line-height: 1.2; letter-spacing: -.02em; }
+.wmap__item img { width: auto; height: auto; max-width: 138px; max-height: 96px; align-self: flex-start; border-radius: 6px; box-shadow: 0 0 0 1px var(--line); transition: transform .4s var(--ease); }
+.wmap__item:hover img { transform: translateY(-3px); }
+.wmap__item:hover .wmap__name { text-decoration: underline; text-underline-offset: 3px; }
+.wmap__on { display: none; }
+
+/* ---------- Piles, with labels ---------- */
+html[data-work="piles"] .tags { display: flex; }
+html[data-work="piles"] .prints__meta { display: none; }
+html[data-work="piles"] .prints__tags { flex-direction: column; gap: 4px; margin-bottom: 14px; }
+html[data-work="piles"] .pile__tags { flex-direction: column; align-items: center; gap: 5px; font-size: 13px; line-height: 1.2; letter-spacing: -.01em; }
+html[data-work="piles"] .pile { gap: 8px; }
+html[data-work="piles"] .pile__name { color: var(--ink); }
+html[data-work="piles"] .pile__tags svg { width: 15px; height: 15px; }
+html[data-work="piles"][data-lead="industry"] .pile__tags { order: 0; }
+html[data-work="piles"][data-lead="industry"] .pile__name { order: 1; font-size: 13px; color: inherit; }
+html[data-work="piles"][data-lead="industry"] .pile__tags .tags__ind { font-size: 15px; color: var(--ink); }
+html[data-work="piles"][data-lead="industry"] .prints__tags .tags__ind { font-family: var(--serif); font-size: clamp(22px, 2vw, 30px); line-height: 1.1; letter-spacing: -.04em; }
+html[data-work="piles"][data-lead="industry"] .prints__cap .h3 { font: inherit; letter-spacing: inherit; }
+
+@media (max-width: 1180px) {
+  .wlist { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+}
+@media (max-width: 860px) {
+  /* No pointer to follow, so each row brings its own screenshot. */
+  html .wlist { grid-template-columns: minmax(0, 1fr); }
+  .wlist__side, .wlist__head { display: none; }
+  .wrow { grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; padding: 12px 0; font-size: 15px; align-content: center; }
+  .wrow__img { display: grid; place-items: center; grid-row: 1 / span 3; order: -2; }
+  .wrow__img img { width: auto; height: auto; max-width: 104px; max-height: 78px; border-radius: 6px; box-shadow: 0 0 0 1px var(--line); }
+  .wrow > :not(.wrow__img) { grid-column: 2; }
+  .wrow { color: var(--ink); }
+  .wgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wmap__head { display: none; }
+  .wmap__row { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px 0; }
+  .wmap__cell { display: contents; }
+  .wmap__item { width: 100%; display: grid; row-gap: 4px; grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; align-items: center; font-size: 17px; }
+  .wmap__item img { max-width: 104px; max-height: 78px; grid-row: 1 / span 2; align-self: center; justify-self: center; }
+  .wmap__name { align-self: end; }
+  .wmap__on { display: block; align-self: start; font-size: 15px; }
+}
+@media (max-width: 600px) { .wgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) {
+  html :is(.wlist__shot, .wcard__img img, .wmap__item img, .wrow) { transition: none; }
+}
+
+/* The tweaks panel as a bar along the bottom, so it covers less of what it changes (review copies only) */
+.tweaks__seg button:disabled { opacity: .35; pointer-events: none; }
+@media (min-width: 1300px) {
+  .tweaks--bar { left: 50%; right: auto; bottom: 20px; width: max-content; transform: translateX(-50%); border-radius: 999px; display: flex; align-items: center; }
+  .tweaks--bar .tweaks__head { border-bottom: 0; gap: 8px; padding: 14px 6px 14px 18px; }
+  .tweaks--bar.is-min .tweaks__head { padding-right: 18px; }
+  .tweaks--bar .tweaks__body { display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 6px; }
+  .tweaks--bar .tweaks__note { display: none; }
+  .tweaks--bar .tweaks__row { display: flex; align-items: center; gap: 8px; padding-left: 12px; border-left: 1px solid rgba(0,0,0,.12); }
+  .tweaks--bar .tweaks__seg { flex-wrap: nowrap; }
+  .tweaks--bar .tweaks__foot button { padding: 5px 10px; border-radius: 999px; }
+}

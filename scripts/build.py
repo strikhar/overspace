@@ -96,10 +96,11 @@ def head(title, desc, r, path, og=None):
 <link rel="stylesheet" href="{r}{asset("assets/css/site.css")}">
 <link rel="stylesheet" href="{r}{asset("assets/css/orbit.css")}">
 <link rel="stylesheet" href="{r}{asset("assets/css/versions.css")}">
+<link rel="stylesheet" href="{r}{asset("assets/css/work-options.css")}">
 <link rel="stylesheet" href="{r}{asset("assets/css/logo.css")}">
 <link rel="stylesheet" href="{r}{asset("assets/css/edge.css")}">
 <script>document.documentElement.classList.add('js');
-(function(){{var d=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),k="os-tweaks-2",K=["v","edge","motion","hero","stars","theme","head","world","frame","cursor"],s={{}};
+(function(){{var d=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),k="os-tweaks-2",K=["v","edge","motion","hero","stars","theme","head","world","frame","cursor","work","lead","plat"],s={{}};
 function dark(){{var t=d.getAttribute("data-theme");d.classList.toggle("is-dark",t==="dark"||(t!=="light"&&m.matches))}}
 try{{s=JSON.parse(localStorage.getItem(k))||{{}};var q=new URLSearchParams(location.search);
 if(q.has("tweaks"))s.show=q.get("tweaks")!=="0";K.forEach(function(n){{if(q.has(n)){{s[n]=q.get(n);s.show=true}}}});localStorage.setItem(k,JSON.stringify(s));
@@ -278,6 +279,64 @@ def icon(d):
     return f'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="{d}"/></svg>'
 
 
+PLATFORM_ICON = {
+    "Web": '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.65" y="3.15" width="14.7" height="11.7" rx="2"/><path d="M1.65 6.6h14.7"/></svg>',
+    "Mobile": '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="4.65" y="1.65" width="8.7" height="14.7" rx="2.2"/><path d="M7.7 13.9h2.6"/></svg>',
+}
+
+
+def platform(c):
+    """Platform label. The short form matches the filters on the Work page."""
+    icons = "".join(PLATFORM_ICON[o] for o in c["on"])
+    return f'<span class="on"><span class="on__icons">{icons}</span><span class="on__short">{" + ".join(c["on"])}</span><span class="on__full">{E(c["platform"])}</span></span>'
+
+
+def tags(c, cls):
+    return f'<span class="tags {cls}"><span class="tags__ind">{E(c["industry"])}</span>{platform(c)}</span>'
+
+
+def shot(c, r, lazy=True):
+    src = c["frames"][0][0]
+    w, h = webp_size(src)
+    return f'<img src="{r}{src}" alt="" width="{w}" height="{h}"{' loading="lazy"' if lazy else ""} decoding="async" draggable="false">'
+
+
+def work_grid(r):
+    """Option: cards with the industry and platform above the screenshot."""
+    return '<div class="wgrid">' + "".join(
+        f'''<a class="wcard" href="{r}work/{c["slug"]}.html" data-cursor="View case">
+        <span class="wcard__top"><span class="ind">{E(c["industry"])}</span>{platform(c)}</span>
+        <span class="wcard__img">{shot(c, r)}</span>
+        <span class="wcard__name">{E(c.get("name", c["client"]))}</span><span class="wcard__title">{E(c["title"])}</span>
+      </a>''' for c in C.CASES[:C.HOME_CASES]) + "</div>"
+
+
+def work_list(r):
+    """Option: one row per project. The screenshot beside the list follows the row in hand."""
+    cs = C.CASES[:C.HOME_CASES]
+    rows = "".join(
+        f'''<li><a class="wrow{" is-on" if k == 0 else ""}" href="{r}work/{c["slug"]}.html"><span class="wrow__img">{shot(c, r)}</span><span class="wrow__name">{E(c.get("name", c["client"]))}</span><span class="ind">{E(c["industry"])}</span>{platform(c)}</a></li>'''
+        for k, c in enumerate(cs))
+    shots = "".join(f'<span class="wlist__shot{" is-on" if k == 0 else ""}">{shot(c, r)}</span>' for k, c in enumerate(cs))
+    return f'''<div class="wlist"><div class="wlist__side" aria-hidden="true">{shots}</div>
+      <div class="wlist__main"><div class="wlist__head label" aria-hidden="true"><span>Project</span><span>Industry</span><span>Platform</span></div><ul>{rows}</ul></div></div>'''
+
+
+def work_map(r):
+    """Option: every project on a map, industries down the side and platforms across the top."""
+    cols = [("Web", ["Web"]), ("Web + Mobile", ["Web", "Mobile"]), ("Mobile", ["Mobile"])]
+    head = "".join(f'<span class="on"><span class="on__icons">{"".join(PLATFORM_ICON[o] for o in on)}</span>{label}</span>' for label, on in cols)
+    rows = ""
+    for i in C.INDUSTRIES:
+        cells = ""
+        for label, on in cols:
+            found = [c for c in C.CASES if c["sectors"][0] == i["name"] and c["on"] == on]
+            cells += f'<div class="wmap__cell{"" if found else " is-empty"}">' + "".join(
+                f'<a class="wmap__item" href="{r}work/{c["slug"]}.html" aria-label="{E(c.get("name", c["client"]))}, {E(i["name"])}, {label}">{shot(c, r)}<span class="wmap__name">{E(c.get("name", c["client"]))}</span><span class="wmap__on">{platform(c)}</span></a>' for c in found) + "</div>"
+        rows += f'<div class="wmap__row"><h3 class="wmap__ind">{E(i["name"])}</h3>{cells}</div>'
+    return f'<div class="wmap"><div class="wmap__row wmap__head" aria-hidden="true"><span></span>{head}</div>{rows}</div>'
+
+
 def prints(r):
     """The first HOME_CASES projects, each a set of three whole screenshots that waits in a
     pile under the table. Picking a pile deals it out (prints() in site.js)."""
@@ -293,11 +352,11 @@ def prints(r):
         a, b, d = (x[1] for x in shots)
         # Shape of the two small ones stacked: lets both columns end at the same height.
         col = 1 / (1 / b + 1 / d)
-        piles.append(f'<button type="button" class="pile{on}" data-pick="{k}" aria-pressed="{yes}"><span class="pile__set">{"".join(x[0] for x in reversed(shots))}</span><span class="pile__name">{name}</span></button>')
+        piles.append(f'<button type="button" class="pile{on}" data-pick="{k}" aria-pressed="{yes}"><span class="pile__set">{"".join(x[0] for x in reversed(shots))}</span><span class="pile__name">{name}</span>{tags(c, "pile__tags")}</button>')
         items.append(f'''<article class="prints__item{on}" style="--a:{a:.4f};--r:{col:.4f};--b:{b:.4f};--d:{d:.4f}">
         <a class="prints__panel" href="{r}work/{c["slug"]}.html" aria-label="{name} case study">
           <span class="prints__set" data-cursor="View case"><span class="print prints__big">{shots[0][0]}</span><span class="prints__col"><span class="print" style="--i:1;--ar:var(--b)">{shots[1][0]}</span><span class="print" style="--i:2;--ar:var(--d)">{shots[2][0]}</span></span></span>
-          <span class="prints__cap"><span class="h3">{name}</span><span>{E(c["title"])}</span><span class="label">{E(c["industry"])}, {E(c["year"])}</span><span class="prints__more">See the case {ARROW}</span></span>
+          <span class="prints__cap">{tags(c, "prints__tags")}<span class="h3">{name}</span><span>{E(c["title"])}</span><span class="label prints__meta">{E(c["industry"])}, {E(c["year"])}</span><span class="prints__more">See the case {ARROW}</span></span>
         </a>
       </article>''')
     return f'''<div class="prints">
@@ -401,6 +460,9 @@ def build_home():
   <div class="wrap">
     <div class="work__head"><h2 class="h1 split">{lines("Selected <em>work</em>")}</h2><a class="btn btn--ghost" href="work/index.html">All projects {ARROW}</a></div>
     {prints(r)}
+    {work_list(r)}
+    {work_grid(r)}
+    {work_map(r)}
   </div>
 </section>
 

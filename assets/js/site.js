@@ -297,6 +297,25 @@ window.OVERSPACE = {
   })();
 
   /* ------------------------------------------------------------------
+     Projects as a list: the screenshot beside it follows the row in hand.
+     ------------------------------------------------------------------ */
+  (function wlist() {
+    var root = $(".wlist");
+    if (!root) return;
+    var rows = $$(".wrow", root), shots = $$(".wlist__shot", root);
+    function show(e) {
+      var row = e.target.closest(".wrow");
+      if (!row) return;
+      rows.forEach(function (el, k) {
+        el.classList.toggle("is-on", el === row);
+        shots[k].classList.toggle("is-on", el === row);
+      });
+    }
+    root.addEventListener("pointerover", show);
+    root.addEventListener("focusin", show);
+  })();
+
+  /* ------------------------------------------------------------------
      Zoom — any screenshot on a case page opens full screen. Click again
      (or +) for full size, drag to move around, arrows or swipe for the next.
      ------------------------------------------------------------------ */
