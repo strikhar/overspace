@@ -6,39 +6,33 @@ dirs.altitude = (() => {
   const N = D.cases.length, W = () => root.clientWidth, topY = () => $('.top', root).offsetHeight, bar = () => $('#switch').offsetHeight, H = () => innerHeight - bar();
   const person = s => D.team.find(t => t.id === s);
 
-  /* ---- Preview choices: tagline, capacity, light or dark. Remembered in this browser. ---- */
-  const taglines = [
-    'Product design by a few stubborn humans and a lot of AI',
-    'Made with AI. Argued over by humans.',
-    'Designed by people who talk to AI all day',
-    'Fluent in AI. Fussy about design.',
-    'AI-first product design, with human judgment',
+  /* ---- Preview choices: the line under the headline, light or dark. Remembered in this browser. ---- */
+  const lines = [
+    'For startups and growing teams. We probably have opinions about your onboarding.',
+    'For startups and growing teams.',
+    'Three designers, a lot of AI, and one long argument about your onboarding.',
   ];
-  const caps = { slot: 'Open slot', horizon: 'Horizon', glass: 'Glass bar', edge: 'Side tab' };
-  const opt = { tone: 'dark', cap: 'slot', line: 0 };
-  try { Object.assign(opt, JSON.parse(localStorage.altitude || '{}')); } catch { }
-  const tagline = () => taglines[opt.line].replace('. ', '.<br>'); // two sentences, two lines
+  const opt = { tone: 'dark', text: 0 };
+  try { const o = JSON.parse(localStorage.altitude || '{}'); if (o.tone === 'light') opt.tone = 'light'; if (lines[o.text]) opt.text = o.text; } catch { }
   function set(o) {
     Object.assign(opt, o); try { localStorage.altitude = JSON.stringify(opt); } catch { }
-    document.body.dataset.tone = opt.tone; document.body.dataset.cap = opt.cap;
-    const p = $('#opts'); $('[name=line]', p).value = opt.line; $('[name=cap]', p).value = opt.cap; $('button', p).textContent = opt.tone === 'dark' ? 'Light' : 'Dark';
-    const h = $('.center h1', root); if (h) h.innerHTML = tagline();
-    if ('cap' in o && level) { root.classList.remove('still'); settled = performance.now() + 1100; place(false); if (o.cap === 'edge') hint(); }
+    document.body.dataset.tone = opt.tone;
+    const p = $('#opts'); $('select', p).value = opt.text; $('button', p).textContent = opt.tone === 'dark' ? 'Light' : 'Dark';
+    const c = $('.center p', root); if (c) c.textContent = lines[opt.text];
   }
 
-  /* ---- Where each picture goes at each level. Index N is the empty slot. ---- */
+  /* ---- Where each picture goes at each level. ---- */
   const orbit = i => { // two slow rings around the headline
-    const slot = opt.cap === 'slot', inner = i < 7 || i === N, n = inner ? (slot ? 8 : 7) : N - 7, k = i === N ? 7 : inner ? i : i - 7, w = W(), h = H() - topY() - 44, slim = w < 700;
+    const inner = i < 7, n = inner ? 7 : N - 7, k = inner ? i : i - 7, w = W(), h = H() - topY() - 44, slim = w < 700;
     const a = k / n * Math.PI * 2 + (inner ? spin : -spin * .7) + (inner ? .3 : 0);
     const rx = Math.min(w * (slim ? .56 : .46), 760) * (inner ? (slim ? .72 : .66) : 1), ry = h * (inner ? .345 : .455);
     const s = (slim ? 46 : Math.min(96, w * .062)) * (inner ? 1 : .74);
     return { x: w / 2 + Math.cos(a) * rx - s / 2, y: topY() + h / 2 + Math.sin(a) * ry - s / 2, w: s, h: s, r: s / 2 };
   };
-  const gone = i => ({ ...(rects[i] || { x: W() / 2, y: H() / 2, w: 40, h: 40, r: 20 }), o: 0 });
   const byIndustry = D.sectors.map(s => [s, D.cases.filter(c => c.sectors[0] === s)]).filter(g => g[1].length);
   const plan = {
-    far: () => ({ h: H(), at: i => ({ x: W() / 2 - 2 + Math.cos(i) * 2, y: H() * .46 + Math.sin(i) * 2, w: 3, h: 3, r: 2, o: i === N ? 0 : 1 }) }),
-    home: () => ({ h: H(), at: i => i === N && opt.cap !== 'slot' ? gone(i) : orbit(i) }),
+    far: () => ({ h: H(), at: i => ({ x: W() / 2 - 2 + Math.cos(i) * 2, y: H() * .46 + Math.sin(i) * 2, w: 3, h: 3, r: 2 }) }),
+    home: () => ({ h: H(), at: orbit }),
     map() {
       const w = W(), slim = w < 700, m = 24, cols = slim ? 1 : w < 1100 ? 2 : 4, cw = (w - m * 2 - (cols - 1) * 24) / cols, per = slim ? 3 : 2, tw = (cw - 6 * (per - 1)) / per, th = tw * .72, pos = {}, y = Array(cols).fill(topY() + 150); labels = [];
       byIndustry.forEach(([s, list]) => {
@@ -46,11 +40,11 @@ dirs.altitude = (() => {
         list.forEach((p, i) => pos[p.slug] = { x: x + (i % per) * (tw + 6), y: y[c] + 32 + Math.floor(i / per) * (th + 6), w: tw, h: th, r: 3 });
         y[c] += 32 + Math.ceil(list.length / per) * (th + 6) + 56;
       });
-      return { h: Math.max(...y) + 150, at: i => i === N ? gone(i) : pos[D.cases[i].slug] };
+      return { h: Math.max(...y) + 150, at: i => pos[D.cases[i].slug] };
     },
     street() {
-      const w = W(), m = 24, cols = w < 700 ? 1 : w < 1200 ? 2 : 3, gap = 24, cw = (w - m * 2 - (cols - 1) * gap) / cols, ch = cw * .72, all = N + (opt.cap === 'slot');
-      return { h: topY() + 150 + Math.ceil(all / cols) * (ch + 92) + 150, at: i => i >= all ? gone(i) : { x: m + (i % cols) * (cw + gap), y: topY() + 150 + Math.floor(i / cols) * (ch + 92), w: cw, h: ch, r: 5 } };
+      const w = W(), m = 24, cols = w < 700 ? 1 : w < 1200 ? 2 : 3, gap = 24, cw = (w - m * 2 - (cols - 1) * gap) / cols, ch = cw * .72;
+      return { h: topY() + 150 + Math.ceil(N / cols) * (ch + 92) + 150, at: i => ({ x: m + (i % cols) * (cw + gap), y: topY() + 150 + Math.floor(i / cols) * (ch + 92), w: cw, h: ch, r: 5 }) };
     },
     work(slug) {
       const w = W(), t = topY() + 12, m = 24, h = Math.min(innerHeight * .64, (w - 48) * .62), f = D.cases.findIndex(c => c.slug === slug), o = rects[f];
@@ -59,18 +53,23 @@ dirs.altitude = (() => {
     },
     page() { // on text pages the projects line up on the horizon
       const w = W(), m = 24, s = Math.min(30, (w - 48) / N * .72), y = topY() + 20;
-      return { h: 0, pad: y + s + 20, at: i => i === N ? gone(i) : { x: m + i * (w - 48 - s) / (N - 1), y, w: s, h: s, r: s / 2 } };
+      return { h: 0, pad: y + s + 20, at: i => ({ x: m + i * (w - 48 - s) / (N - 1), y, w: s, h: s, r: s / 2 }) };
+    },
+    contact() { // far enough out that the projects are stars, kept clear of the words
+      const w = W(), slim = w < 700, side = Math.max(24, w / 2 - 460);
+      return { h: 0, at: i => { const a = i * .618 % 1, b = i * .569 % 1, s = 2 + i % 3; return { x: slim ? 24 + a * (w - 48) : i % 2 ? w - 24 - a * side : 24 + a * side, y: topY() + (slim ? b * 28 : b * H() * .5), w: s, h: s, r: s / 2, o: .8 }; } };
     },
   };
   const move = (t, x, y) => t.style.transform = `translate(${x}px,${y}px)`;
   function place(instant) {
     const p = (plan[level] || plan.page)(slugNow);
-    root.classList.toggle('still', instant); if (instant) root.offsetWidth;
+    root.style.setProperty('--H', H() + 'px'); root.classList.toggle('still', instant); if (instant) root.offsetWidth;
     tiles.forEach((t, i) => {
       const r = p.at(i), o = r.o ?? 1;
-      move(t, r.x, r.y); Object.assign(t.style, { width: r.w + 'px', height: r.h + 'px', borderRadius: r.r + 'px', opacity: o, pointerEvents: o ? '' : 'none' });
-      if (level !== 'work') rects[i] = r; t.tabIndex = !o || level === 'far' ? -1 : 0;
+      move(t, r.x, r.y); Object.assign(t.style, { width: r.w + 'px', height: r.h + 'px', borderRadius: r.r + 'px', opacity: o, pointerEvents: o === 1 ? '' : 'none' });
+      if (level !== 'work') rects[i] = r; t.tabIndex = o < 1 || level === 'far' ? -1 : 0;
     });
+    $('.planet', root).tabIndex = level === 'home' ? 0 : -1;
     sky.style.height = p.h + 'px'; text.style.paddingTop = (p.pad || 0) + 'px';
     if (instant) { root.offsetWidth; root.classList.remove('still'); }
   }
@@ -78,26 +77,37 @@ dirs.altitude = (() => {
     raf = requestAnimationFrame(drift);
     if (level !== 'home' || hold || calm.matches || t < settled || document.hidden) { drift.t = t; return; }
     spin += Math.min(50, t - (drift.t || t)) * .000022; drift.t = t;
-    root.classList.add('still'); tiles.forEach((el, i) => { if (i === N && opt.cap !== 'slot') return; const p = orbit(i); move(el, p.x, p.y); rects[i] = p; });
+    root.classList.add('still'); tiles.forEach((el, i) => { const p = orbit(i); move(el, p.x, p.y); rects[i] = p; });
   }
 
   /* ---- Pages ---- */
   const lead = (h, p) => `<header class="lead"><h1>${h}</h1><p>${p}</p></header>`;
   const views = on => `<a href="#altitude-map"${on === 'map' ? ' aria-current="true"' : ''}>By industry</a> <a href="#altitude-street"${on === 'street' ? ' aria-current="true"' : ''}>All projects</a>`;
   const foot = `<footer class="foot">${mail()}${clocks()}</footer>`;
+  const zone = { 'New York': 'America/New_York', Barcelona: 'Europe/Madrid' };
+  const where = t => `<span class="tag">${t.city} <time data-tz="${zone[t.city]}"></time></span>`;
+  // four full moons for this month's projects, and an empty one for the next
+  const moons = `<div class="moons">${[-2, -1, 0, 1].map((a, i) => `<i class="moon" style="--a:${a};--i:${i}"></i>`).join('')}<a class="moon open" style="--a:2;--i:4" href="mailto:${D.email}?subject=Mid-January" aria-label="Write to us about the mid-January slot"></a><p style="--a:-.5"><b>This month</b>All four slots taken</p><p style="--a:2"><b>Mid-January</b>Slot open</p></div>`;
+  const list = 'open.spotify.com/playlist/6omi8r724zLy112spOWjuf';
+  const player = `<iframe title="Our Spotify playlist" src="https://open.spotify.com/embed/playlist/6omi8r724zLy112spOWjuf?utm_source=generator&theme=0" width="100%" height="352" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+  // shown where the page isn't allowed to load Spotify, such as this preview
+  const songs = [['Wonder Boy', 'Arthur Russell'], ['For The First Time, Again', 'Tyler Ballgame'], ['The Lovers That Never Were', 'Paul McCartney, Elvis Costello'], ['House', 'Connie Converse'], ['Human Racing', 'St. Vincent']];
+  const noPlayer = `<div class="songs"><p><b>spring 26</b><a href="https://${list}" target="_blank" rel="noopener">Play on Spotify</a></p><ol>${songs.map(s => `<li>${s[0]}<span>${s[1]}</span></li>`).join('')}</ol><p>and 9 more</p></div>`;
+  const blocked = e => { if (/spotify/.test(e.blockedURI)) { playing = noPlayer; const f = $('.play iframe', root); if (f) f.outerHTML = noPlayer; } };
+  let playing = player;
   const copy = {
     far: () => `<p class="far">All ${N} projects are in that dot.</p>`,
-    home: () => `<div class="center"><h1>${tagline()}</h1><p>Overspace is an AI-first product design agency for startups and growing teams.</p><a class="go" href="#altitude-map">Explore our work</a></div>${clocks()}`,
+    home: () => `<div class="center"><h1>AI-first product design, with human judgment</h1><p>${lines[opt.text]}</p><a class="go" href="#altitude-map">Explore our work</a></div>${clocks()}`,
     map: () => lead('Work', views('map')) + labels.map(l => `<h2 class="lab" style="left:${l[1]}px;top:${l[2]}px">${l[0]}</h2>`).join('') + foot,
     street: () => lead('Work', views('street')) + foot,
     work: c => `<header class="chead"><h1>${c.title}</h1><p>${c.summary}</p></header><dl class="facts">${facts(c)}</dl>${stats(c)}${blocks(c)}<p class="next"><span>Next project</span><a href="#altitude-work-${after(c).slug}">${after(c).title}</a></p><p class="up"><a href="#altitude-street">All projects</a></p>${foot}`,
     services: () => `${lead('Services', 'We design the product, and your engineers build it.')}<ul class="svc">${D.services.map(s => `<li><h2>${s.name}</h2><p>${s.text}</p></li>`).join('')}</ul>${foot}`,
-    studio: () => `${lead('Studio', 'The people you meet on the first call are the ones who design your product.')}<div class="team">${D.team.map(t => `<a href="#altitude-studio-${t.id}" data-card="${t.id}">${img(t.photo, '')}<h2>${t.name}</h2><p>${t.role.split(' · ')[1]}, ${t.city}</p><p>${t.bio}</p></a>`).join('')}</div>${foot}`,
-    contact: () => `${lead('Say hello', '<a href="#altitude-studio-illia">Illia</a> usually answers. We take on four projects a month. This month is full, so we’re booking for mid-January.')}${mail()}${clocks()}`,
+    studio: () => `${lead('Studio', 'The people you meet on the first call are the ones who design your product.')}<div class="team">${D.team.map(t => `<a href="#altitude-studio-${t.id}" data-card="${t.id}"><span class="shot">${img(t.photo, '')}${where(t)}</span><h2>${t.name}</h2><p>${t.role.split(' · ')[1]}</p><p>${t.bio}</p></a>`).join('')}</div><footer class="foot">${mail()}</footer>`,
+    contact: () => `<header class="hello"><h1>Say hello</h1>${mail()}<p><a href="#altitude-studio-illia">Illia</a> usually answers. We take on four projects a month, and the next slot opens in mid-January.</p></header>${moons}<section class="play"><h2>What we’re listening to</h2>${playing}</section>${clocks()}`,
   };
 
   /* ---- A designer's profile: the portrait on the card opens up into a sheet ---- */
-  const profile = t => `<button class="shut" type="button" aria-label="Close">Close</button><div class="pic">${img(t.photo, t.name)}</div><div class="bio"><h2 id="who">${t.name}</h2><p class="dim">${t.role}<br>${t.city}</p>${t.about.map(p => `<p>${p}</p>`).join('')}<h3>Good at</h3><p>${t.skills.join(', ')}</p><p class="links">${t.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p><p class="others">${D.team.filter(o => o !== t).map(o => `<a href="#altitude-studio-${o.id}">${img(o.photo, '')}${o.name.split(' ')[0]}</a>`).join('')}</p></div>`;
+  const profile = t => `<button class="shut" type="button" aria-label="Close">Close</button><div class="pic">${img(t.photo, t.name)}</div><div class="bio"><h2 id="who">${t.name}</h2><p class="dim">${t.role}</p>${where(t)}${t.about.map(p => `<p>${p}</p>`).join('')}<h3>Good at</h3><p>${t.skills.join(', ')}</p><p class="links">${t.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p><p class="others">${D.team.filter(o => o !== t).map(o => `<a href="#altitude-studio-${o.id}">${img(o.photo, '')}${o.name.split(' ')[0]}</a>`).join('')}</p></div>`;
   const cardOf = id => $(`[data-card="${id}"] img`, text);
   // both ends of the opening: the sheet cut down to the card's portrait, and the whole sheet
   function unfold(id) {
@@ -132,7 +142,6 @@ dirs.altitude = (() => {
 
   async function show(p, s, { first }) {
     if (p === 'light' || p === 'dark') { set({ tone: p }); p = 'home'; }
-    if (caps[p]) { set({ cap: p }); p = 'home'; }
     const who = p === 'studio' ? person(s) : null;
     if (!first && who && (level === 'studio' || level === 'contact')) { openSheet(who); return; }
     if (sheet.open) { closeSheet(); if (p === level) return; }
@@ -156,7 +165,6 @@ dirs.altitude = (() => {
     place(first && p !== 'work'); tiles.forEach((t, i) => t.classList.toggle('focus', !!c && D.cases[i] === c));
     await wait(first ? 0 : p === 'home' ? 620 : 300); if (n !== turn) return;
     text.innerHTML = copy[p](c); text.classList.remove('leave'); tick(); if (!first) text.focus({ preventScroll: true });
-    if (first && opt.cap === 'edge') hint();
     if (who) { await wait(first ? 200 : 500); if (n === turn) openSheet(who); }
   }
   const re = () => { place(true); if (level === 'map') text.innerHTML = copy.map(); };
@@ -166,28 +174,17 @@ dirs.altitude = (() => {
     location.hash = k === 'home' ? '#altitude' : k === 'work' ? `#altitude-work-${slugNow || 'giftly'}` : '#altitude-' + k;
   }
 
-  /* ---- Capacity, three more ways (the open slot is a tile in the orbit) ---- */
-  const dots = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
-  const capacity = `<a class="planet" href="#altitude-contact"><span>The next opening is mid-January</span></a>
-    <a class="glass" href="#altitude-contact">${dots}<span>Full this month. Next opening mid-January.</span></a>
-    <aside class="edge"><button type="button" aria-expanded="false" aria-label="Availability">${dots}</button><div><p>We take on four projects a month, and this month is full.</p><p><a href="#altitude-contact">Book for mid-January</a></p></div></aside>`;
-  const edge = on => { const e = $('.edge', root); if (!e) return; e.classList.toggle('open', on); $('button', e).setAttribute('aria-expanded', on); };
-  async function hint() { if (calm.matches) return; await wait(1200); const e = root && $('.edge', root); e?.classList.add('hint'); await wait(900); e?.classList.remove('hint'); }
-
   return {
     mount(app) {
       root = app; rects = [];
-      app.innerHTML = `<div class="top"><a class="home" href="#altitude" aria-label="Overspace home"><i class="mark"></i></a><nav aria-label="Main"><a href="#altitude-street">Work</a><a href="#altitude-services">Services</a><a href="#altitude-studio">Studio</a><a href="#altitude-contact">Contact</a></nav></div><div class="sky">${D.cases.map(c => `<a class="t" href="#altitude-work-${c.slug}" aria-label="${c.client}: ${c.title}">${img(c.cover, '', `style="object-position:${c.pos}"`)}<span class="cap"><b>${c.client}</b>${c.title}</span></a>`).join('')}<a class="t slot" href="#altitude-contact" aria-label="Your project, from mid-January"><span class="cap"><b>Your project</b><span>mid-January</span></span></a></div><main tabindex="-1"></main>${capacity}<dialog class="who" aria-labelledby="who"></dialog>`;
+      app.innerHTML = `<div class="top"><a class="home" href="#altitude" aria-label="Overspace home"><i class="mark"></i></a><nav aria-label="Main"><a href="#altitude-street">Work</a><a href="#altitude-services">Services</a><a href="#altitude-studio">Studio</a><a href="#altitude-contact">Contact</a></nav></div><div class="sky">${D.cases.map(c => `<a class="t" href="#altitude-work-${c.slug}" aria-label="${c.client}: ${c.title}">${img(c.cover, '', `style="object-position:${c.pos}"`)}<span class="cap"><b>${c.client}</b>${c.title}</span></a>`).join('')}</div><main tabindex="-1"></main><a class="planet" href="#altitude-contact"><span>The next opening is mid-January</span></a><dialog class="who" aria-labelledby="who"></dialog>`;
       sky = $('.sky', app); text = $('main', app); tiles = $$('.t', app); sheet = $('dialog', app);
       const o = document.createElement('div'); o.id = 'opts';
-      o.innerHTML = `<label>Tagline <select name="line">${taglines.map((t, i) => `<option value="${i}">${t}</option>`).join('')}</select></label><label>Capacity <select name="cap">${Object.entries(caps).map(k => `<option value="${k[0]}">${k[1]}</option>`).join('')}</select></label><button type="button"></button>`;
+      o.innerHTML = `<label>Description <select>${lines.map((t, i) => `<option value="${i}">${t}</option>`).join('')}</select></label><button type="button"></button>`;
       $('#switch').append(o); set({});
-      $('[name=line]', o).onchange = e => set({ line: +e.target.value }); $('[name=cap]', o).onchange = e => set({ cap: e.target.value }); $('button', o).onclick = () => set({ tone: opt.tone === 'dark' ? 'light' : 'dark' });
+      $('select', o).onchange = e => set({ text: +e.target.value }); $('button', o).onclick = () => set({ tone: opt.tone === 'dark' ? 'light' : 'dark' });
       const shut = () => location.hash = '#altitude-' + level;
       sheet.oncancel = e => { e.preventDefault(); shut(); }; sheet.onclick = e => { if (e.target === sheet && !sheet.classList.contains('moving') || e.target.closest('.shut')) shut(); };
-      const tab = $('.edge', app); let over = false;
-      $('button', tab).onclick = () => { if (!over) edge(!tab.classList.contains('open')); };
-      tab.onpointerenter = e => { if (e.pointerType === 'mouse') edge(over = true); }; tab.onpointerleave = e => { if (e.pointerType === 'mouse') edge(over = false); };
       $('.home', app).onclick = e => { if (level === 'home') { e.preventDefault(); location.hash = '#altitude-far'; } }; // home, from home: one step further out
       const outer = () => level === 'home' || level === 'far';
       app.onwheel = e => { if (!outer() || performance.now() < settled) return; pull = Math.max(0, pull + e.deltaY); if (pull > 160) { pull = 0; step(1); } };
@@ -195,12 +192,12 @@ dirs.altitude = (() => {
       app.ontouchend = e => { if (outer() && pull - e.changedTouches[0].clientY > 70) step(1); pull = 0; };
       sky.onpointerover = e => hold = !!e.target.closest('.t'); sky.onpointerleave = () => hold = false;
       sky.onfocusin = () => hold = true; sky.onfocusout = () => hold = false;
-      addEventListener('resize', re); raf = requestAnimationFrame(drift);
+      addEventListener('resize', re); document.addEventListener('securitypolicyviolation', blocked); raf = requestAnimationFrame(drift);
     },
     unmount() {
-      turn++; cancelAnimationFrame(raf); removeEventListener('resize', re); $('#opts')?.remove();
+      turn++; cancelAnimationFrame(raf); removeEventListener('resize', re); document.removeEventListener('securitypolicyviolation', blocked); $('#opts')?.remove();
       root.onwheel = root.ontouchstart = root.ontouchend = null; root.classList.remove('still', 'under'); root.removeAttribute('style');
-      delete root.dataset.l; ['l', 'tone', 'cap'].forEach(k => delete document.body.dataset[k]); level = '';
+      delete root.dataset.l; ['l', 'tone'].forEach(k => delete document.body.dataset[k]); level = '';
     },
     show,
     key(e) {
