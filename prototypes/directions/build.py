@@ -9,16 +9,17 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import content as c
+import services as sv
 from positioning import BIG, ORDER
 
 DIST = HERE / "dist"
-if DIST.exists():  # keep the folder itself, a local server may be running in it
-    for f in DIST.iterdir():
-        shutil.rmtree(f) if f.is_dir() else f.unlink()
 shutil.copytree(HERE / "src", DIST, dirs_exist_ok=True)
-(DIST / "img").mkdir()
+(DIST / "img").mkdir(exist_ok=True)
 
 seen = {}
+def figs(b):
+    return [{"img": put(f["src"]), "cap": f["cap"], "half": f.get("half", False)} for f in b.get("figs", [])]
+
 def put(src):
     """Copy an image once, at most 1400px wide. Returns [path, w, h]."""
     if src not in seen:
@@ -43,7 +44,7 @@ for x in c.CASES:
         "claim": big.get("claim", ""), "tile": big.get("tile", big.get("claim", x["title"])), "note": big.get("note", ""),
         "stats": [{"num": n, "text": t} for n, t in big["stats"]] if "stats" in big else x.get("stats", []),
         "blocks": [{"title": b["title"], "paras": big.get("paras", {}).get(b["title"], b.get("paras", [])), "points": b.get("points", []),
-                    "figs": [{"img": put(f["src"]), "cap": f["cap"], "half": f.get("half", False)} for f in b.get("figs", [])]}
+                    "figs": figs(b)}
                    for b in x["blocks"]],
     })
 data = {
@@ -53,6 +54,10 @@ data = {
     "process": c.PROCESS, "principles": c.PRINCIPLES,
     "quotes": [{**{k: q[k] for k in ("quote", "name", "role", "case")}, "photo": put(q["photo"])} for q in c.TESTIMONIALS],
     "team": [{"name": t["name"], "role": t["role"], "city": t["city"], "bio": t["bio"], "about": t["about"], "id": t["name"].split()[0].lower(), "skills": t["skills"], "links": t["links"], "photo": put(t["photo"])} for t in c.TEAM],
+    "pages": [{"slug": s["slug"], "name": s["name"], "title": " ".join(s["title"]), "short": s["short"], "lede": s["lede"],
+               "ask": s["ask"], "what": s["what"], "when": s["when"], "get": s["get"], "faq": s["faq"], "related": s["related"], "source": s.get("source"),
+               "blocks": [{"title": b["title"], "paras": b["paras"], "points": b.get("points", []), "figs": figs(b)} for b in s["blocks"]]} for s in sv.PAGES],
+    "approach": sv.APPROACH, "social": c.SITE["social"],
 }
 (DIST / "data.js").write_text("window.DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
 print(len(cases), "projects,", sum(f.stat().st_size for f in DIST.rglob("*") if f.is_file()) // 1024, "KB")

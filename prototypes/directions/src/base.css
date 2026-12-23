@@ -29,4 +29,4 @@ main:focus{outline:0}
 .start img{width:100%;border:1px solid #e6e6e6;border-radius:6px}
 .start h2{font-weight:500;font-size:20px;margin-top:16px}
 .start li p{color:#555;margin-top:4px;max-width:58ch}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important;transition-delay:0s!important}}
