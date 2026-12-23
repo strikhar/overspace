@@ -16,7 +16,7 @@ main:focus{outline:0}
 /* the preview's own bar, outside every design */
 #switch{display:flex;justify-content:space-between;gap:16px;padding:0 16px;background:#2b2b2b;color:#b9b9b9;font:13px/36px system-ui,sans-serif;position:relative;z-index:50}
 #switch span{display:flex;gap:16px}
-#switch a:hover,#switch a[aria-current]{color:#fff}
+#switch button{color:#fff;border-left:1px solid #555;padding-left:16px}#switch a:hover,#switch a[aria-current]{color:#fff}
 @media(max-width:480px){#switch>a{display:none}#switch span{flex:1;justify-content:space-between}}
 /* start page */
 .start{max-width:1240px;margin:auto;padding:clamp(40px,7vw,96px) 24px 96px}

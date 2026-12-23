@@ -49,7 +49,7 @@ data = {
     "services": [{k: s[k] for k in ("name", "text", "chips", "page")} for s in c.SERVICES],
     "process": c.PROCESS, "principles": c.PRINCIPLES,
     "quotes": [{**{k: q[k] for k in ("quote", "name", "role", "case")}, "photo": put(q["photo"])} for q in c.TESTIMONIALS],
-    "team": [{"name": t["name"], "role": t["role"], "city": t["city"], "bio": t["bio"], "about": t["about"], "photo": put(t["photo"])} for t in c.TEAM],
+    "team": [{"name": t["name"], "role": t["role"], "city": t["city"], "bio": t["bio"], "about": t["about"], "id": t["name"].split()[0].lower(), "skills": t["skills"], "links": t["links"], "photo": put(t["photo"])} for t in c.TEAM],
 }
 (DIST / "data.js").write_text("window.DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
 print(len(cases), "projects,", sum(f.stat().st_size for f in DIST.rglob("*") if f.is_file()) // 1024, "KB")
