@@ -4,14 +4,21 @@ Static site, served by GitHub Pages from `main`. No build tooling needed to host
 
 ## Editing content
 
-All copy (case studies, team, services, stats, industries) lives in **`scripts/content.py`**.
-After editing it, regenerate the pages:
+Copy lives in two files:
+
+- **`scripts/content.py`**: home page, case studies, team, stats, industries.
+- **`scripts/services.py`**: the service pages (`services/<slug>.html`) and `approach.html`.
+
+Add a service page only for a real service with a case study behind it. Google treats a page per search phrase as spam.
+`llms.txt` is written by hand, so update it when services or positioning change.
+
+After editing, regenerate the pages:
 
 ```sh
 python3 scripts/build.py
 ```
 
-This rewrites `index.html`, `studio.html`, `work/index.html` and `work/<slug>.html`.
+This rewrites every page, plus `sitemap.xml` and `robots.txt`.
 Commit the generated HTML along with your change.
 
 ## Monthly capacity

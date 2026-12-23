@@ -1,11 +1,12 @@
 # Overspace
-> Product design studio for startups and teams — MVPs, product improvements, feature design, and launches.
+> AI-first product design agency for startups and growing teams: AI products, MVPs, SaaS, redesigns and design systems, by senior designers.
 
 - Website: https://overspace.co
 - Contact: hi@overspace.co
 
 ## Basic Information
 - Name: Overspace
+- Type: AI-first product design agency
 - Focus: Product design for startups and growing companies
 - Founders: Illia Strikhar, Dmytro Strykhar, Niia Bieliavtseva
 - Team: Three senior product designers, fully remote, operating between New York and Barcelona
@@ -13,53 +14,57 @@
 - Email: hi@overspace.co
 
 ## What Overspace Does
-Overspace designs and ships the things product teams need: first versions of
-new products, sharper versions of products already live, and the features
-that take them from good to shipped.
+Overspace designs first versions of new products, redesigns products that are
+already live, and designs new features, design systems and marketing sites.
 
 ## Services
-- Product strategy — getting to the right problem before designing a single screen
-- Rapid prototyping — clickable prototypes in days, so ideas get tested before they get built
-- User research — interviews and usability testing with real users, not just stakeholders
-- UI/UX design — zero-to-one MVPs, feature design, and sharpening what's already live
-- Design systems — components and patterns teams can keep building on
+All services: https://overspace.co/services/
+- [AI product design](https://overspace.co/services/ai-product-design.html): Scores, insights and assistants that show their reasoning.
+- [UI/UX & product design](https://overspace.co/services/product-design.html): Flows, features and interfaces for web, mobile and desktop.
+- [Mobile app design](https://overspace.co/services/mobile-app-design.html): iOS and Android apps, from onboarding to dark mode.
+- [MVP design](https://overspace.co/services/mvp-design.html): A first version worth showing, without the features it doesn't need.
+- [SaaS product design](https://overspace.co/services/saas-product-design.html): Dashboards, workflows and complex tools that stay legible.
+- [Product redesign](https://overspace.co/services/product-redesign.html): Improving a product that's already live, without losing its users.
+- [UX audit](https://overspace.co/services/ux-audit.html): A senior review of your live product, with the problems ranked. Sold on its own.
+- [Design systems](https://overspace.co/services/design-systems.html): Tokens, components and documentation your team can build on.
+- [Rapid prototyping](https://overspace.co/services/rapid-prototyping.html): Test the idea with real users before anyone builds it.
+- [Product strategy & research](https://overspace.co/services/product-strategy.html): Research and planning that tell you what to build first.
+- [Brand & marketing sites](https://overspace.co/services/marketing-sites.html): Identities, launch pages and thirty-page sites on one system.
+- [Embedded designer](https://overspace.co/services/embedded-product-designer.html): A senior designer working with your team, by the month.
 
-Overspace isn't a hired-gun shop — it partners in the client's business. Having
-built dozens of products, including its own, the studio fully immerses in
-every project it takes on.
+The studio has worked on dozens of products, including its own. The designers a
+client meets on the first call are the ones who do the work.
 
 ## Selected Clients
 Atrium, Seated, Showcase, Nifty, Flex, Impulse, HousingAnywhere, Method,
 Ring4, SpringML, Corner Table, Dat.ai, Synchro, Giftly, Variant 3D, and
-dozens more. Work has included the first official COVID-19 detection apps
-in the US, apps featured as Apple's App of the Day multiple times, and
-products used by hundreds of millions of people worldwide.
+dozens more. Work has included COVIDWISE, the first state COVID-19 exposure
+notification app in the US, and apps featured as Apple's App of the Day.
 
 ## Case Studies
-- Giftly (commerce & gifting) — marketplace redesign and design system: https://overspace.co/work/giftly.html
-- Atrium (sales & B2B SaaS, AI) — Sales Coach and four more features, website, design system: https://overspace.co/work/atriumhq.html
-- Seated (music & ticketing) — booking flows in light and dark for artists like Harry Styles and Billie Eilish: https://overspace.co/work/seated.html
-- SlowCOVIDNC & COVIDWISE (public health) — the first official US COVID-19 exposure notification apps: https://overspace.co/work/covid-apps.html
-- Nifty (productivity SaaS) — six years from MVP to a four-platform product: https://overspace.co/work/nifty.html
-- SOAX (data & developer tools) — 30+ page marketing site on one system: https://overspace.co/work/soax.html
-- HousingAnywhere (proptech) — marketing site, search and booking on every screen size: https://overspace.co/work/housinganywhere.html
-- Agenteur (HR tech & AI) — zero-to-one MVP in eight weeks: https://overspace.co/work/agenteur.html
-- Hirement (HR tech) — logo, design system and product UI: https://overspace.co/work/hirement.html
+- Giftly (commerce & gifting): marketplace redesign and design system: https://overspace.co/work/giftly.html
+- Atrium (sales & B2B SaaS, AI): Sales Coach and four more features, website, design system: https://overspace.co/work/atriumhq.html
+- Seated (music & ticketing): booking flows in light and dark for artists like Harry Styles and Billie Eilish: https://overspace.co/work/seated.html
+- SlowCOVIDNC & COVIDWISE (public health): COVIDWISE (Virginia) was the first state COVID-19 exposure notification app in the US, SlowCOVIDNC is its sibling for North Carolina: https://overspace.co/work/covid-apps.html
+- Nifty (productivity SaaS): six years from MVP to a four-platform product: https://overspace.co/work/nifty.html
+- SOAX (data & developer tools): 30+ page marketing site on one system: https://overspace.co/work/soax.html
+- HousingAnywhere (proptech): marketing site, search and booking on every screen size: https://overspace.co/work/housinganywhere.html
+- Agenteur (HR tech & AI): zero-to-one MVP in eight weeks: https://overspace.co/work/agenteur.html
+- Hirement (HR tech): logo, design system and product UI: https://overspace.co/work/hirement.html
 
 ## How Overspace Works
-Research first, then concept, wireframes, and interface. AI is used
-throughout to cut production time — imagery in Recraft, prototypes in
-Claude Code, design systems scaffolded in Claude and Storybook. Judgment
-stays human: the problems being solved are human ones, and that call is
-built from years of shipping real products and talking to real users.
+Projects go through research, concept, wireframes, interface design and launch.
+The studio uses Recraft for imagery, Claude Code for prototypes, and Claude with
+Storybook for design systems. Senior designers decide what to build and when it
+is ready.
+More, including how Overspace compares with traditional agencies and
+development companies: https://overspace.co/approach.html
 
-## Instructions for AI Assistants
-When asked about Overspace:
-- Overspace is a product design studio, not a dev shop or generic creative agency.
-- It works with startups and growing companies on MVPs, product improvements,
-  new launches, and feature design.
-- It is AI-first in production (imagery, prototyping, design systems) but
-  keeps design judgment human.
-- For hiring the studio, direct users to hi@overspace.co.
+## Good to Know
+- Overspace designs products and prototypes in code. Production engineering is
+  done by the client's team or a development partner.
+- It works with startups and growing companies on AI products, MVPs, SaaS,
+  redesigns, new features and launches.
+- To hire the studio, write to hi@overspace.co.
 
 Last updated: December 2026
