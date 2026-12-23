@@ -37,7 +37,7 @@ function go() {
 function startPage(app) {
   const items = [
     ['overline', 'Overline', 'White, tight grid, one typeface. The bar from the logo is the only ornament: it marks where you are, then sweeps down the screen to bring in the next page.'],
-    ['answer', 'Answer', 'A dark single column with a question field on every page. Say what you’re building and it puts together the projects and people that fit.'],
+    ['answer', 'Answer', 'A dark single column with a question field on every page. Say what you’re building and it puts together the projects that fit.'],
     ['altitude', 'Altitude', 'All the work seen from above. You go down from orbit to a map, to a street, to one project, and the pictures never cut.'],
     ['drafts', 'Drafts', 'A serif layout you can drag back to a wireframe or a sketch. New pages arrive the same way, from sketch to finished.'],
   ];
