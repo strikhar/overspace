@@ -51,6 +51,16 @@ notification app in the US, and apps featured as Apple's App of the Day.
 - HousingAnywhere (proptech): marketing site, search and booking on every screen size: https://overspace.co/work/housinganywhere.html
 - Agenteur (HR tech & AI): zero-to-one MVP in eight weeks: https://overspace.co/work/agenteur.html
 - Hirement (HR tech): logo, design system and product UI: https://overspace.co/work/hirement.html
+- Showcase (HR tech): video job applications, from MVP definition to iOS app, web app and dashboard: https://overspace.co/work/showcase.html
+- Corner Table (hospitality): iOS app for bar and restaurant regulars and venue owners: https://overspace.co/work/corner-table.html
+- Solyd (e-commerce): community cashback MVP with a store widget and a Shopify app: https://overspace.co/work/solyd.html
+- TBSJ (translation): website and translation tools for a Japanese and English agency: https://overspace.co/work/tbsj.html
+- Ring4 (business phone lines): web admin panel and iOS app refresh: https://overspace.co/work/ring4.html
+- Flex (fitness marketplace): iOS app for buying and selling gym passes: https://overspace.co/work/flex.html
+- Synchro (events & social): iOS app for finding events nearby: https://overspace.co/work/synchro.html
+- Impulse (marketing SaaS): landing page builder: https://overspace.co/work/impulse.html
+- GitMart (developer tools): marketplace for code: https://overspace.co/work/gitmart.html
+- Method (dental procurement): 20+ page website with custom illustrations: https://overspace.co/work/method.html
 
 ## How Overspace Works
 Projects go through research, concept, wireframes, interface design and launch.

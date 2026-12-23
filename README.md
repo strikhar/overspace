@@ -53,7 +53,8 @@ python3 scripts/serve.py   # then open http://localhost:4190
 
 A panel in the bottom-right corner switches version, page edges, motion, hero alignment, starfield and light/dark. It shows on localhost, or on any host with `?tweaks` (remembered until you press "Hide panel"). Visitors without the flag see Bold.
 
-Selected work on the home page shows every project in `CASES`, using the first three `frames` of each.
+Selected work on the home page shows the first `HOME_CASES` projects in `CASES`, using the first three `frames` of each (so a project there needs three).
+The Work page shows all of them. Its filters come from `on` (Web, Mobile) and `sectors` (names from `INDUSTRIES`) on each project.
 
 Links can set a version directly: `?v=calm`, `?v=bold&edge=wide`, `?v=warm&theme=dark`.
 
