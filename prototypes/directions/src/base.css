@@ -16,8 +16,11 @@ main:focus{outline:0}
 /* the preview's own bar, outside every design */
 #switch{display:flex;justify-content:space-between;gap:16px;padding:0 16px;background:#2b2b2b;color:#b9b9b9;font:13px/36px system-ui,sans-serif;position:relative;z-index:50}
 #switch span{display:flex;gap:16px}
-#switch button{color:#fff;border-left:1px solid #555;padding-left:16px}#switch a:hover,#switch a[aria-current]{color:#fff}
+#switch a:hover,#switch a[aria-current]{color:#fff}
 @media(max-width:480px){#switch>a{display:none}#switch span{flex:1;justify-content:space-between}}
+#switch{flex-wrap:wrap}#opts{flex:0 0 100%;display:flex;gap:8px 22px;border-top:1px solid #454545;margin:0 -16px;padding:0 16px;width:calc(100% + 32px);flex-basis:calc(100% + 32px)}
+#opts label{display:flex;gap:8px;flex:0 1 auto}#opts select{border:0;color:#fff;background:#2b2b2b;height:36px;flex:0 1 auto;width:auto;text-overflow:ellipsis}#opts button{color:#fff;margin-left:auto}
+@media(max-width:600px){#opts label{font-size:0;gap:0}#opts select{font-size:13px}#opts label:first-child{flex:1 1 0}#opts label:first-child select{width:100%}}
 /* start page */
 .start{max-width:1240px;margin:auto;padding:clamp(40px,7vw,96px) 24px 96px}
 .start h1{font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.025em;font-weight:500}

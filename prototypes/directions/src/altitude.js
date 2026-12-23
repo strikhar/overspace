@@ -1,54 +1,76 @@
 /* Altitude. The same 19 pictures stay on the page the whole time. Each view only gives
    them new places and sizes, so moving between pages reads as going up or down. */
 dirs.altitude = (() => {
-  let root, sky, text, tiles, raf = 0, level = '', spin = 0, settled = 0, hold = false, slugNow = '', turn = 0, pull = 0;
+  let root, sky, text, tiles, sheet, raf = 0, level = '', spin = 0, settled = 0, hold = false, slugNow = '', turn = 0, pull = 0, labels = [], rects = [];
   const steps = ['far', 'home', 'map', 'street', 'work'];
-  const person = s => D.team.find(t => t.id === s), full = 'At capacity · Booking mid-January';
-  // light or dark: a choice for the preview, remembered in this browser
-  let tone = 'dark'; try { tone = localStorage.altitudeTone || tone; } catch { }
-  const setTone = t => { tone = t; document.body.dataset.tone = t; $('#tone').ariaLabel = t === 'dark' ? 'Switch to light' : 'Switch to dark'; $('#tone').textContent = t === 'dark' ? 'Light' : 'Dark'; try { localStorage.altitudeTone = t; } catch { } };
-  const N = D.cases.length, W = () => root.clientWidth, topY = () => $('.top', root).offsetHeight;
-  const byIndustry = D.sectors.map(s => [s, D.cases.filter(c => c.sectors[0] === s)]).filter(g => g[1].length);
+  const N = D.cases.length, W = () => root.clientWidth, topY = () => $('.top', root).offsetHeight, bar = () => $('#switch').offsetHeight, H = () => innerHeight - bar();
+  const person = s => D.team.find(t => t.id === s);
+
+  /* ---- Preview choices: tagline, capacity, light or dark. Remembered in this browser. ---- */
+  const taglines = [
+    'Product design by a few stubborn humans and a lot of AI',
+    'Made with AI. Argued over by humans.',
+    'Designed by people who talk to AI all day',
+    'Fluent in AI. Fussy about design.',
+    'AI-first product design, with human judgment',
+  ];
+  const caps = { slot: 'Open slot', horizon: 'Horizon', glass: 'Glass bar', edge: 'Side tab' };
+  const opt = { tone: 'dark', cap: 'slot', line: 0 };
+  try { Object.assign(opt, JSON.parse(localStorage.altitude || '{}')); } catch { }
+  const tagline = () => taglines[opt.line].replace('. ', '.<br>'); // two sentences, two lines
+  function set(o) {
+    Object.assign(opt, o); try { localStorage.altitude = JSON.stringify(opt); } catch { }
+    document.body.dataset.tone = opt.tone; document.body.dataset.cap = opt.cap;
+    const p = $('#opts'); $('[name=line]', p).value = opt.line; $('[name=cap]', p).value = opt.cap; $('button', p).textContent = opt.tone === 'dark' ? 'Light' : 'Dark';
+    const h = $('.center h1', root); if (h) h.innerHTML = tagline();
+    if ('cap' in o && level) { root.classList.remove('still'); settled = performance.now() + 1100; place(false); if (o.cap === 'edge') hint(); }
+  }
+
+  /* ---- Where each picture goes at each level. Index N is the empty slot. ---- */
   const orbit = i => { // two slow rings around the headline
-    const inner = i < 7, n = inner ? 7 : N - 7, k = inner ? i : i - 7, w = W(), h = innerHeight - topY() - 40, slim = w < 700;
+    const slot = opt.cap === 'slot', inner = i < 7 || i === N, n = inner ? (slot ? 8 : 7) : N - 7, k = i === N ? 7 : inner ? i : i - 7, w = W(), h = H() - topY() - 44, slim = w < 700;
     const a = k / n * Math.PI * 2 + (inner ? spin : -spin * .7) + (inner ? .3 : 0);
-    const rx = Math.min(w * (slim ? .56 : .46), 760) * (inner ? (slim ? .72 : .66) : 1), ry = h * (inner ? .335 : .455);
+    const rx = Math.min(w * (slim ? .56 : .46), 760) * (inner ? (slim ? .72 : .66) : 1), ry = h * (inner ? .345 : .455);
     const s = (slim ? 46 : Math.min(96, w * .062)) * (inner ? 1 : .74);
     return { x: w / 2 + Math.cos(a) * rx - s / 2, y: topY() + h / 2 + Math.sin(a) * ry - s / 2, w: s, h: s, r: s / 2 };
   };
+  const gone = i => ({ ...(rects[i] || { x: W() / 2, y: H() / 2, w: 40, h: 40, r: 20 }), o: 0 });
+  const byIndustry = D.sectors.map(s => [s, D.cases.filter(c => c.sectors[0] === s)]).filter(g => g[1].length);
   const plan = {
-    far: () => ({ h: innerHeight, at: i => ({ x: W() / 2 - 2 + Math.cos(i) * 2, y: innerHeight * .46 + Math.sin(i) * 2, w: 3, h: 3, r: 2 }) }),
-    home: () => ({ h: innerHeight - 1, at: orbit }),
+    far: () => ({ h: H(), at: i => ({ x: W() / 2 - 2 + Math.cos(i) * 2, y: H() * .46 + Math.sin(i) * 2, w: 3, h: 3, r: 2, o: i === N ? 0 : 1 }) }),
+    home: () => ({ h: H(), at: i => i === N && opt.cap !== 'slot' ? gone(i) : orbit(i) }),
     map() {
       const w = W(), slim = w < 700, m = 24, cols = slim ? 1 : w < 1100 ? 2 : 4, cw = (w - m * 2 - (cols - 1) * 24) / cols, per = slim ? 3 : 2, tw = (cw - 6 * (per - 1)) / per, th = tw * .72, pos = {}, y = Array(cols).fill(topY() + 150); labels = [];
-      byIndustry.forEach(([s, list], g) => {
+      byIndustry.forEach(([s, list]) => {
         const c = y.indexOf(Math.min(...y)), x = m + c * (cw + 24); labels.push([s, x, y[c]]);
         list.forEach((p, i) => pos[p.slug] = { x: x + (i % per) * (tw + 6), y: y[c] + 32 + Math.floor(i / per) * (th + 6), w: tw, h: th, r: 3 });
         y[c] += 32 + Math.ceil(list.length / per) * (th + 6) + 56;
       });
-      return { h: Math.max(...y) + 150, at: i => pos[D.cases[i].slug] };
+      return { h: Math.max(...y) + 150, at: i => i === N ? gone(i) : pos[D.cases[i].slug] };
     },
     street() {
-      const w = W(), m = 24, cols = w < 700 ? 1 : w < 1200 ? 2 : 3, gap = 24, cw = (w - m * 2 - (cols - 1) * gap) / cols, ch = cw * .72;
-      return { h: topY() + 150 + Math.ceil(N / cols) * (ch + 92) + 150, at: i => ({ x: m + (i % cols) * (cw + gap), y: topY() + 150 + Math.floor(i / cols) * (ch + 92), w: cw, h: ch, r: 5 }) };
+      const w = W(), m = 24, cols = w < 700 ? 1 : w < 1200 ? 2 : 3, gap = 24, cw = (w - m * 2 - (cols - 1) * gap) / cols, ch = cw * .72, all = N + (opt.cap === 'slot');
+      return { h: topY() + 150 + Math.ceil(all / cols) * (ch + 92) + 150, at: i => i >= all ? gone(i) : { x: m + (i % cols) * (cw + gap), y: topY() + 150 + Math.floor(i / cols) * (ch + 92), w: cw, h: ch, r: 5 } };
     },
     work(slug) {
-      const w = W(), t = topY() + 12, m = 24, h = Math.min(innerHeight * .64, (w - 48) * .62), f = D.cases.findIndex(c => c.slug === slug), o = lastRects[f];
+      const w = W(), t = topY() + 12, m = 24, h = Math.min(innerHeight * .64, (w - 48) * .62), f = D.cases.findIndex(c => c.slug === slug), o = rects[f];
       const cx = o.x + o.w / 2, cy = o.y + o.h / 2;
-      return { h: 0, pad: t + h + 40, at: i => { if (i === f) return { x: m, y: t, w: w - m * 2, h, r: 6 }; const q = lastRects[i]; return { x: w / 2 + (q.x + q.w / 2 - cx) * 5 - q.w, y: t + h / 2 + (q.y + q.h / 2 - cy) * 5 - q.h, w: q.w * 2, h: q.h * 2, r: 4, o: 0 }; } };
+      return { h: 0, pad: t + h + 40, at: i => { if (i === f) return { x: m, y: t, w: w - m * 2, h, r: 6 }; const q = rects[i]; return { x: w / 2 + (q.x + q.w / 2 - cx) * 5 - q.w, y: t + h / 2 + (q.y + q.h / 2 - cy) * 5 - q.h, w: q.w * 2, h: q.h * 2, r: 4, o: 0 }; } };
     },
     page() { // on text pages the projects line up on the horizon
       const w = W(), m = 24, s = Math.min(30, (w - 48) / N * .72), y = topY() + 20;
-      return { h: 0, pad: y + s + 20, at: i => ({ x: m + i * (w - 48 - s) / (N - 1), y, w: s, h: s, r: s / 2 }) };
+      return { h: 0, pad: y + s + 20, at: i => i === N ? gone(i) : { x: m + i * (w - 48 - s) / (N - 1), y, w: s, h: s, r: s / 2 } };
     },
   };
-  let labels = [], lastRects = [];
-  const setTile = (t, p) => { t.style.transform = `translate(${p.x}px,${p.y}px)`; t.style.width = p.w + 'px'; t.style.height = p.h + 'px'; t.style.borderRadius = p.r + 'px'; t.style.opacity = p.o ?? 1; };
+  const move = (t, x, y) => t.style.transform = `translate(${x}px,${y}px)`;
   function place(instant) {
     const p = (plan[level] || plan.page)(slugNow);
-    root.classList.toggle('still', instant);
-    if (instant) root.offsetWidth;
-    tiles.forEach((t, i) => { const r = p.at(i); setTile(t, r); if (level !== 'work') lastRects[i] = r; t.tabIndex = r.o === 0 || level === 'far' ? -1 : 0; });
+    root.classList.toggle('still', instant); if (instant) root.offsetWidth;
+    tiles.forEach((t, i) => {
+      const r = p.at(i), o = r.o ?? 1;
+      move(t, r.x, r.y); Object.assign(t.style, { width: r.w + 'px', height: r.h + 'px', borderRadius: r.r + 'px', opacity: o, pointerEvents: o ? '' : 'none' });
+      if (level !== 'work') rects[i] = r; t.tabIndex = !o || level === 'far' ? -1 : 0;
+    });
     sky.style.height = p.h + 'px'; text.style.paddingTop = (p.pad || 0) + 'px';
     if (instant) { root.offsetWidth; root.classList.remove('still'); }
   }
@@ -56,71 +78,135 @@ dirs.altitude = (() => {
     raf = requestAnimationFrame(drift);
     if (level !== 'home' || hold || calm.matches || t < settled || document.hidden) { drift.t = t; return; }
     spin += Math.min(50, t - (drift.t || t)) * .000022; drift.t = t;
-    root.classList.add('still'); tiles.forEach((el, i) => { const p = orbit(i); el.style.transform = `translate(${p.x}px,${p.y}px)`; lastRects[i] = p; });
+    root.classList.add('still'); tiles.forEach((el, i) => { if (i === N && opt.cap !== 'slot') return; const p = orbit(i); move(el, p.x, p.y); rects[i] = p; });
   }
+
+  /* ---- Pages ---- */
   const lead = (h, p) => `<header class="lead"><h1>${h}</h1><p>${p}</p></header>`;
   const views = on => `<a href="#altitude-map"${on === 'map' ? ' aria-current="true"' : ''}>By industry</a> <a href="#altitude-street"${on === 'street' ? ' aria-current="true"' : ''}>All projects</a>`;
-  const foot = `<footer class="foot">${mail()}<p>${full}</p></footer>`;
+  const foot = `<footer class="foot">${mail()}${clocks()}</footer>`;
   const copy = {
     far: () => `<p class="far">All ${N} projects are in that dot.</p>`,
-    home: () => `<div class="center"><h1>AI-first product design, with human judgment</h1><p>Overspace designs digital products for startups and growing teams. We’re in New York and Barcelona.</p><a class="go" href="#altitude-map">Explore our work</a><p class="note"><a href="#altitude-contact"><i class="dot"></i>${full}</a></p></div>`,
+    home: () => `<div class="center"><h1>${tagline()}</h1><p>Overspace is an AI-first product design agency for startups and growing teams.</p><a class="go" href="#altitude-map">Explore our work</a></div>${clocks()}`,
     map: () => lead('Work', views('map')) + labels.map(l => `<h2 class="lab" style="left:${l[1]}px;top:${l[2]}px">${l[0]}</h2>`).join('') + foot,
     street: () => lead('Work', views('street')) + foot,
     work: c => `<header class="chead"><h1>${c.title}</h1><p>${c.summary}</p></header><dl class="facts">${facts(c)}</dl>${stats(c)}${blocks(c)}<p class="next"><span>Next project</span><a href="#altitude-work-${after(c).slug}">${after(c).title}</a></p><p class="up"><a href="#altitude-street">All projects</a></p>${foot}`,
     services: () => `${lead('Services', 'We design the product, and your engineers build it.')}<ul class="svc">${D.services.map(s => `<li><h2>${s.name}</h2><p>${s.text}</p></li>`).join('')}</ul>${foot}`,
-    studio: () => `${lead('Studio', 'The people you meet on the first call are the ones who design your product.')}<div class="team">${D.team.map(t => `<a href="#altitude-studio-${t.id}">${img(t.photo, '', `data-who="${t.id}"`)}<h2>${t.name}</h2><p>${t.role.split(' · ')[1]}, ${t.city}</p><p>${t.bio}</p></a>`).join('')}</div>${foot}`,
-    person(t) {
-      const next = D.team[(D.team.indexOf(t) + 1) % D.team.length];
-      return `<article class="who">${img(t.photo, t.name, `data-who="${t.id}"`)}<div><h1>${t.name}</h1><p class="dim">${t.role}<br>${t.city}</p>${t.about.map(p => `<p>${p}</p>`).join('')}<h2>Good at</h2><p>${t.skills.join(', ')}</p><p class="links">${t.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p></div></article><p class="next"><span>Next</span><a href="#altitude-studio-${next.id}">${next.name}</a></p><p class="up"><a href="#altitude-studio">Everyone</a></p>${foot}`;
-    },
-    contact: () => `${lead('Say hello', '<a href="#altitude-studio-illia">Illia</a> usually answers. We take on four projects a month. We’re at capacity right now and booking for mid-January.')}${mail()}${clocks()}`,
+    studio: () => `${lead('Studio', 'The people you meet on the first call are the ones who design your product.')}<div class="team">${D.team.map(t => `<a href="#altitude-studio-${t.id}" data-card="${t.id}">${img(t.photo, '')}<h2>${t.name}</h2><p>${t.role.split(' · ')[1]}, ${t.city}</p><p>${t.bio}</p></a>`).join('')}</div>${foot}`,
+    contact: () => `${lead('Say hello', '<a href="#altitude-studio-illia">Illia</a> usually answers. We take on four projects a month. This month is full, so we’re booking for mid-January.')}${mail()}${clocks()}`,
   };
+
+  /* ---- A designer's profile: the portrait on the card opens up into a sheet ---- */
+  const profile = t => `<button class="shut" type="button" aria-label="Close">Close</button><div class="pic">${img(t.photo, t.name)}</div><div class="bio"><h2 id="who">${t.name}</h2><p class="dim">${t.role}<br>${t.city}</p>${t.about.map(p => `<p>${p}</p>`).join('')}<h3>Good at</h3><p>${t.skills.join(', ')}</p><p class="links">${t.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p><p class="others">${D.team.filter(o => o !== t).map(o => `<a href="#altitude-studio-${o.id}">${img(o.photo, '')}${o.name.split(' ')[0]}</a>`).join('')}</p></div>`;
+  const cardOf = id => $(`[data-card="${id}"] img`, text);
+  // both ends of the opening: the sheet cut down to the card's portrait, and the whole sheet
+  function unfold(id) {
+    const from = cardOf(id)?.getBoundingClientRect(), box = sheet.getBoundingClientRect(), pic = $('.pic', sheet).getBoundingClientRect(), rad = getComputedStyle(sheet).borderRadius;
+    if (!from || from.bottom < 0 || from.top > innerHeight) return { sheet: [{ clipPath: `inset(12% 0 0 0 round ${rad})`, opacity: 0, transform: 'translateY(48px)' }, { clipPath: `inset(0 round ${rad})`, opacity: 1, transform: 'none' }] };
+    return {
+      sheet: [{ clipPath: `inset(${from.top - box.top}px ${box.right - from.right}px ${box.bottom - from.bottom}px ${from.left - box.left}px round 6px)` }, { clipPath: `inset(0px 0px 0px 0px round ${rad})` }],
+      pic: [{ transform: `translate(${from.left - pic.left}px,${from.top - pic.top}px) scale(${from.width / pic.width},${from.height / pic.height})` }, { transform: 'none' }],
+    };
+  }
+  async function run(id, back) {
+    if (calm.matches) return;
+    const k = unfold(id), o = { duration: back ? 420 : 640, easing: 'cubic-bezier(.5,.05,.1,1)', direction: back ? 'reverse' : 'normal', fill: 'both' };
+    sheet.scrollTop = 0; sheet.classList.add('moving'); if (back) sheet.classList.add('closing');
+    const a = [sheet.animate(k.sheet, o)]; if (k.pic) a.push($('.pic', sheet).animate(k.pic, o));
+    await Promise.all(a.map(x => x.finished)).catch(() => { }); if (!back) a.forEach(x => x.cancel()); sheet.classList.remove('moving'); return a;
+  }
+  async function openSheet(t) {
+    const swap = sheet.open; sheet.dataset.id = t.id; sheet.classList.remove('closing');
+    if (swap) { if (!calm.matches) await sheet.animate({ opacity: [1, 0] }, 140).finished; }
+    sheet.innerHTML = profile(t); sheet.scrollTop = 0;
+    if (swap) { sheet.animate({ opacity: [0, 1] }, 260); $('.shut', sheet).focus({ preventScroll: true }); return; }
+    root.style.setProperty('--eye', scrollY - bar() + innerHeight / 2 + 'px');
+    const k = cardOf(t.id); sheet.showModal(); root.classList.add('under');
+    if (k) k.style.visibility = 'hidden'; await run(t.id); if (k) k.style.visibility = '';
+  }
+  async function closeSheet() {
+    const id = sheet.dataset.id, k = cardOf(id); root.classList.remove('under');
+    if (k) k.style.visibility = 'hidden'; const a = await run(id, true); if (k) k.style.visibility = '';
+    sheet.close(); a?.forEach(x => x.cancel()); sheet.classList.remove('closing'); k?.closest('a').focus({ preventScroll: true });
+  }
+
   async function show(p, s, { first }) {
-    const n = ++turn, c = p === 'work' ? bySlug(s) : null, who = p === 'studio' ? person(s) : null, old = who || level === 'studio' ? $$('[data-who]', text).map(e => [e.dataset.who, e.getBoundingClientRect()]) : [], came = level, was = slugNow;
-    if (p === 'light' || p === 'dark') { setTone(p); p = 'home'; }
+    if (p === 'light' || p === 'dark') { set({ tone: p }); p = 'home'; }
+    if (caps[p]) { set({ cap: p }); p = 'home'; }
+    const who = p === 'studio' ? person(s) : null;
+    if (!first && who && (level === 'studio' || level === 'contact')) { openSheet(who); return; }
+    if (sheet.open) { closeSheet(); if (p === level) return; }
+    const n = ++turn, c = p === 'work' ? bySlug(s) : null, came = level, was = slugNow;
     if (p === 'work' && !c) p = 'street'; if (!copy[p]) p = 'home';
-    const y = first ? 0 : scrollY;
     text.classList.add('leave');
     if (first && p === 'work') { level = 'street'; place(true); }
-    // jump the scroll to the top and shift the pictures by the same amount, so nothing moves on screen
-    const bar = $('#switch').offsetHeight, back = !first && came === 'work' && p === 'street'; let dy = Math.max(0, y - bar);
-    if (dy) { root.classList.add('still'); tiles.forEach((t, i) => { const r = t.getBoundingClientRect(); lastRects[i] = { x: r.left, y: r.top, w: r.width, h: r.height }; t.style.transform = `translate(${r.left}px,${r.top}px)`; }); sky.style.height = '100vh'; scrollTo(0, bar); root.offsetWidth; }
-    if (back) { // coming back from a project: stop where its picture sits in the list
-      const pl = plan.street(), i = D.cases.findIndex(k => k.slug === was), r = pl.at(i); root.classList.add('still'); sky.style.height = pl.h + 'px'; text.innerHTML = '';
-      root.dataset.l = document.body.dataset.l = p; scrollTo(0, Math.max(scrollY, bar + r.y + r.h / 2 - innerHeight / 2)); const d = Math.max(0, scrollY - bar);
-      tiles.forEach((t, k) => { const o = t.getBoundingClientRect(); t.style.transform = `translate(${o.left}px,${o.top + d * 2}px)`; }); root.offsetWidth;
+    if (!first) { // jump the scroll and shift the pictures by the same amount, so nothing moves on screen
+      const seen = tiles.map(t => t.getBoundingClientRect()), back = came === 'work' && p === 'street';
+      root.classList.add('still');
+      if (back) { const g = plan.street(), r = g.at(D.cases.findIndex(k => k.slug === was)); text.innerHTML = ''; root.dataset.l = document.body.dataset.l = p; sky.style.height = g.h + 'px'; scrollTo(0, Math.max(0, bar() + r.y + r.h / 2 - innerHeight / 2)); }
+      else scrollTo(0, 0);
+      const top = root.getBoundingClientRect().top;
+      tiles.forEach((t, i) => { const r = seen[i]; move(t, r.left, r.top - top); if (level !== 'work') rects[i] = { ...rects[i], x: r.left, y: r.top - top }; });
+      root.offsetWidth; root.classList.remove('still');
     }
-    root.classList.remove('still');
     if (p === 'work' && level === 'work') { // project to project: go up to the street first
       level = 'street'; place(false); await wait(520); if (n !== turn) return;
     }
     level = p; slugNow = s; root.dataset.l = p; document.body.dataset.l = p; settled = performance.now() + 1100;
-    place(first && p !== 'work'); tiles.forEach((t, i) => t.classList.toggle('focus', D.cases[i] === c));
+    place(first && p !== 'work'); tiles.forEach((t, i) => t.classList.toggle('focus', !!c && D.cases[i] === c));
     await wait(first ? 0 : p === 'home' ? 620 : 300); if (n !== turn) return;
-    text.innerHTML = who ? copy.person(who) : copy[p](c); text.classList.remove('leave'); tick(); if (!first) text.focus({ preventScroll: true });
-    // the portrait grows from the studio card into the profile, and back
-    if (!calm.matches) $$('[data-who]', text).forEach(e => { const o = old.find(k => k[0] === e.dataset.who)?.[1], r = e.getBoundingClientRect(); if (o && r.width) e.animate([{ transformOrigin: '0 0', transform: `translate(${o.left - r.left}px,${o.top - r.top}px) scale(${o.width / r.width},${o.height / r.height})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.5,.05,.1,1)' }); });
+    text.innerHTML = copy[p](c); text.classList.remove('leave'); tick(); if (!first) text.focus({ preventScroll: true });
+    if (first && opt.cap === 'edge') hint();
+    if (who) { await wait(first ? 200 : 500); if (n === turn) openSheet(who); }
   }
-  const re = () => { if (root) { place(true); if (level === 'map') text.innerHTML = copy.map(); } };
+  const re = () => { place(true); if (level === 'map') text.innerHTML = copy.map(); };
   function step(d) {
     const i = steps.indexOf(level); if (i < 0) { location.hash = '#altitude'; return; }
     const k = steps[Math.max(0, Math.min(4, i + d))]; if (k === level) return;
     location.hash = k === 'home' ? '#altitude' : k === 'work' ? `#altitude-work-${slugNow || 'giftly'}` : '#altitude-' + k;
   }
+
+  /* ---- Capacity, three more ways (the open slot is a tile in the orbit) ---- */
+  const dots = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+  const capacity = `<a class="planet" href="#altitude-contact"><span>The next opening is mid-January</span></a>
+    <a class="glass" href="#altitude-contact">${dots}<span>Full this month. Next opening mid-January.</span></a>
+    <aside class="edge"><button type="button" aria-expanded="false" aria-label="Availability">${dots}</button><div><p>We take on four projects a month, and this month is full.</p><p><a href="#altitude-contact">Book for mid-January</a></p></div></aside>`;
+  const edge = on => { const e = $('.edge', root); if (!e) return; e.classList.toggle('open', on); $('button', e).setAttribute('aria-expanded', on); };
+  async function hint() { if (calm.matches) return; await wait(1200); const e = root && $('.edge', root); e?.classList.add('hint'); await wait(900); e?.classList.remove('hint'); }
+
   return {
     mount(app) {
-      app.innerHTML = `<div class="top"><a class="home" href="#altitude" aria-label="Overspace home"><i class="mark"></i></a><a class="full" href="#altitude-contact"><i class="dot"></i>${full}</a><nav aria-label="Main"><a href="#altitude-street">Work</a><a href="#altitude-services">Services</a><a href="#altitude-studio">Studio</a><a href="#altitude-contact">Contact</a></nav></div><div class="sky">${D.cases.map(c => `<a class="t" href="#altitude-work-${c.slug}" aria-label="${c.client}: ${c.title}">${img(c.cover, '', `style="object-position:${c.pos}"`)}<span class="cap"><b>${c.client}</b>${c.title}</span></a>`).join('')}</div><main tabindex="-1"></main>`;
-      root = app; sky = $('.sky', app); text = $('main', app); tiles = $$('.t', app);
-      $('#tone').hidden = false; setTone(tone); $('#tone').onclick = () => setTone(tone === 'dark' ? 'light' : 'dark');
+      root = app; rects = [];
+      app.innerHTML = `<div class="top"><a class="home" href="#altitude" aria-label="Overspace home"><i class="mark"></i></a><nav aria-label="Main"><a href="#altitude-street">Work</a><a href="#altitude-services">Services</a><a href="#altitude-studio">Studio</a><a href="#altitude-contact">Contact</a></nav></div><div class="sky">${D.cases.map(c => `<a class="t" href="#altitude-work-${c.slug}" aria-label="${c.client}: ${c.title}">${img(c.cover, '', `style="object-position:${c.pos}"`)}<span class="cap"><b>${c.client}</b>${c.title}</span></a>`).join('')}<a class="t slot" href="#altitude-contact" aria-label="Your project, from mid-January"><span class="cap"><b>Your project</b><span>mid-January</span></span></a></div><main tabindex="-1"></main>${capacity}<dialog class="who" aria-labelledby="who"></dialog>`;
+      sky = $('.sky', app); text = $('main', app); tiles = $$('.t', app); sheet = $('dialog', app);
+      const o = document.createElement('div'); o.id = 'opts';
+      o.innerHTML = `<label>Tagline <select name="line">${taglines.map((t, i) => `<option value="${i}">${t}</option>`).join('')}</select></label><label>Capacity <select name="cap">${Object.entries(caps).map(k => `<option value="${k[0]}">${k[1]}</option>`).join('')}</select></label><button type="button"></button>`;
+      $('#switch').append(o); set({});
+      $('[name=line]', o).onchange = e => set({ line: +e.target.value }); $('[name=cap]', o).onchange = e => set({ cap: e.target.value }); $('button', o).onclick = () => set({ tone: opt.tone === 'dark' ? 'light' : 'dark' });
+      const shut = () => location.hash = '#altitude-' + level;
+      sheet.oncancel = e => { e.preventDefault(); shut(); }; sheet.onclick = e => { if (e.target === sheet && !sheet.classList.contains('moving') || e.target.closest('.shut')) shut(); };
+      const tab = $('.edge', app); let over = false;
+      $('button', tab).onclick = () => { if (!over) edge(!tab.classList.contains('open')); };
+      tab.onpointerenter = e => { if (e.pointerType === 'mouse') edge(over = true); }; tab.onpointerleave = e => { if (e.pointerType === 'mouse') edge(over = false); };
       $('.home', app).onclick = e => { if (level === 'home') { e.preventDefault(); location.hash = '#altitude-far'; } }; // home, from home: one step further out
-      app.onwheel = e => { if (level !== 'home' && level !== 'far' || performance.now() < settled) return; pull = Math.max(0, pull + e.deltaY); if (pull > 160) { pull = 0; step(1); } };
+      const outer = () => level === 'home' || level === 'far';
+      app.onwheel = e => { if (!outer() || performance.now() < settled) return; pull = Math.max(0, pull + e.deltaY); if (pull > 160) { pull = 0; step(1); } };
       app.ontouchstart = e => pull = e.touches[0].clientY;
-      app.ontouchend = e => { if ((level === 'home' || level === 'far') && pull - e.changedTouches[0].clientY > 70) step(1); pull = 0; };
+      app.ontouchend = e => { if (outer() && pull - e.changedTouches[0].clientY > 70) step(1); pull = 0; };
       sky.onpointerover = e => hold = !!e.target.closest('.t'); sky.onpointerleave = () => hold = false;
       sky.onfocusin = () => hold = true; sky.onfocusout = () => hold = false;
       addEventListener('resize', re); raf = requestAnimationFrame(drift);
     },
-    unmount() { turn++; $('#tone').hidden = true; root.onwheel = root.ontouchstart = root.ontouchend = null; delete document.body.dataset.tone; cancelAnimationFrame(raf); removeEventListener('resize', re); delete document.body.dataset.l; delete root.dataset.l; root.classList.remove('still'); level = ''; },
-    show, key(e) { if (e.key === '-' || e.key === 'ArrowUp' && level === 'home') step(-1); if (e.key === '+' || e.key === '=') step(1); if (e.key === 'Escape') level === 'studio' && slugNow ? location.hash = '#altitude-studio' : step(-1); },
+    unmount() {
+      turn++; cancelAnimationFrame(raf); removeEventListener('resize', re); $('#opts')?.remove();
+      root.onwheel = root.ontouchstart = root.ontouchend = null; root.classList.remove('still', 'under'); root.removeAttribute('style');
+      delete root.dataset.l; ['l', 'tone', 'cap'].forEach(k => delete document.body.dataset[k]); level = '';
+    },
+    show,
+    key(e) {
+      if (sheet.open) { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) location.hash = '#altitude-studio-' + D.team[(D.team.indexOf(person(sheet.dataset.id)) + d + D.team.length) % D.team.length].id; return; }
+      if (e.key === '-' || e.key === 'Escape' || e.key === 'ArrowUp' && level === 'home') step(-1);
+      if (e.key === '+' || e.key === '=') step(1);
+    },
   };
 })();
