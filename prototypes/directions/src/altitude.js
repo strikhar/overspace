@@ -6,7 +6,7 @@ dirs.altitude = (() => {
   const person = s => D.team.find(t => t.id === s), full = 'At capacity · Booking mid-January';
   // light or dark: a choice for the preview, remembered in this browser
   let tone = 'dark'; try { tone = localStorage.altitudeTone || tone; } catch { }
-  const setTone = t => { tone = t; document.body.dataset.tone = t; $('#tone').textContent = t === 'dark' ? 'See it light' : 'See it dark'; try { localStorage.altitudeTone = t; } catch { } };
+  const setTone = t => { tone = t; document.body.dataset.tone = t; $('#tone').ariaLabel = t === 'dark' ? 'Switch to light' : 'Switch to dark'; $('#tone').textContent = t === 'dark' ? 'Light' : 'Dark'; try { localStorage.altitudeTone = t; } catch { } };
   const N = D.cases.length, W = () => root.clientWidth, topY = () => $('.top', root).offsetHeight;
   const byIndustry = D.sectors.map(s => [s, D.cases.filter(c => c.sectors[0] === s)]).filter(g => g[1].length);
   const orbit = i => { // two slow rings around the headline
