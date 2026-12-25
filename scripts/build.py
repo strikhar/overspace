@@ -256,7 +256,8 @@ def pairs(items):
 
 def blocks(items, r):
     def fig(f):  # a picture on its own row shows at half its pixels at most, so it stays sharp on retina screens
-        size = " class=half" if f.get("half") else f' style="max-width:{webp_size(f["src"])[0] // 2}px"'
+        w = webp_size(f["src"])[0]
+        size = " class=half" if f.get("half") else f'{" class=wide" if w >= 2800 else ""} style="max-width:{w // 2}px"'
         return f'<figure{size}>{film(f["src"], r, f["cap"]) if f.get("video") else img(f["src"], r, f["cap"], "loading=lazy ")}<figcaption>{E(f["cap"])}</figcaption></figure>'
     return "".join(section(b["title"], ps(b.get("paras", [])) + ul(b.get("points")),
                            f'<div class="figs">{"".join(fig(f) for f in b["figs"])}</div>' if b.get("figs") else "") for b in items)

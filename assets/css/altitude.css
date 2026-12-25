@@ -524,9 +524,9 @@ dt {
 figure:not(.half) {
   grid-column: 1/-1;
 }
-/* a picture on its own row lines up with the text; its max-width is set by scripts/build.py */
+/* a picture on its own row lines up with the text, or takes the whole width if its file is large enough; scripts/build.py decides */
 @media (min-width: 701px) {
-  .figs figure:not(.half) {
+  .figs figure:not(.half, .wide) {
     margin-left: calc((100% - 24px) * 5 / 12 + 24px);
   }
   body[data-l="work"] main {
