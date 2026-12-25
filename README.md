@@ -49,9 +49,9 @@ Export pictures at 1650px wide or more (1440 for one of a pair): the build shows
 retina screens. A narrower file shows smaller, and one of 2800px or more gets the whole width.
 The cover also needs a copy 480px wide called `cover-480.webp` in the same folder.
 
-A picture can be a short silent loop. Put `x.mp4` next to `x.webp`, its first frame, and add `"video": True` to the picture in
-`content.py`. Both are 1600px wide, for the same reason. The page plays a video only while it's on screen, with a pause button, and
-shows the first frame to visitors who prefer less motion.
+A picture can be a short silent video. Put `x.mp4` next to `x.webp`, its first frame, and add `"video": True` to the picture in
+`content.py`. Both are 1600px wide, for the same reason. The page plays it once, when it comes on screen, and then offers a replay.
+Visitors who prefer less motion see the first frame and a play button. Show one moment per video, with a clear end.
 
 ## Preview locally
 

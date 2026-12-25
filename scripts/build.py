@@ -106,9 +106,9 @@ def img(src, r, alt="", attrs=""):
 
 
 def film(poster, r, label):
-    """A silent loop: x.mp4, with its first frame in x.webp. altitude.js plays it while it's on screen; without JavaScript it has the browser's controls."""
+    """A short silent video: x.mp4, with its first frame in x.webp. altitude.js plays it once, when it comes on screen; without JavaScript it has the browser's controls."""
     w, h = webp_size(poster)
-    return f'<video src="{r}{asset(poster.replace(".webp", ".mp4"))}" poster="{r}{poster}" width="{w}" height="{h}" aria-label="{E(label)}" controls muted loop playsinline preload="none"></video>'
+    return f'<video src="{r}{asset(poster.replace(".webp", ".mp4"))}" poster="{r}{poster}" width="{w}" height="{h}" aria-label="{E(label)}" controls muted playsinline preload="none"></video>'
 
 
 def write(rel, s):

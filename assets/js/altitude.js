@@ -200,18 +200,19 @@
     films(); tick();
   }
 
-  /* ---- Silent videos play while they are on screen, unless the visitor paused them or prefers less motion ---- */
+  /* ---- Silent videos play once, when they come on screen, unless the visitor paused them or prefers less motion ---- */
   const watch = new IntersectionObserver(seen => seen.forEach(({ target: v, isIntersecting }) => {
     if (!isIntersecting) v.pause();
     else if (!calm.matches && !v.held) v.play().catch(() => { }); // some phones refuse, for example to save battery: the button still works
-  }), { threshold: .3 });
+  }), { threshold: .5 });
   function films() {
     watch.disconnect();
     $$('video', text).forEach(v => {
-      const b = document.createElement('button'), say = () => { b.textContent = v.paused ? 'Play' : 'Pause'; b.setAttribute('aria-label', `${b.textContent} video: ${v.getAttribute('aria-label')}`); };
+      const b = document.createElement('button'), say = () => { b.textContent = v.ended ? 'Replay' : v.paused ? 'Play' : 'Pause'; b.setAttribute('aria-label', `${b.textContent} video: ${v.getAttribute('aria-label')}`); };
       v.controls = false; v.muted = true;
       b.type = 'button'; b.onclick = () => { v.held = !v.paused; v.held ? v.pause() : v.play().catch(() => { }); };
       v.onplay = v.onpause = say; say();
+      v.onended = () => { v.held = true; say(); };
       v.nextElementSibling.append(b);
       watch.observe(v);
     });
