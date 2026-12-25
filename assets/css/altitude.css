@@ -524,6 +524,23 @@ dt {
 figure:not(.half) {
   grid-column: 1/-1;
 }
+/* a picture on its own row lines up with the text; its max-width is set by scripts/build.py */
+@media (min-width: 701px) {
+  .figs figure:not(.half) {
+    margin-left: calc((100% - 24px) * 5 / 12 + 24px);
+  }
+  body[data-l="work"] main {
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+  /* the headline sits beside the opening picture, which altitude.js puts in the right column */
+  .js .chead {
+    grid-template-columns: 1fr;
+    align-content: start;
+    width: calc((100% - 24px) * 5 / 12);
+    min-height: var(--pic, 0);
+  }
+}
 .figs img {
   width: 100%;
   border-radius: 6px;
@@ -1344,6 +1361,7 @@ html:not(.js) [data-l="home"] .planet {
 }
 html:not(.js) .cover {
   width: 100%;
+  max-width: 800px;
   border-radius: 6px;
   margin-bottom: 40px;
 }

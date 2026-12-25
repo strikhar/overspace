@@ -61,14 +61,17 @@
       });
       return { h: Math.max(...y), at: i => pos[i] };
     },
-    work(slug) { // one project fills the screen, and the others fly past it
-      const w = W(), t = topY() + 12, m = 24, h = Math.min(H() * .64, (w - 48) * .62), f = slugs.indexOf(slug), o = rects[f];
+    work(slug) { // one project comes close, beside its headline, and the others fly past it
+      const w = W(), t = topY() + 12, f = slugs.indexOf(slug), o = rects[f], slim = innerWidth <= 700;
+      const full = Math.min(w - 48, 1440), pw = slim ? full : Math.round((full - 24) * 7 / 12), x = Math.round((w + full) / 2 - pw); // the text column in .blk
+      const pic = $('img', tiles[f]), h = Math.round(slim ? Math.min(H() * .64, pw * .62) : pw * Math.min(.72, pic.getAttribute('height') / pic.getAttribute('width')));
+      root.style.setProperty('--pic', h + 'px');
       const cx = o.x + o.w / 2, cy = o.y + o.h / 2;
       return {
-        h: 0, pad: t + h + 40, at: i => {
-          if (i === f) return { x: m, y: t, w: w - m * 2, h, r: 6 };
+        h: 0, pad: slim ? t + h + 40 : t, at: i => {
+          if (i === f) return { x, y: t, w: pw, h, r: 6 };
           const q = rects[i];
-          return { x: w / 2 + (q.x + q.w / 2 - cx) * 5 - q.w, y: t + h / 2 + (q.y + q.h / 2 - cy) * 5 - q.h, w: q.w * 2, h: q.h * 2, r: 4, o: 0 };
+          return { x: x + pw / 2 + (q.x + q.w / 2 - cx) * 5 - q.w, y: t + h / 2 + (q.y + q.h / 2 - cy) * 5 - q.h, w: q.w * 2, h: q.h * 2, r: 4, o: 0 };
         }
       };
     },
