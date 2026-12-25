@@ -45,6 +45,8 @@ them new places and sizes, so moving between pages reads as going up or down.
 ## Adding a project
 
 Add it to `CASES` in `scripts/content.py`, with images in `assets/work/<slug>/` (WebP).
+Export pictures at 1650px wide or more (1440 for one of a pair): the build shows them at half their pixels at most, so they stay sharp on
+retina screens. A narrower file shows smaller, and one of 2800px or more gets the whole width.
 The cover also needs a copy 480px wide called `cover-480.webp` in the same folder.
 
 ## Preview locally
