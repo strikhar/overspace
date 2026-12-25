@@ -1,4 +1,4 @@
-/* Altitude. The same 19 project pictures stay on the page the whole time. Each page only gives them
+/* Altitude. The same 20 project pictures stay on the page the whole time. Each page only gives them
    new places and sizes, so moving between pages reads as going up or down.
 
    Every page is a complete HTML file (scripts/build.py). A click fetches the next file, moves the
@@ -143,7 +143,7 @@
     return files.get(key);
   }
   function absolute(doc, url) {
-    for (const [sel, attr] of [['a[href],link[rel=canonical]', 'href'], ['img[src],iframe[src]', 'src']])
+    for (const [sel, attr] of [['a[href],link[rel=canonical]', 'href'], ['img[src],iframe[src],video[src]', 'src'], ['video[poster]', 'poster']])
       $$(sel, doc).forEach(e => e.setAttribute(attr, new URL(e.getAttribute(attr), url).href));
     $$('img[srcset]', doc).forEach(e => e.setAttribute('srcset', e.getAttribute('srcset').replace(/[^\s,]+(?= \d+w)/g, s => new URL(s, url).href)));
   }
@@ -197,7 +197,24 @@
         $('main', text).append(h);
       });
     }
-    tick();
+    films(); tick();
+  }
+
+  /* ---- Silent videos play while they are on screen, unless the visitor paused them or prefers less motion ---- */
+  const watch = new IntersectionObserver(seen => seen.forEach(({ target: v, isIntersecting }) => {
+    if (!isIntersecting) v.pause();
+    else if (!calm.matches && !v.held) v.play().catch(() => { }); // some phones refuse, for example to save battery: the button still works
+  }), { threshold: .3 });
+  function films() {
+    watch.disconnect();
+    $$('video', text).forEach(v => {
+      const b = document.createElement('button'), say = () => { b.textContent = v.paused ? 'Play' : 'Pause'; b.setAttribute('aria-label', `${b.textContent} video: ${v.getAttribute('aria-label')}`); };
+      v.controls = false; v.muted = true;
+      b.type = 'button'; b.onclick = () => { v.held = !v.paused; v.held ? v.pause() : v.play().catch(() => { }); };
+      v.onplay = v.onpause = say; say();
+      v.nextElementSibling.append(b);
+      watch.observe(v);
+    });
   }
 
   async function show(l, slug, n, y) {
@@ -342,6 +359,7 @@
     place(true); sky.classList.add('ready');
     if (level === 'map' || level === 'far') fill();
   }
+  if (!$('figcaption button', text)) films();
   tick(); setInterval(tick, 10000);
   if (history.state?.y) scrollTo(0, history.state.y);
   document.fonts?.ready.then(() => { if (level !== 'work') place(true); if (level === 'map') fill(); }); // the headline may have changed height

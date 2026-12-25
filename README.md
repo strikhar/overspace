@@ -34,7 +34,7 @@ If `booked` drops below `per_month`, they say how many slots are open this month
 
 ## How the pages work
 
-The design is called Altitude. The same 19 project pictures stay on the page the whole time, and each page gives
+The design is called Altitude. The same 20 project pictures stay on the page the whole time, and each page gives
 them new places and sizes, so moving between pages reads as going up or down.
 
 - Every page is a complete HTML file with its own address, its full text, all the projects and the footer. It reads fine without JavaScript.
@@ -48,6 +48,10 @@ Add it to `CASES` in `scripts/content.py`, with images in `assets/work/<slug>/` 
 Export pictures at 1650px wide or more (1440 for one of a pair): the build shows them at half their pixels at most, so they stay sharp on
 retina screens. A narrower file shows smaller.
 The cover also needs a copy 480px wide called `cover-480.webp` in the same folder.
+
+A picture can be a short silent loop. Put `x.mp4` next to `x.webp`, its first frame, and add `"video": True` to the picture in
+`content.py`. Both are 1600px wide, for the same reason. The page plays a video only while it's on screen, with a pause button, and
+shows the first frame to visitors who prefer less motion.
 
 ## Preview locally
 
