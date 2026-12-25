@@ -524,7 +524,26 @@ dt {
 figure:not(.half) {
   grid-column: 1/-1;
 }
-.figs img {
+/* a picture on its own row lines up with the text, or takes the whole width if its file is large enough; scripts/build.py decides */
+@media (min-width: 701px) {
+  .figs figure:not(.half, .wide) {
+    margin-left: calc((100% - 24px) * 5 / 12 + 24px);
+  }
+  body[data-l="work"] main {
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+  /* the headline sits beside the opening picture, which altitude.js puts in the right column */
+  .js .chead {
+    grid-template-columns: 1fr;
+    align-content: start;
+    width: calc((100% - 24px) * 5 / 12);
+    min-height: var(--pic, 0);
+  }
+}
+.figs img,
+.figs video {
+  display: block;
   width: 100%;
   border-radius: 6px;
   background: color-mix(in srgb, var(--ink) 5%, transparent);
@@ -533,6 +552,28 @@ figcaption {
   color: var(--dim);
   font-size: 15px;
   margin-top: 8px;
+}
+.figs video {
+  height: auto;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+/* a video's caption, with the pause button altitude.js adds */
+video + figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+figcaption button {
+  flex: none;
+  align-self: start;
+  min-width: 44px;
+  padding: 12px 0;
+  margin: -12px 0;
+  text-align: right;
+  color: var(--dim);
+}
+figcaption button:hover {
+  color: var(--ink);
 }
 .next {
   margin-top: 120px;
@@ -1344,6 +1385,7 @@ html:not(.js) [data-l="home"] .planet {
 }
 html:not(.js) .cover {
   width: 100%;
+  max-width: 800px;
   border-radius: 6px;
   margin-bottom: 40px;
 }

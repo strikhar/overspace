@@ -51,10 +51,11 @@ in the US, for Virginia and North Carolina, and apps featured as Apple's App of 
 - HousingAnywhere (proptech): marketing site, search and booking on every screen size, for a platform where 18 million people a year look for a home: https://overspace.co/work/housinganywhere.html
 - Agenteur (HR tech & AI): zero-to-one MVP in eight weeks: https://overspace.co/work/agenteur.html
 - Hirement (HR tech): logo, design system and product UI: https://overspace.co/work/hirement.html
+- Holy Ground (publishing): website, long-form articles and a Bible reader: https://overspace.co/work/holy-ground.html
 - Showcase (HR tech): video job applications, from MVP definition to iOS app, web app and dashboard: https://overspace.co/work/showcase.html
 - Corner Table (hospitality): iOS app for bar and restaurant regulars and venue owners: https://overspace.co/work/corner-table.html
 - Solyd (e-commerce): community cashback MVP with a store widget and a Shopify app: https://overspace.co/work/solyd.html
-- TBSJ (translation): website and translation tools for a Japanese and English agency: https://overspace.co/work/tbsj.html
+- TBSJ (translation, machine learning): editor, quality scoring and website for a Japanese and English translation agency: https://overspace.co/work/tbsj.html
 - Ring4 (business phone lines): web admin panel and iOS app refresh: https://overspace.co/work/ring4.html
 - Flex (fitness marketplace): iOS app for buying and selling gym passes: https://overspace.co/work/flex.html
 - Synchro (events & social): iOS app for finding events nearby: https://overspace.co/work/synchro.html

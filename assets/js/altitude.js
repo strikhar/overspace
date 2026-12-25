@@ -1,4 +1,4 @@
-/* Altitude. The same 19 project pictures stay on the page the whole time. Each page only gives them
+/* Altitude. The same 20 project pictures stay on the page the whole time. Each page only gives them
    new places and sizes, so moving between pages reads as going up or down.
 
    Every page is a complete HTML file (scripts/build.py). A click fetches the next file, moves the
@@ -61,14 +61,17 @@
       });
       return { h: Math.max(...y), at: i => pos[i] };
     },
-    work(slug) { // one project fills the screen, and the others fly past it
-      const w = W(), t = topY() + 12, m = 24, h = Math.min(H() * .64, (w - 48) * .62), f = slugs.indexOf(slug), o = rects[f];
+    work(slug) { // one project comes close, beside its headline, and the others fly past it
+      const w = W(), t = topY() + 12, f = slugs.indexOf(slug), o = rects[f], slim = innerWidth <= 700;
+      const full = Math.min(w - 48, 1440), pw = slim ? full : Math.round((full - 24) * 7 / 12), x = Math.round((w + full) / 2 - pw); // the text column in .blk
+      const pic = $('img', tiles[f]), h = Math.round(slim ? Math.min(H() * .64, pw * .62) : pw * Math.min(.72, pic.getAttribute('height') / pic.getAttribute('width')));
+      root.style.setProperty('--pic', h + 'px');
       const cx = o.x + o.w / 2, cy = o.y + o.h / 2;
       return {
-        h: 0, pad: t + h + 40, at: i => {
-          if (i === f) return { x: m, y: t, w: w - m * 2, h, r: 6 };
+        h: 0, pad: slim ? t + h + 40 : t, at: i => {
+          if (i === f) return { x, y: t, w: pw, h, r: 6 };
           const q = rects[i];
-          return { x: w / 2 + (q.x + q.w / 2 - cx) * 5 - q.w, y: t + h / 2 + (q.y + q.h / 2 - cy) * 5 - q.h, w: q.w * 2, h: q.h * 2, r: 4, o: 0 };
+          return { x: x + pw / 2 + (q.x + q.w / 2 - cx) * 5 - q.w, y: t + h / 2 + (q.y + q.h / 2 - cy) * 5 - q.h, w: q.w * 2, h: q.h * 2, r: 4, o: 0 };
         }
       };
     },
@@ -140,7 +143,7 @@
     return files.get(key);
   }
   function absolute(doc, url) {
-    for (const [sel, attr] of [['a[href],link[rel=canonical]', 'href'], ['img[src],iframe[src]', 'src']])
+    for (const [sel, attr] of [['a[href],link[rel=canonical]', 'href'], ['img[src],iframe[src],video[src]', 'src'], ['video[poster]', 'poster']])
       $$(sel, doc).forEach(e => e.setAttribute(attr, new URL(e.getAttribute(attr), url).href));
     $$('img[srcset]', doc).forEach(e => e.setAttribute('srcset', e.getAttribute('srcset').replace(/[^\s,]+(?= \d+w)/g, s => new URL(s, url).href)));
   }
@@ -194,7 +197,25 @@
         $('main', text).append(h);
       });
     }
-    tick();
+    films(); tick();
+  }
+
+  /* ---- Silent videos play once, when they come on screen, unless the visitor paused them or prefers less motion ---- */
+  const watch = new IntersectionObserver(seen => seen.forEach(({ target: v, isIntersecting }) => {
+    if (!isIntersecting) v.pause();
+    else if (!calm.matches && !v.held) v.play().catch(() => { }); // some phones refuse, for example to save battery: the button still works
+  }), { threshold: .5 });
+  function films() {
+    watch.disconnect();
+    $$('video', text).forEach(v => {
+      const b = document.createElement('button'), say = () => { b.textContent = v.ended ? 'Replay' : v.paused ? 'Play' : 'Pause'; b.setAttribute('aria-label', `${b.textContent} video: ${v.getAttribute('aria-label')}`); };
+      v.controls = false; v.muted = true;
+      b.type = 'button'; b.onclick = () => { v.held = !v.paused; v.held ? v.pause() : v.play().catch(() => { }); };
+      v.onplay = v.onpause = say; say();
+      v.onended = () => { v.held = true; say(); };
+      v.nextElementSibling.append(b);
+      watch.observe(v);
+    });
   }
 
   async function show(l, slug, n, y) {
@@ -339,6 +360,7 @@
     place(true); sky.classList.add('ready');
     if (level === 'map' || level === 'far') fill();
   }
+  if (!$('figcaption button', text)) films();
   tick(); setInterval(tick, 10000);
   if (history.state?.y) scrollTo(0, history.state.y);
   document.fonts?.ready.then(() => { if (level !== 'work') place(true); if (level === 'map') fill(); }); // the headline may have changed height

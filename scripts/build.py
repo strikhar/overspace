@@ -8,7 +8,7 @@ Writes: index.html, studio.html, approach.html, contact.html, work/index.html, w
         services/index.html, services/<slug>.html, 404.html, sitemap.xml, robots.txt
 No dependencies beyond the Python standard library.
 
-Every page is complete on its own: its text, all 19 projects and the footer are in the HTML.
+Every page is complete on its own: its text, all 20 projects and the footer are in the HTML.
 assets/js/altitude.js then moves the projects into place and swaps pages without a reload.
 """
 import hashlib
@@ -105,6 +105,12 @@ def img(src, r, alt="", attrs=""):
     return f'<img src="{r}{src}" width="{w}" height="{h}" alt="{E(alt)}" {attrs}decoding="async">'
 
 
+def film(poster, r, label):
+    """A short silent video: x.mp4, with its first frame in x.webp. altitude.js plays it once, when it comes on screen; without JavaScript it has the browser's controls."""
+    w, h = webp_size(poster)
+    return f'<video src="{r}{asset(poster.replace(".webp", ".mp4"))}" poster="{r}{poster}" width="{w}" height="{h}" aria-label="{E(label)}" controls muted playsinline preload="none"></video>'
+
+
 def write(rel, s):
     p = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -162,7 +168,7 @@ def head(title, desc, r, path, level):
 
 
 def tile(c, r, level, slug):
-    """A project. The same 19 are on every page, and altitude.js gives them their places."""
+    """A project. The same 20 are on every page, and altitude.js gives them their places."""
     w, h = webp_size(c["cover"])
     small = f"assets/work/{c['slug']}/cover-480.webp"
     sizes = "100vw" if slug == c["slug"] else "(max-width: 700px) 100vw, 50vw" if level == "street" else "96px"
@@ -249,8 +255,10 @@ def pairs(items):
 
 
 def blocks(items, r):
-    def fig(f):
-        return f'<figure{" class=half" if f.get("half") else ""}>{img(f["src"], r, f["cap"], "loading=lazy ")}<figcaption>{E(f["cap"])}</figcaption></figure>'
+    def fig(f):  # a picture on its own row shows at half its pixels at most, so it stays sharp on retina screens
+        w = webp_size(f["src"])[0]
+        size = " class=half" if f.get("half") else f'{" class=wide" if w >= 2800 else ""} style="max-width:{w // 2}px"'
+        return f'<figure{size}>{film(f["src"], r, f["cap"]) if f.get("video") else img(f["src"], r, f["cap"], "loading=lazy ")}<figcaption>{E(f["cap"])}</figcaption></figure>'
     return "".join(section(b["title"], ps(b.get("paras", [])) + ul(b.get("points")),
                            f'<div class="figs">{"".join(fig(f) for f in b["figs"])}</div>' if b.get("figs") else "") for b in items)
 

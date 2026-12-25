@@ -434,6 +434,7 @@ PAGES = [
                   ("atriumhq", "A site built from the same components as the app."),
                   ("housinganywhere", "Separate answers for tenants and landlords."),
                   ("method", "Twenty-plus pages with custom illustrations."),
+                  ("holy-ground", "Articles, a home page and a Bible reader."),
                   ("tbsj", "A new site for a translation agency.")],
         "faq": [("Do you build the website or only design it?", "We design it and hand over a system your developers can build from. Ask us about the build when you write, so we can plan it with whoever is doing it."),
                 ("Do you do branding?", "Yes, usually together with the product. Hirement got its logo and Giftly its refreshed identity alongside the product design, so both look like one company."),
