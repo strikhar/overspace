@@ -61,14 +61,14 @@
       });
       return { h: Math.max(...y), at: i => pos[i] };
     },
-    work(slug) { // one project comes close, beside its headline, and the others fly past it
-      const w = W(), t = topY() + 12, f = slugs.indexOf(slug), o = rects[f], slim = innerWidth <= 700;
-      const full = Math.min(w - 48, 1440), pw = slim ? full : Math.round((full - 24) * 7 / 12), x = Math.round((w + full) / 2 - pw); // the text column in .blk
-      const pic = $('img', tiles[f]), h = Math.round(slim ? Math.min(H() * .64, pw * .62) : pw * Math.min(.72, pic.getAttribute('height') / pic.getAttribute('width')));
+    work(slug) { // one project comes close, beside its headline or, with a showreel, above it, and the others fly past it
+      const w = W(), t = topY() + 12, f = slugs.indexOf(slug), o = rects[f], slim = innerWidth <= 700, film = !!tiles[f].dataset.film, over = slim || film;
+      const full = Math.min(w - 48, 1440), pw = over ? full : Math.round((full - 24) * 7 / 12), x = Math.round((w + full) / 2 - pw); // the text column in .blk
+      const pic = $('img', tiles[f]), h = Math.round(film ? pw * pic.getAttribute('height') / pic.getAttribute('width') : slim ? Math.min(H() * .64, pw * .62) : pw * Math.min(.72, pic.getAttribute('height') / pic.getAttribute('width')));
       root.style.setProperty('--pic', h + 'px');
       const cx = o.x + o.w / 2, cy = o.y + o.h / 2;
       return {
-        h: 0, pad: slim ? t + h + 40 : t, at: i => {
+        h: 0, pad: over ? t + h + (slim ? 40 : 56) : t, at: i => {
           if (i === f) return { x, y: t, w: pw, h, r: 6 };
           const q = rects[i];
           return { x: x + pw / 2 + (q.x + q.w / 2 - cx) * 5 - q.w, y: t + h / 2 + (q.y + q.h / 2 - cy) * 5 - q.h, w: q.w * 2, h: q.h * 2, r: 4, o: 0 };
@@ -118,6 +118,52 @@
     sky.style.height = p.h + (/^(home|map|street)$/.test(level) ? heightOf('.foot') : 0) + 'px';
     text.style.paddingTop = (p.pad || 0) + 'px';
     if (instant) { root.offsetWidth; root.classList.remove('still'); }
+    cue(p.at, instant);
+  }
+
+  /* ---- Showreels. A project with one plays it over its cover, on the Work page and on its own page: once, when it comes on
+     screen, unless the visitor paused it or prefers less motion. Each has a button beside its link, because a link can't hold one. ---- */
+  const icon = { Pause: 'M12 10h3v12h-3zM17 10h3v12h-3z', Play: 'M13 10.5v11l8.5-5.5z', Replay: 'M16 10.5V7.5l-5 4 5 4v-3a4.5 4.5 0 1 1-4.5 4.5h-2A6.5 6.5 0 1 0 16 10.5z' };
+  const reels = tiles.flatMap((t, i) => t.dataset.film ? [{ t, i, b: document.createElement('button'), film: new URL(t.dataset.film, location).href, small: new URL(t.dataset.small, location).href }] : []);
+  let moving = 0;
+  const live = r => level === 'street' || level === 'work' && slugs[r.i] === slugNow;
+  function say(r) {
+    const word = r.v && !r.v.paused && !r.v.ended ? 'Pause' : r.done ? 'Replay' : 'Play';
+    r.b.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${icon[word]}"/></svg>`;
+    r.b.setAttribute('aria-label', `${word} the ${$('.cap b', r.t).textContent} showreel`);
+  }
+  function play(r) {
+    const src = level === 'work' && innerWidth > 700 ? r.film : r.src || r.small; // the full copy only where it is shown large
+    if (r.src !== src) {
+      const old = r.v, v = document.createElement('video');
+      Object.assign(v, { muted: true, playsInline: true, src, currentTime: old && !old.ended ? old.currentTime : 0 });
+      v.setAttribute('aria-hidden', 'true');
+      v.onplaying = () => { v.classList.add('on'); old?.remove(); };
+      v.onplay = v.onpause = () => say(r);
+      v.onended = () => { r.done = true; say(r); };
+      old?.pause(); r.v = v; r.src = src; r.t.append(v);
+    }
+    r.done = false;
+    r.v.play().catch(() => { }); // some phones refuse, for example to save battery: the button still works
+  }
+  const auto = r => { if (r.seen && live(r) && !r.held && !r.done && !calm.matches && !navigator.connection?.saveData) play(r); };
+  const flip = r => { r.held = !!r.v && !r.v.paused; r.held ? r.v.pause() : play(r); };
+  const audience = new IntersectionObserver(seen => seen.forEach(({ target, isIntersecting }) => {
+    const r = reels.find(r => r.t === target);
+    r.seen = isIntersecting;
+    if (!r.seen) r.v?.pause(); else if (!moving) auto(r);
+  }), { threshold: .5 });
+  reels.forEach(r => {
+    r.b.type = 'button'; r.b.className = 'reel'; r.b.onclick = () => flip(r);
+    r.t.after(r.b); say(r); audience.observe(r.t);
+  });
+  function cue(at, instant) { // after the pictures have moved
+    clearTimeout(moving);
+    reels.forEach(r => { r.b.classList.remove('on'); if (!live(r)) r.v?.pause(); });
+    moving = setTimeout(() => {
+      moving = 0;
+      reels.filter(live).forEach(r => { const p = at(r.i); move(r.b, p.x + p.w - 52, p.y + p.h - 52); r.b.classList.add('on'); auto(r); });
+    }, instant || calm.matches ? 0 : 1000);
   }
 
   function drift(t) {
@@ -236,6 +282,7 @@
     if (l === 'work' && level === 'work') { // project to project: go up to the street first
       level = 'street'; place(false); await wait(520); if (n !== turn) return;
     }
+    if (l === 'work') reels.forEach(r => { r.done = false; }); // a project's own page starts its showreel again
     level = l; slugNow = slug; document.body.dataset.l = l; settled = performance.now() + 1100;
     place(false);
     tiles.forEach((t, i) => t.classList.toggle('focus', l === 'work' && slugs[i] === slug));
@@ -305,6 +352,8 @@
     const a = e.target.closest('a');
     if (!ours(a) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
+    const reel = level === 'work' && a.matches('.focus') && reels.find(r => r.t === a);
+    if (reel) { flip(reel); return; } // on its own page the picture is the video
     if (a.matches('.home') && level === 'home') visit(new URL('#far', a.href), 'push'); // home, from home: one step further out
     else visit(new URL(a.href), sheet.contains(a) ? 'replace' : 'push');
   });

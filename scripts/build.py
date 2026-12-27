@@ -113,6 +113,17 @@ def film(poster, r, label):
     return f'<video poster="{r}{poster}" width="{w}" height="{h}" aria-label="{E(label)}" controls muted playsinline preload="none">{phone}<source src="{r}{asset(mp4)}" type="video/mp4"></video>'
 
 
+def showreel(c):
+    """The mp4 next to a project's cover, if there is one. It then plays on the cover, on the Work page and above the title of the case study."""
+    mp4 = c["cover"].replace(".webp", ".mp4")
+    if not os.path.exists(os.path.join(ROOT, mp4)):
+        return None
+    if any(f["src"] == c["cover"] for b in c["blocks"] for f in b.get("figs", [])):
+        raise SystemExit(f"{c['slug']}: the showreel is already above the title, so take it out of the blocks")
+    small = mp4.replace(".mp4", "-small.mp4")
+    return mp4, small if os.path.exists(os.path.join(ROOT, small)) else mp4
+
+
 def write(rel, s):
     p = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -175,7 +186,9 @@ def tile(c, r, level, slug):
     small = f"assets/work/{c['slug']}/cover-480.webp"
     sizes = "100vw" if slug == c["slug"] else "(max-width: 700px) 100vw, 50vw" if level == "street" else "96px"
     note = f'<small>{E(c["note"])}</small>' if c.get("note") else ""
-    return (f'<a class="t" href="{r}work/{c["slug"]}.html" data-slug="{c["slug"]}" data-sector="{E(c["sectors"][0])}">'
+    reel = showreel(c)
+    film = f' data-film="{r}{asset(reel[0])}" data-small="{r}{asset(reel[1])}"' if reel else ""
+    return (f'<a class="t" href="{r}work/{c["slug"]}.html" data-slug="{c["slug"]}" data-sector="{E(c["sectors"][0])}"{film}>'
             f'<img src="{r}{small}" srcset="{r}{small} 480w, {r}{c["cover"]} {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="" style="object-position:{c["pos"]}" decoding="async">'
             f'<span class="cap"><b>{E(name(c))}</b> <span>{E(c.get("claim") or c["title"])}</span>{note}</span></a>')
 
@@ -333,10 +346,12 @@ def build_case(i, c):
     quotes = "".join(
         f'<section class="blk said"><h2>What {E(name(c))} said</h2><figure><blockquote>{E(q["quote"])}</blockquote><figcaption>{img(q["photo"], r, "", "loading=lazy ")}<span>{E(q["name"])}<br>{E(q["role"])}</span></figcaption></figure></section>'
         for q in C.TESTIMONIALS if q["case"] == c["slug"])
+    label = f"{name(c)}: {c['title']}"
+    cover = f'<div class="cover">{film(c["cover"], r, label)}</div>' if showreel(c) else img(c["cover"], r, label, 'class="cover" ')
     used = [s for s in S.PAGES if c["slug"] in [k for k, _ in s["cases"]]]
     page(f"work/{c['slug']}.html", "work", f"{name(c)}: {c['title']} | Overspace", c["summary"],
-         f"""<noscript>{img(c["cover"], r, f"{name(c)}: {c['title']}", 'class="cover" ')}</noscript>
-{opening(c.get("claim") or c["title"], c["summary"], "chead")}
+         f"""<noscript>{cover}</noscript>
+{opening(c.get("claim") or c["title"], c["summary"], "chead under" if showreel(c) else "chead")}
 {f'<dl class="stats">{stats}</dl>' if stats else ""}<dl class="facts">{facts}</dl>
 {blocks(c["blocks"], r)}{quotes}{section("Services in this project", services_list(used, r)) if used else ""}
 <p class="next"><span>Next project</span><a href="{nxt["slug"]}.html">{E(nxt.get("claim") or nxt["title"])}</a></p><p class="up"><a href="./">All projects</a></p>""",
