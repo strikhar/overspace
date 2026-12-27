@@ -143,7 +143,7 @@
     return files.get(key);
   }
   function absolute(doc, url) {
-    for (const [sel, attr] of [['a[href],link[rel=canonical]', 'href'], ['img[src],iframe[src],video[src]', 'src'], ['video[poster]', 'poster']])
+    for (const [sel, attr] of [['a[href],link[rel=canonical]', 'href'], ['img[src],iframe[src],source[src]', 'src'], ['video[poster]', 'poster']])
       $$(sel, doc).forEach(e => e.setAttribute(attr, new URL(e.getAttribute(attr), url).href));
     $$('img[srcset]', doc).forEach(e => e.setAttribute('srcset', e.getAttribute('srcset').replace(/[^\s,]+(?= \d+w)/g, s => new URL(s, url).href)));
   }

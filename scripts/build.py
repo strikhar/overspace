@@ -108,7 +108,9 @@ def img(src, r, alt="", attrs=""):
 def film(poster, r, label):
     """A short silent video: x.mp4, with its first frame in x.webp. altitude.js plays it once, when it comes on screen; without JavaScript it has the browser's controls."""
     w, h = webp_size(poster)
-    return f'<video src="{r}{asset(poster.replace(".webp", ".mp4"))}" poster="{r}{poster}" width="{w}" height="{h}" aria-label="{E(label)}" controls muted playsinline preload="none"></video>'
+    mp4, small = poster.replace(".webp", ".mp4"), poster.replace(".webp", "-small.mp4")
+    phone = f'<source src="{r}{asset(small)}" type="video/mp4" media="(max-width: 700px)">' if os.path.exists(os.path.join(ROOT, small)) else ""
+    return f'<video poster="{r}{poster}" width="{w}" height="{h}" aria-label="{E(label)}" controls muted playsinline preload="none">{phone}<source src="{r}{asset(mp4)}" type="video/mp4"></video>'
 
 
 def write(rel, s):
@@ -259,7 +261,7 @@ def pairs(items):
 def blocks(items, r):
     def fig(f):  # a picture on its own row shows at half its pixels at most, so it stays sharp on retina screens
         w = webp_size(f["src"])[0]
-        size = " class=half" if f.get("half") else f'{" class=wide" if w >= 2800 else ""} style="max-width:{w // 2}px"'
+        size = " class=half" if f.get("half") else " class=wide" if f.get("video") and w >= 2560 else f'{" class=wide" if w >= 2800 else ""} style="max-width:{w // 2}px"'
         return f'<figure{size}>{film(f["src"], r, f["cap"]) if f.get("video") else img(f["src"], r, f["cap"], "loading=lazy ")}<figcaption>{E(f["cap"])}</figcaption></figure>'
     return "".join(section(b["title"], ps(b.get("paras", [])) + ul(b.get("points")),
                            f'<div class="figs">{"".join(fig(f) for f in b["figs"])}</div>' if b.get("figs") else "") for b in items)

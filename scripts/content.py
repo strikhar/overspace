@@ -399,7 +399,7 @@ CASES = [
     # The projects below have no confirmed year. Add "year" to a project to show one on its page.
     {
         "slug": "holy-ground",
-        "frames": [("assets/work/holy-ground/cover.webp", "center"), ("assets/work/holy-ground/article.webp", "top"), ("assets/work/holy-ground/reader.webp", "top")],
+        "frames": [("assets/work/holy-ground/cover.webp", "center"), ("assets/work/holy-ground/showreel.webp", "center")],
         "client": "Holy Ground",
         "title": "Bible scholarship anyone can read",
         "industry": "Publishing",
@@ -410,19 +410,10 @@ CASES = [
         "summary": "Holy Ground publishes articles by scholars with a PhD for people who have never studied theology. We designed the website, the reading experience and a Bible reader.",
         "cover": "assets/work/holy-ground/cover.webp", "pos": "center",
         "blocks": [
-            {"label": "Home page", "title": "One year, ten minutes a day",
-             "paras": ["Reading the whole Bible sounds like a lot. The home page turns it into a plan: a free ebook with 365 short readings, and a page of the plan that shows what the first days look like."],
-             "figs": [{"src": "assets/work/holy-ground/home.webp", "video": True, "cap": "The reading plan slides out from behind the book."}]},
-            {"label": "Articles", "title": "Start with the question people ask",
-             "paras": ["Some articles answer things people really search for, like what the Bible says about aliens. Each one opens with a wide picture and a short answer in a box, and then takes its time.",
-                       "The page is set like a book, with one narrow column, a serif made for long reading and quotes in the margin. A list of contents sits at the side."],
-             "figs": [{"src": "assets/work/holy-ground/article.webp", "video": True, "cap": "From the question to the short answer."}]},
-            {"label": "Bible reader", "title": "A page that fits your eyes",
-             "paras": ["The reader has one job, so the text gets the whole page. People pick a book, a chapter and one of many translations, and then make the page comfortable: serif or sans serif, with the space between lines, letters and words set by hand and previewed on the verse they're reading."],
-             "figs": [{"src": "assets/work/holy-ground/reader.webp", "video": True, "cap": "Changing the typeface and line spacing."}]},
-            {"label": "Mobile", "title": "The same reader on a phone",
-             "paras": ["On a phone, the chapter, translation and text settings sit in one bar above the text. Each opens in place, so nobody loses their verse."],
-             "figs": [{"src": "assets/work/holy-ground/phones.webp", "video": True, "cap": "Reading, choosing a translation, and text settings."}]},
+            {"label": "The site", "title": "Start with the question people ask",
+             "paras": ["The home page turns a year of reading into a plan: ten minutes a day, starting with a free ebook. Articles answer the question first, like what the Bible says about aliens, and then take their time.",
+                       "The Bible reader gives the page to the text. People choose a translation, a typeface and the space between lines, and the same settings are one tap away on a phone."],
+             "figs": [{"src": "assets/work/holy-ground/showreel.webp", "video": True, "cap": "The home page, an article, the Bible reader and the phone version."}]},
         ],
     },
     {

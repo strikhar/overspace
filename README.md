@@ -50,7 +50,8 @@ retina screens. A narrower file shows smaller, and one of 2800px or more gets th
 The cover also needs a copy 480px wide called `cover-480.webp` in the same folder.
 
 A picture can be a short silent video. Put `x.mp4` next to `x.webp`, its first frame, and add `"video": True` to the picture in
-`content.py`. Both are 1600px wide, for the same reason. The page plays it once, when it comes on screen, and then offers a replay.
+`content.py`. Both are 1600px wide, for the same reason, or 2560px
+to fill the page. A big one can have a lighter copy for phones, called `x-small.mp4`. The page plays it once, when it comes on screen, and then offers a replay.
 Visitors who prefer less motion see the first frame and a play button. Show one moment per video, with a clear end.
 
 ## Preview locally
