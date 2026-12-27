@@ -326,7 +326,7 @@
   }
 
   /* ---- Start ---- */
-  const moved = { '#contact': 'contact.html', '#capacity': 'contact.html', '#work': 'work/index.html', '#services': 'services/index.html' }; // sections of the old home page
+  const moved = { '#contact': 'contact.html', '#capacity': 'contact.html', '#work': 'work/', '#services': 'services/' }; // sections of the old home page
   if (document.body.dataset.l === 'home' && moved[location.hash]) { location.replace(moved[location.hash]); return; }
   history.scrollRestoration = 'manual';
   absolute(document, new URL(location.href)); source = text.innerHTML;
