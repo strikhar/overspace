@@ -194,15 +194,17 @@ def footer(r, with_mail=True):
     two = ' class="two"'
     clocks = "".join(f'<span>{E(c["name"])} <time data-tz="{c["tz"]}"></time></span>' for c in C.CITIES)
     return f"""<footer class="foot">{mail() if with_mail else ""}<nav class="cols" aria-label="All pages">
-{col("Overspace", [("work/index.html", "Work"), ("studio.html", "Studio"), ("approach.html", "Our approach"), ("contact.html", "Availability"), ("llms.txt", "llms.txt")])}
-{col("Services", [(f"services/{s['slug']}.html", s["name"]) for s in S.PAGES] + [("services/index.html", "All services")], two)}
-{col("Work", [(f"work/{c['slug']}.html", name(c)) for c in C.CASES] + [("work/index.html", "All projects")], two)}
+{col("Overspace", [("work/", "Work"), ("studio.html", "Studio"), ("approach.html", "Our approach"), ("contact.html", "Availability"), ("llms.txt", "llms.txt")])}
+{col("Services", [(f"services/{s['slug']}.html", s["name"]) for s in S.PAGES] + [("services/", "All services")], two)}
+{col("Work", [(f"work/{c['slug']}.html", name(c)) for c in C.CASES] + [("work/", "All projects")], two)}
 {col("Elsewhere", [(u, n) for n, u in C.SITE["social"]] + [("https://chatgpt.com/" + ask, "Ask ChatGPT"), ("https://claude.ai/new" + ask, "Ask Claude")])}
 </nav><div class="base"><p>&copy; 2026 Overspace. {E(C.SITE["tagline"])}.</p><p class="clocks">{clocks}</p></div></footer>"""
 
 
 def page(path, level, title, desc, body, ld="", current="", slug="", r=None):
-    """level = how high up the page is, see plan in altitude.js."""
+    """level = how high up the page is, see plan in altitude.js.
+
+    Links go to "work/", never "work/index.html": Google counts those as two addresses."""
     if r is None:
         r = "../" * path.count("/")
 
@@ -212,7 +214,7 @@ def page(path, level, title, desc, body, ld="", current="", slug="", r=None):
     write(path, head(title, desc, r, path, level) + f"""<body data-l="{level}" data-slug="{slug}">
 <a class="skip" href="#main">Skip to content</a>
 <div id="app">
-<header class="top"><a class="home" href="{r}index.html" aria-label="Overspace home"><i class="mark"></i></a><nav aria-label="Main">{link("work/index.html", "Work", "work")}{link("services/index.html", "Services", "services")}{link("studio.html", "Studio", "studio")}{link("contact.html", "Contact", "contact")}</nav></header>
+<header class="top"><a class="home" href="{r or "./"}" aria-label="Overspace home"><i class="mark"></i></a><nav aria-label="Main">{link("work/", "Work", "work")}{link("services/", "Services", "services")}{link("studio.html", "Studio", "studio")}{link("contact.html", "Contact", "contact")}</nav></header>
 <div class="sky">
 {chr(10).join(tile(c, r, level, slug) for c in C.CASES)}
 </div>
@@ -308,13 +310,13 @@ def build_home():
     }
     site = {"@type": "WebSite", "@id": C.SITE["url"] + "/#website", "url": C.SITE["url"] + "/", "name": "Overspace", "publisher": {"@id": ORG_ID}}
     page("index.html", "home", "Overspace | AI-First Product Design Agency", C.SITE["description"],
-         f'<div class="center"><h1>{E(C.HOME["title"])}</h1><p>{E(C.HOME["text"])}</p><a class="go" href="work/index.html">Explore our work</a></div>',
+         f'<div class="center"><h1>{E(C.HOME["title"])}</h1><p>{E(C.HOME["text"])}</p><a class="go" href="work/">Explore our work</a></div>',
          ld_json(org, site))
 
 
 def build_work_index():
     page("work/index.html", "street", "Work | Overspace", "Selected case studies from Overspace: product design across commerce, music, health, sales, HR, data and productivity.",
-         f"""<header class="work"><h1>{E(C.WORK["title"])}</h1><p>{C.WORK["text"]}</p><p class="tabs"><a href="index.html" aria-current="true">All projects</a><a href="index.html#by-industry">By industry</a></p></header>""",
+         f"""<header class="work"><h1>{E(C.WORK["title"])}</h1><p>{C.WORK["text"]}</p><p class="tabs"><a href="./" aria-current="true">All projects</a><a href="./#by-industry">By industry</a></p></header>""",
          ld_json(list_ld("Overspace projects", [(name(c), f"work/{c['slug']}.html") for c in C.CASES]), crumbs_ld(("Work", "work/"))), "work")
 
 
@@ -335,7 +337,7 @@ def build_case(i, c):
 {opening(c.get("claim") or c["title"], c["summary"], "chead")}
 {f'<dl class="stats">{stats}</dl>' if stats else ""}<dl class="facts">{facts}</dl>
 {blocks(c["blocks"], r)}{quotes}{section("Services in this project", services_list(used, r)) if used else ""}
-<p class="next"><span>Next project</span><a href="{nxt["slug"]}.html">{E(nxt.get("claim") or nxt["title"])}</a></p><p class="up"><a href="index.html">All projects</a></p>""",
+<p class="next"><span>Next project</span><a href="{nxt["slug"]}.html">{E(nxt.get("claim") or nxt["title"])}</a></p><p class="up"><a href="./">All projects</a></p>""",
          ld_json(case_ld(c), crumbs_ld(("Work", "work/"), (name(c), f"work/{c['slug']}.html"))), "work", c["slug"])
 
 
@@ -409,7 +411,7 @@ def build_404():
     """GitHub Pages shows this for any missing address, at any depth, so links start at the root."""
     page("404.html", "lost", "Page not found | Overspace", "This page doesn't exist.",
          lead("Nothing here but space", "This page moved or never existed. The work is still where you’d expect it.")
-         + '<p class="links"><a href="/work/index.html">See the work</a><a href="/index.html">Home</a></p>', r="/")
+         + '<p class="links"><a href="/work/">See the work</a><a href="/">Home</a></p>', r="/")
     p = os.path.join(ROOT, "404.html")
     with open(p, encoding="utf-8") as f:
         s = f.read()
