@@ -213,6 +213,46 @@ nav a[aria-current] {
 .t.focus {
   z-index: 3;
 }
+/* a showreel plays over the cover, which is its first frame */
+.t video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  opacity: 0;
+}
+body:is([data-l="street"], [data-l="work"]) .t video.on {
+  opacity: 1;
+}
+.reel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  width: 48px;
+  height: 48px;
+  padding: 8px;
+  visibility: hidden;
+  opacity: 0;
+}
+.reel.on {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.3s;
+}
+.reel svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffffe0;
+  fill: #141618;
+}
+.reel:hover svg {
+  background: #fff;
+}
 .still .t {
   transition: none;
 }
@@ -376,7 +416,7 @@ body:is([data-l="services"], [data-l="approach"], [data-l="studio"], [data-l="lo
 body:is([data-l="services"], [data-l="approach"], [data-l="studio"], [data-l="lost"]) .cap b {
   font-size: 14px;
 }
-body:is([data-l="services"], [data-l="approach"], [data-l="studio"], [data-l="lost"]) .t:nth-last-child(-n + 7) .cap {
+body:is([data-l="services"], [data-l="approach"], [data-l="studio"], [data-l="lost"]) .t:nth-last-child(-n + 7 of .t) .cap {
   left: auto;
   right: 0;
   text-align: right;
@@ -533,8 +573,8 @@ figure:not(.half) {
     max-width: 1440px;
     margin-inline: auto;
   }
-  /* the headline sits beside the opening picture, which altitude.js puts in the right column */
-  .js .chead {
+  /* the headline sits beside the opening picture, which altitude.js puts in the right column; under a showreel it has the whole width */
+  .js .chead:not(.under) {
     grid-template-columns: 1fr;
     align-content: start;
     width: calc((100% - 24px) * 5 / 12);
@@ -1388,6 +1428,12 @@ html:not(.js) .cover {
   max-width: 800px;
   border-radius: 6px;
   margin-bottom: 40px;
+}
+html:not(.js) .cover video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
 }
 html:not(.js) .hello {
   height: auto;

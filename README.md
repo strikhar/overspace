@@ -49,6 +49,20 @@ Export pictures at 1650px wide or more (1440 for one of a pair): the build shows
 retina screens. A narrower file shows smaller, and one of 2800px or more gets the whole width.
 The cover also needs a copy 480px wide called `cover-480.webp` in the same folder.
 
+### Showreel
+
+If a project has a showreel, it is the cover: it plays on the Work page and above the title of the case study, and nowhere else.
+Put these in `assets/work/<slug>/` and set `"cover": "assets/work/<slug>/showreel.webp"`. The build finds the video by its name.
+
+- `showreel.mp4`: silent, 2560x1440, about 5 MB, with a clear end.
+- `showreel-small.mp4`: the same at 1280px, about 2 MB, for the Work page and phones.
+- `showreel.webp`: its first frame, and `cover-480.webp` made from it.
+
+It plays once, when it comes on screen, with a button to pause or replay. Visitors who prefer less motion see the first frame.
+The Work page crops the sides a little, so keep the action near the middle.
+
+### Videos further down
+
 A picture can be a short silent video. Put `x.mp4` next to `x.webp`, its first frame, and add `"video": True` to the picture in
 `content.py`. Both are 1600px wide, for the same reason, or 2560px
 to fill the page. A big one can have a lighter copy for phones, called `x-small.mp4`. The page plays it once, when it comes on screen, and then offers a replay.
